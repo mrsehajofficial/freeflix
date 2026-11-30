@@ -285,19 +285,9 @@ FreeFlix is a streaming client and does not host any content. All media is strea
 </details>
 
 
-## Star History
-
-<a href="https://star-history.dera.page/#mrsehajofficial/freeflix&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=mrsehajofficial/freeflix&type=date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=mrsehajofficial/freeflix&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=mrsehajofficial/freeflix&type=Date" />
- </picture>
-</a>
-
 
 ## Contributors
-Special Thanks to these Guys for making such a Worthing App and I Just added some features and fixed some bugs to their app, Iwouldn't if they never Made this project
+Special Thanks to these Guys for making such a Worthing App and I Just added some features and fixed some bugs to their app, I wouldn't if they never Made this project
 
 <a href="https://github.com/mrsehajofficial/freeflix/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=mrsehajofficial/freeflix" />
