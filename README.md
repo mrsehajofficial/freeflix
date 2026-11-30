@@ -1,4 +1,4 @@
-# FreeFlix
+# FreeFlix (SkyStream Fork) 
 
 <div align="center">
   <a href="https://github.com/mrsehajofficial/freeflix/releases">
@@ -27,7 +27,7 @@
 
 **A new, cross-platform media streaming application inspired by CloudStream.**
 
-This build is based on **Skystream** by **mrsehajofficial**, rebranded as **FreeFlix** with additional fixes and features. The original Skystream project is licensed under GPL-3.0-only, and this build preserves that license. All credit for the original codebase goes to the Skystream author.
+This build is based on **Skystream** by **akashdh11**, rebranded as **FreeFlix** with additional fixes and features. The original Skystream project is licensed under GPL-3.0-only, and this build preserves that license. All credit for the original codebase goes to the Skystream author.
 
 > **Note**: This project is an independent application built with Flutter. While it supports similar extension formats, it builds on the Skystream codebase and is **not** a from-scratch rewrite.
 
@@ -75,16 +75,16 @@ FreeFlix is a modern, media streaming client. It draws inspiration from the vers
   <img src="screenshots/tv/details_2.png" width="720" />
 </p>
 
-## Supported Platforms
+## Supported Platforms (Only the Android builds are in releases as of no ios macos and windows testing devices)
 
-| Platform       |         Support          |
-|:---------------|:------------------------:|
-| **Android**    |            ✅             |
-| **Android TV** |            ✅             |
-| **iOS**        | ✅ (Sideloading required) |
-| **Windows**    |            ✅             |
-| **macOS**      |            ✅             |
-| **Linux**      |            ✅             |
+| Platform       |         Support                                |
+|:---------------|:----------------------------------------------:|
+| **Android**    |               ✅                               |
+| **Android TV** |               ✅                               |
+| **iOS**        |       ✅ (Sideloading required)                |
+| **Windows**    |        IDK (Build Required)                    |
+| **macOS**      |        IDK (Build Required)                    |
+| **Linux**      | (Build Required Yet but will be released soon) |
 
 ## ✨ Features
 
@@ -173,7 +173,7 @@ Download the latest version from the **[Releases Page](https://github.com/mrseha
    - *Note: You may need to allow "Install from Unknown Sources" in your browser settings.*
 3. Open FreeFlix and install extensions via **Settings > Extensions**.
 
-### 🍏 iOS (Sideloading)
+### 🍏 iOS (Building & Sideloading Required)
 FreeFlix is not on the App Store. You must **sideload** it using a computer.
 
 **Requirements:**
@@ -196,7 +196,7 @@ FreeFlix is not on the App Store. You must **sideload** it using a computer.
 8. On your device, go to **Settings > General > VPN & Device Management**, tap your email, and select **Trust**.
 9. Set up Wi-Fi sync to automatically refresh your apps in the background
 
-### 💻 Windows / macOS
+### 💻 Windows / macOS (Build it first)
 1. Download the file for your system from Releases:
    - **Windows (x64):** the `FreeFlix-Windows-x64-Setup` installer (`.exe`), or `freeflix-windows-x64-vX.Y.Z.zip` to run without installing.
    - **macOS:** `freeflix-macos-arm64-vX.Y.Z.dmg` for Apple silicon, `freeflix-macos-x64-vX.Y.Z.dmg` for Intel (a `.zip` of each is there too).
@@ -204,7 +204,7 @@ FreeFlix is not on the App Store. You must **sideload** it using a computer.
 3. Run it from your app launcher.
    - *macOS Note: If you see an “Unidentified Developer” warning, go to Settings → Privacy & Security and click Open Anyway to allow the app (one-time step).*
 
-### 🐧 Linux
+### 🐧 Linux ( Build required)
 Each release has three Linux downloads, for **x64** and **arm64** (`freeflix-linux-x64-…`, `freeflix-linux-arm64-…`). They need glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 or later.
 
 | File | For |
@@ -297,6 +297,7 @@ FreeFlix is a streaming client and does not host any content. All media is strea
 
 
 ## Contributors
+Special Thanks to these Guys for making such a Worthing App and I Just added some features and fixed some bugs to their app, Iwouldn't if they never Made this project
 
 <a href="https://github.com/mrsehajofficial/freeflix/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=mrsehajofficial/freeflix" />
