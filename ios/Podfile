@@ -43,7 +43,7 @@ target 'Runner' do
   # packages/vlc_player/windows/CMakeLists.txt there is no mirror list to fall
   # back to.
   #
-  # 3.7.3 was served from a SkyStream release asset after that outage. If the
+  # 3.7.3 was served from a FreeFlix release asset after that outage. If the
   # host fails again, do the same; the `description` field in
   # vendor/MobileVLCKit.podspec.json has the steps. CocoaPods enforces the
   # sha256 either way.

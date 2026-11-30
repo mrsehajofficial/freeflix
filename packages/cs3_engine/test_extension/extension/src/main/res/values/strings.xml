@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title">SkyStream test settings</string>
+    <string name="title">FreeFlix test settings</string>
     <string name="close">Close</string>
     <string name="second_provider">Second provider</string>
     <string name="dark_posters">Dark posters</string>

@@ -16,22 +16,22 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/models/extension_plugin.dart';
-import 'package:skystream/core/extensions/providers.dart';
-import 'package:skystream/core/extensions/services/plugin_storage_service.dart';
-import 'package:skystream/core/extensions/services/repository_service.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/features/extensions/providers/extensions_controller.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/extensions/models/extension_plugin.dart';
+import 'package:freeflix/core/extensions/providers.dart';
+import 'package:freeflix/core/extensions/services/plugin_storage_service.dart';
+import 'package:freeflix/core/extensions/services/repository_service.dart';
+import 'package:freeflix/core/storage/settings_repository.dart';
+import 'package:freeflix/core/storage/storage_service.dart';
+import 'package:freeflix/features/extensions/providers/extensions_controller.dart';
 
 const String _abc = 'https://cutt.ly/sky-abc';
 const String _universe = 'https://cutt.ly/sky-universe';
 const String _a = 'https://a.test/repo.json';
 const String _b = 'https://b.test/repo.json';
 
-/// cutt.ly with SkyStream's `sky-abc`, a repository, and `sky-universe`, a
+/// cutt.ly with FreeFlix's `sky-abc`, a repository, and `sky-universe`, a
 /// collection listing [universeLists] - in lower case only - and the
 /// repositories they lead to. Anything else is a 404. Records every request.
 class _Net implements HttpClientAdapter {
@@ -111,7 +111,7 @@ class _FakeSettingsRepository extends SettingsRepository {
 
 class _NoopExtensionManager extends ExtensionManager {
   @override
-  List<SkyStreamProvider> build() => const <SkyStreamProvider>[];
+  List<FreeFlixProvider> build() => const <FreeFlixProvider>[];
 
   @override
   Future<void> reloadPlugin(ExtensionPlugin plugin) async {}

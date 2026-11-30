@@ -25,7 +25,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  */
 class TestProvider(private val title: String) : MainAPI() {
     override var name = title
-    override var mainUrl = "https://skystream.invalid"
+    override var mainUrl = "https://freeflix.invalid"
     override val supportedTypes = setOf(TvType.Movie)
     override val hasMainPage = true
     override val mainPage = mainPageOf("$mainUrl/featured" to "Featured")

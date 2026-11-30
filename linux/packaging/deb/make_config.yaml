@@ -1,8 +1,7 @@
-display_name: SkyStream
-package_name: skystream
+display_name: FreeFlix
+package_name: freeflix
 maintainer:
-  name: Akash
-  email: akashdh11@gmail.com
+  name: Sehaj Varma
 priority: optional
 section: utils
 # fastforge reads `dependencies` (a `depends` list is ignored) and takes the
@@ -18,8 +17,8 @@ dependencies:
 installed_size: 0
 icon: ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png
 # The window's app ID (APPLICATION_ID in linux/CMakeLists.txt), so the desktop
-# shows a running SkyStream with this entry's name and icon.
-startup_wm_class: dev.akash.skystream
+# shows a running FreeFlix with this entry's name and icon.
+startup_wm_class: dev.sehaj.freeflix
 categories:
   - Video
   - AudioVideo

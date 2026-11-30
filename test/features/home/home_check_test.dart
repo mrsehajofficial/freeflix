@@ -5,24 +5,24 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart' hide Step;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/features/home/presentation/home_provider.dart';
-import 'package:skystream/features/home/presentation/home_state.dart';
-import 'package:skystream/features/home/presentation/widgets/home_check_card.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/features/home/presentation/home_provider.dart';
+import 'package:freeflix/features/home/presentation/home_state.dart';
+import 'package:freeflix/features/home/presentation/widgets/home_check_card.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../core/network/clearance/fakes.dart';
 
 /// Home's one site: its check in place of Home's wait, Verify when it needs
 /// a person, and Home fetching again once it clears.
-class _Plugin extends SkyStreamProvider {
+class _Plugin extends FreeFlixProvider {
   _Plugin(this.name, this.answers);
 
   @override
@@ -65,13 +65,13 @@ _Plugin _plugin(
 class _FakeActiveProvider extends ActiveProvider {
   _FakeActiveProvider(this._initial);
 
-  final SkyStreamProvider? _initial;
+  final FreeFlixProvider? _initial;
 
   @override
-  SkyStreamProvider? build() => _initial;
+  FreeFlixProvider? build() => _initial;
 
   @override
-  Future<void> set(SkyStreamProvider? provider) async {
+  Future<void> set(FreeFlixProvider? provider) async {
     state = provider;
   }
 }
@@ -107,7 +107,7 @@ void main() {
 
   Future<void> pumpGate(
     WidgetTester tester, {
-    required SkyStreamProvider provider,
+    required FreeFlixProvider provider,
     VoidCallback? onRetry,
   }) {
     useClearance();
@@ -184,7 +184,7 @@ void main() {
   });
 
   testWidgets(
-    'an outdated browser, a site that refuses SkyStream, and one that keeps '
+    'an outdated browser, a site that refuses FreeFlix, and one that keeps '
     'asking each say so; only the last offers Verify',
     (tester) async {
       await pumpGate(tester, provider: _plugin('a'), onRetry: () {});
@@ -203,7 +203,7 @@ void main() {
       await tester.pump();
       expect(
         find.text(
-          'The check passed, but this site still refuses SkyStream. Trying '
+          'The check passed, but this site still refuses FreeFlix. Trying '
           'again in a few minutes.',
         ),
         findsOneWidget,

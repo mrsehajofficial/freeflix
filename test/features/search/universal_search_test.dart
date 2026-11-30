@@ -4,27 +4,27 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/addons/data/addon_client.dart';
-import 'package:skystream/core/addons/data/addon_repository.dart';
-import 'package:skystream/core/addons/models/addon_manifest.dart';
-import 'package:skystream/core/addons/models/addon_meta.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/core/nuvio/data/nuvio_repository.dart';
-import 'package:skystream/core/nuvio/models/nuvio_models.dart';
-import 'package:skystream/core/services/tmdb_service.dart';
-import 'package:skystream/features/explore/data/explore_tmdb_provider.dart';
-import 'package:skystream/features/search/presentation/search_provider.dart';
-import 'package:skystream/features/search/presentation/search_sources.dart';
+import 'package:freeflix/core/addons/data/addon_client.dart';
+import 'package:freeflix/core/addons/data/addon_repository.dart';
+import 'package:freeflix/core/addons/models/addon_manifest.dart';
+import 'package:freeflix/core/addons/models/addon_meta.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/core/nuvio/data/nuvio_repository.dart';
+import 'package:freeflix/core/nuvio/models/nuvio_models.dart';
+import 'package:freeflix/core/services/tmdb_service.dart';
+import 'package:freeflix/features/explore/data/explore_tmdb_provider.dart';
+import 'package:freeflix/features/search/presentation/search_provider.dart';
+import 'package:freeflix/features/search/presentation/search_sources.dart';
 
 /// An extension answering [answer] after [after].
-class _Plugin extends SkyStreamProvider {
+class _Plugin extends FreeFlixProvider {
   _Plugin(this.packageName, this.answer, {this.live = false});
 
   @override
@@ -63,10 +63,10 @@ class _Plugin extends SkyStreamProvider {
 class _Manager extends ExtensionManager {
   _Manager(this.plugins);
 
-  final List<SkyStreamProvider> plugins;
+  final List<FreeFlixProvider> plugins;
 
   @override
-  List<SkyStreamProvider> build() => plugins;
+  List<FreeFlixProvider> build() => plugins;
 }
 
 /// One add-on, `S`, with one catalog that takes a search.
@@ -205,7 +205,7 @@ void main() {
   /// A search for [query] over [plugins], the add-on `S` answering [client]
   /// and Nuvio [tmdb]; the states it emits.
   Future<(ProviderContainer, List<SearchAggregateState>)> search(
-    List<SkyStreamProvider> plugins, {
+    List<FreeFlixProvider> plugins, {
     required _Client client,
     required _Tmdb tmdb,
     String query = 'matrix',
@@ -249,7 +249,7 @@ void main() {
     expect(results.map((r) => r.kind), [
       SearchSourceKind.stremio,
       SearchSourceKind.nuvio,
-      SearchSourceKind.skystream,
+      SearchSourceKind.freeflix,
     ]);
     expect(results[0].source, isA<StremioSearcher>());
     expect(results[0].results.single.url, 'tt0133093');

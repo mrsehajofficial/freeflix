@@ -12,7 +12,7 @@
 /// packages/cs3_engine/tool/build_test_extension.sh
 /// python3 -m http.server 8765 --directory packages/cs3_engine/test_extension/build &
 /// flutter test integration_test/cloudstream/extension_pages_test.dart -d DEVICE \
-///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/SkyStreamTest.cs3 \
+///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/FreeFlixTest.cs3 \
 ///   [--dart-define=CS3_TV_KEYS=true] --dart-define-from-file=DEFINES
 /// ```
 // The printed lines are the test's report.
@@ -26,10 +26,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_page_view.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_page_view.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
 
 import 'support.dart';
 import 'test_extension.dart';
@@ -37,7 +37,7 @@ import 'test_extension.dart';
 const _tvKeys = bool.fromEnvironment('CS3_TV_KEYS');
 
 const _signedIn =
-    'Signed in: cookie ok, token cs3test-token, name Test Person, title SkyStream Test sign-in, code cs3test-code, '
+    'Signed in: cookie ok, token cs3test-token, name Test Person, title FreeFlix Test sign-in, code cs3test-code, '
     'agent ok';
 
 Finder _inSheet(Finder finder) => find.descendant(of: find.byType(ExtensionSheet), matching: finder);
@@ -60,7 +60,7 @@ Future<void> _promotionKept(WidgetTester tester, ProviderContainer container, St
   final host = container.read(cloudStreamEngineHostProvider);
   await whilePumping(
     tester,
-    host.run(path, (e) => e.mainPage('SkyStream Test A', page: 2, plugin: path), kind: 'mainPage'),
+    host.run(path, (e) => e.mainPage('FreeFlix Test A', page: 2, plugin: path), kind: 'mainPage'),
   );
   await pumpUntil(
     tester,
@@ -85,7 +85,7 @@ void main() {
       try {
         // The sign-in, in its settings.
         go(tester, '/settings/cloudstream');
-        final settings = find.byKey(const ValueKey('cs3_settings_SkyStreamTest'));
+        final settings = find.byKey(const ValueKey('cs3_settings_FreeFlixTest'));
         await waitFor(tester, settings);
         await tester.tap(settings);
         await waitFor(tester, _inSheet(find.text('Sign in to the test site')), timeout: const Duration(seconds: 30));
@@ -103,7 +103,7 @@ void main() {
         // the extension's windows are the person's, not the background's.
         await _promotionKept(tester, container, path);
         go(tester, '/settings/cloudstream');
-        final support = find.byKey(const ValueKey('cs3_support_SkyStreamTest'));
+        final support = find.byKey(const ValueKey('cs3_support_FreeFlixTest'));
         await waitFor(tester, support);
         await tester.tap(support);
         await waitFor(tester, _inSheet(find.text('Test promotion')), timeout: const Duration(seconds: 30));
@@ -128,7 +128,7 @@ void main() {
         // A page while the person waits on a title opening: shown, page and all; closing it ends the wait.
         final opening = host.run(
           path,
-          (e) => e.load('SkyStream Test A', 'https://skystream.invalid/movie/1#verify', plugin: path),
+          (e) => e.load('FreeFlix Test A', 'https://freeflix.invalid/movie/1#verify', plugin: path),
           kind: 'load',
         );
         await waitFor(tester, _inSheet(find.text("Verify you're human")), timeout: const Duration(seconds: 30));
@@ -156,7 +156,7 @@ void main() {
       try {
         await _promotionKept(tester, container, plugin.filePath);
         go(tester, '/settings/cloudstream');
-        final support = find.byKey(const ValueKey('cs3_support_SkyStreamTest'));
+        final support = find.byKey(const ValueKey('cs3_support_FreeFlixTest'));
         await waitFor(tester, support);
         await tester.tap(support);
         await waitFor(tester, _inSheet(find.byType(ExtensionPageView)), timeout: const Duration(seconds: 30));

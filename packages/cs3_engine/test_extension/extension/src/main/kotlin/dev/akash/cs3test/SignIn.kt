@@ -24,13 +24,13 @@ import com.lagradost.cloudstream3.plugins.PluginManager
  * is the extension's own.
  */
 object SignIn {
-    const val AGENT = "SkyStreamTest/1.0 (sign-in)"
+    const val AGENT = "FreeFlixTest/1.0 (sign-in)"
     private val main = Handler(Looper.getMainLooper())
     private val needed = listOf("cookie", "token", "name", "title", "code", "agent")
 
     /** The test site: where the extension was downloaded from (the test server), or null. */
     fun site(): String? =
-        PluginManager.getPluginsOnline().firstOrNull { it.internalName == "SkyStreamTest" }?.url?.substringBeforeLast('/')?.plus('/')
+        PluginManager.getPluginsOnline().firstOrNull { it.internalName == "FreeFlixTest" }?.url?.substringBeforeLast('/')?.plus('/')
 
     /** Opens the sign-in; [status] hears its last line, "Signed in: …", once every part has come. */
     fun open(activity: Activity, prefs: SharedPreferences, status: (String) -> Unit) {
@@ -60,10 +60,10 @@ object SignIn {
                 Bridge { name, agent ->
                     main.post {
                         note("name", name)
-                        note("agent", if ("SkyStreamTest/1.0" in agent) "ok" else agent)
+                        note("agent", if ("FreeFlixTest/1.0" in agent) "ok" else agent)
                     }
                 },
-                "SkyStreamTest",
+                "FreeFlixTest",
             )
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView, url: String) {

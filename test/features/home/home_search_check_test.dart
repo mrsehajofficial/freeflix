@@ -5,22 +5,22 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/features/home/presentation/delegates/home_search_delegate.dart';
-import 'package:skystream/features/search/data/search_history_store.dart';
-import 'package:skystream/features/search/presentation/search_provider.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/features/home/presentation/delegates/home_search_delegate.dart';
+import 'package:freeflix/features/search/data/search_history_store.dart';
+import 'package:freeflix/features/search/presentation/search_provider.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 /// Home's search: the check its plugin met, under the spinner and in place
 /// of its results, and searching again once that check clears.
-class _Plugin extends SkyStreamProvider {
+class _Plugin extends FreeFlixProvider {
   _Plugin(this.answers);
 
   final List<Future<List<MultimediaItem>> Function()> answers;
@@ -56,13 +56,13 @@ class _Plugin extends SkyStreamProvider {
 class _FakeActiveProvider extends ActiveProvider {
   _FakeActiveProvider(this._initial);
 
-  final SkyStreamProvider? _initial;
+  final FreeFlixProvider? _initial;
 
   @override
-  SkyStreamProvider? build() => _initial;
+  FreeFlixProvider? build() => _initial;
 
   @override
-  Future<void> set(SkyStreamProvider? provider) async {
+  Future<void> set(FreeFlixProvider? provider) async {
     state = provider;
   }
 }

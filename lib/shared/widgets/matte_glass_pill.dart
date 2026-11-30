@@ -2,6 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../core/providers/device_info_provider.dart';
+
 /// Softly diffused glass with fine matte grain and crisp foreground content.
 class MatteGlassPill extends StatelessWidget {
   const MatteGlassPill({
@@ -47,6 +49,20 @@ class MatteGlassPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Low-end TVs and <2 GB devices avoid the expensive BackdropFilter + grain
+    // pass and use a crisp translucent pill instead.
+    if (DeviceCapabilities.isLowEnd) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: surfaceColor == surface
+              ? const Color(0xCC181C20)
+              : surfaceColor.withValues(alpha: 0.85),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Padding(padding: const EdgeInsets.all(3), child: child),
+      );
+    }
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(999),
       // Grouped: under a [BackdropGroup], pills side by side share one read

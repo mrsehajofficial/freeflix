@@ -140,7 +140,7 @@ class _NuvioPluginsViewState extends ConsumerState<NuvioPluginsView> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'JS scrapers feed the Explore sources sheet alongside SkyStream plugins.',
+                              'JS scrapers feed the Explore sources sheet alongside FreeFlix plugins.',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: cs.onSurfaceVariant,
                               ),
@@ -1092,27 +1092,17 @@ class _FocusableRowState extends State<_FocusableRow> {
           borderRadius: _radius,
           focused: showFocusIndicator(context, _isFocused),
         ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            // The colour the card already fills itself with, so this is
-            // invisible until the glow needs something to hide behind.
-            color: colorScheme.surface,
-            borderRadius: _radius,
-          ),
+        child: Material(
+          color: colorScheme.surface,
+          borderRadius: _radius,
+          clipBehavior: Clip.antiAlias,
           child: Container(
             decoration: CardFocusAffordance.ring(
               context,
               borderRadius: _radius,
               focused: showFocusIndicator(context, _isFocused),
             ),
-            // The row's own ink surface. A ListTile paints its splashes on the
-            // nearest Material ancestor, and ink is painted before that
-            // Material's child, so without this the two fills above would
-            // swallow every splash the row draws.
-            child: Material(
-              type: MaterialType.transparency,
-              child: widget.child,
-            ),
+            child: widget.child,
           ),
         ),
       ),
@@ -1177,7 +1167,6 @@ class _FocusableCardState extends State<_FocusableCard> {
           margin:
               widget.margin ?? const EdgeInsets.all(LayoutConstants.spacingMd),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: highlight
@@ -1195,8 +1184,12 @@ class _FocusableCardState extends State<_FocusableCard> {
                   ]
                 : null,
           ),
-          clipBehavior: Clip.antiAlias,
-          child: Material(color: Colors.transparent, child: widget.child),
+          child: Material(
+            color: theme.colorScheme.surface,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: widget.child,
+          ),
         ),
       ),
     );

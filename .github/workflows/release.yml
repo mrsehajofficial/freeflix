@@ -161,12 +161,12 @@ jobs:
           
           # Universal Release
           if [ -f "app-release.apk" ]; then
-            mv "app-release.apk" "../../../../skystream-android-universal-${VERSION}.apk"
+            mv "app-release.apk" "../../../../freeflix-android-universal-${VERSION}.apk"
           fi
           
           # Universal Debug
           if [ -f "app-debug.apk" ]; then
-            mv "app-debug.apk" "../../../../skystream-android-debug-${VERSION}.apk"
+            mv "app-debug.apk" "../../../../freeflix-android-debug-${VERSION}.apk"
           fi
           
           # Splits
@@ -175,7 +175,7 @@ jobs:
               # Extract ABI: app-<abi>-release.apk -> <abi>
               abi="${f#app-}"
               abi="${abi%-release.apk}"
-              mv "$f" "../../../../skystream-android-${abi}-${VERSION}.apk"
+              mv "$f" "../../../../freeflix-android-${abi}-${VERSION}.apk"
             fi
           done
 
@@ -248,7 +248,7 @@ jobs:
           flutter build ios --release --no-codesign --dart-define-from-file=dart-defines.json
           mkdir -p Payload
           mv build/ios/iphoneos/Runner.app Payload/
-          zip -r skystream-ios-unsigned-${{ needs.version.outputs.version }}.ipa Payload
+          zip -r freeflix-ios-unsigned-${{ needs.version.outputs.version }}.ipa Payload
           
       - name: Upload Release Assets
         uses: ncipollo/release-action@v1
@@ -256,7 +256,7 @@ jobs:
           tag: ${{ needs.version.outputs.version }}
           allowUpdates: true
           replacesArtifacts: true
-          artifacts: "skystream-ios-unsigned-${{ needs.version.outputs.version }}.ipa"
+          artifacts: "freeflix-ios-unsigned-${{ needs.version.outputs.version }}.ipa"
           omitBodyDuringUpdate: true
           omitNameDuringUpdate: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -368,7 +368,7 @@ jobs:
       # assertion failures in mpv_render_context_create
       - name: Re-sign Frameworks
         run: |
-          APP_PATH="build/macos/Build/Products/Release/skystream.app"
+          APP_PATH="build/macos/Build/Products/Release/freeflix.app"
           FRAMEWORKS_PATH="$APP_PATH/Contents/Frameworks"
           
           echo "Re-signing frameworks..."
@@ -400,12 +400,12 @@ jobs:
           
           # Create DMG
           mkdir -p dmg_temp
-          cp -R skystream.app dmg_temp/
+          cp -R freeflix.app dmg_temp/
           ln -s /Applications dmg_temp/Applications
-          hdiutil create -volname "SkyStream" -srcfolder dmg_temp -ov -format UDZO "../../../../../skystream-macos-${{ matrix.arch }}-${VERSION}.dmg"
+          hdiutil create -volname "FreeFlix" -srcfolder dmg_temp -ov -format UDZO "../../../../../freeflix-macos-${{ matrix.arch }}-${VERSION}.dmg"
           
           # Fallback ZIP
-          zip -ry "../../../../../skystream-macos-${{ matrix.arch }}-${VERSION}.zip" skystream.app
+          zip -ry "../../../../../freeflix-macos-${{ matrix.arch }}-${VERSION}.zip" freeflix.app
 
       - name: Upload Release Assets
         uses: ncipollo/release-action@v1
@@ -414,8 +414,8 @@ jobs:
           allowUpdates: true
           replacesArtifacts: true
           artifacts: |
-            skystream-macos-${{ matrix.arch }}-${{ needs.version.outputs.version }}.dmg
-            skystream-macos-${{ matrix.arch }}-${{ needs.version.outputs.version }}.zip
+            freeflix-macos-${{ matrix.arch }}-${{ needs.version.outputs.version }}.dmg
+            freeflix-macos-${{ matrix.arch }}-${{ needs.version.outputs.version }}.zip
           omitBodyDuringUpdate: true
           omitNameDuringUpdate: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -570,7 +570,7 @@ jobs:
         shell: pwsh
         run: |
           $Version = "${{ needs.version.outputs.version }}"
-          Compress-Archive -Path build\windows\${{ matrix.arch }}\runner\Release\* -DestinationPath "skystream-windows-${{ matrix.arch }}-$Version.zip"
+          Compress-Archive -Path build\windows\${{ matrix.arch }}\runner\Release\* -DestinationPath "freeflix-windows-${{ matrix.arch }}-$Version.zip"
 
       - name: Upload Release Assets
         uses: ncipollo/release-action@v1
@@ -580,7 +580,7 @@ jobs:
           replacesArtifacts: true
           artifacts: |
             windows/packaging/exe/Output/*.exe
-            skystream-windows-${{ matrix.arch }}-${{ needs.version.outputs.version }}.zip
+            freeflix-windows-${{ matrix.arch }}-${{ needs.version.outputs.version }}.zip
           omitBodyDuringUpdate: true
           omitNameDuringUpdate: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -714,17 +714,17 @@ jobs:
           fastforge package --platform linux --targets deb --flutter-build-args=dart-define-from-file=dart-defines.json
 
           # Rename .deb file to match tar.gz convention
-          mv dist/*/*.deb "skystream-linux-${{ matrix.arch }}-${VERSION}.deb"
+          mv dist/*/*.deb "freeflix-linux-${{ matrix.arch }}-${VERSION}.deb"
 
           # Generate the standard .tar.gz bundle as well
           flutter build linux --release --dart-define-from-file=dart-defines.json
-          (cd build/linux/${{ matrix.arch }}/release/bundle && tar -czvf "../../../../../skystream-linux-${{ matrix.arch }}-${VERSION}.tar.gz" .)
+          (cd build/linux/${{ matrix.arch }}/release/bundle && tar -czvf "../../../../../freeflix-linux-${{ matrix.arch }}-${VERSION}.tar.gz" .)
 
       # The AppImage is packed from the tarball's bundle. A failure here fails
       # the job, but the step below still uploads the .deb and the tarball.
       - name: Build Linux AppImage
         run: |
-          APPIMAGE="skystream-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.AppImage"
+          APPIMAGE="freeflix-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.AppImage"
           ./scripts/build_appimage.sh "${{ matrix.arch }}" "build/linux/${{ matrix.arch }}/release/bundle" "$APPIMAGE"
 
           # Smoke run: the app itself must be up 20 seconds in, so AppRun found
@@ -733,11 +733,11 @@ jobs:
           apt-get install -y --no-install-recommends xvfb xauth procps
           APPIMAGE_EXTRACT_AND_RUN=1 timeout 60 xvfb-run -a "./$APPIMAGE" > appimage-smoke.log 2>&1 &
           sleep 20
-          if ! pgrep -x skystream > /dev/null; then
+          if ! pgrep -x freeflix > /dev/null; then
             cat appimage-smoke.log
             exit 1
           fi
-          pkill -x skystream || true
+          pkill -x freeflix || true
 
       - name: Upload Release Assets
         if: ${{ !cancelled() && steps.packages.outcome == 'success' }}
@@ -747,9 +747,9 @@ jobs:
           allowUpdates: true
           replacesArtifacts: true
           artifacts: |
-            skystream-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.tar.gz
-            skystream-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.deb
-            skystream-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.AppImage
+            freeflix-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.tar.gz
+            freeflix-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.deb
+            freeflix-linux-${{ matrix.arch }}-${{ needs.version.outputs.version }}.AppImage
           omitBodyDuringUpdate: true
           omitNameDuringUpdate: true
           token: ${{ secrets.GITHUB_TOKEN }}

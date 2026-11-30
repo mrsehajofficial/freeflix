@@ -12,7 +12,7 @@ import java.util.zip.ZipFile
 /**
  * Loads one converted plugin: classes from [classesJar], resources (manifest.json, assets) from the jar and
  * the .cs3. Framework classes come from [parent]: the engine's stand-ins, or a [FrameworkClassLoader] that
- * makes the others. Names neither has (an app class SkyStream lacks, an API newer than the index) are made
+ * makes the others. Names neither has (an app class FreeFlix lacks, an API newer than the index) are made
  * here as empty placeholders, so plugin classes that mention them still load; only code that uses them fails.
  * They're marked Placeholder, so a Class.forName probe for one fails as on Android (ClassProbes).
  */

@@ -1,5 +1,5 @@
 {
-  "name": "skystream-tool",
+  "name": "freeflix-tool",
   "private": true,
   "description": "Node dependencies of the developer tools in this folder (nuvio_qjs_harness.js). Not part of the app. Install with: npm ci --prefix tool",
   "engines": {

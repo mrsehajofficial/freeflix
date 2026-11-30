@@ -423,7 +423,7 @@ class JvmUiHostTest {
     @Test
     fun `a Support window its extension closes itself is gone, and its Support button with it`() {
         // Review Focus 2. A guard: it passes before this task, and must still pass after it (put back only what
-        // SkyStream closes).
+        // FreeFlix closes).
         val notice = onMain { dialog("Notice") }
         drainMain()
         kept(listOf("Notice"))

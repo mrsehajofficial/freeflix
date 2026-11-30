@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/storage/history_repository.dart';
 import '../../../../core/domain/entity/multimedia_item.dart';
 import '../../settings/presentation/general_settings_provider.dart';
+import '../../social/presentation/social_provider.dart';
 
 export '../../../../core/storage/history_repository.dart' show HistoryItem;
 
@@ -28,12 +31,16 @@ class WatchHistory extends _$WatchHistory {
     final repository = ref.read(historyRepositoryProvider);
     await repository.clearAllHistory();
     refresh();
+    unawaited(ref.read(socialProvider.notifier).deleteCloudWatchHistory());
   }
 
   Future<void> removeFromHistory(String url) async {
     final repository = ref.read(historyRepositoryProvider);
     await repository.removeFromHistory(url);
     refresh();
+    unawaited(
+      ref.read(socialProvider.notifier).deleteCloudWatchHistory(itemUrl: url),
+    );
   }
 
   Future<void> updateHistoryItemTimestampAndPosition(
@@ -82,5 +89,18 @@ class WatchHistory extends _$WatchHistory {
       episodePosterUrl: episodePosterUrl,
     );
     refresh();
+    unawaited(
+      ref.read(socialProvider.notifier).pushWatchHistoryProgress(
+        item,
+        finalPosition,
+        finalDuration,
+        lastStreamUrl: lastStreamUrl,
+        lastEpisodeUrl: lastEpisodeUrl,
+        season: season,
+        episode: episode,
+        episodeTitle: episodeTitle,
+        episodePosterUrl: episodePosterUrl,
+      ),
+    );
   }
 }

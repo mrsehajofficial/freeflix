@@ -6,8 +6,8 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/features/player/domain/subtitle_style.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
+import 'package:freeflix/features/player/domain/subtitle_style.dart';
+import 'package:freeflix/features/settings/presentation/player_settings_provider.dart';
 
 void main() {
   group('relativeSizeFor', () {

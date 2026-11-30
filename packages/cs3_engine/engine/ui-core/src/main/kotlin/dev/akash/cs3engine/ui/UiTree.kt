@@ -24,7 +24,7 @@ import androidx.appcompat.widget.SwitchCompat
 import androidx.recyclerview.widget.RecyclerView
 
 /**
- * An extension's window as the tree SkyStream's sheet draws (the spec's "The protocol"): meaning only
+ * An extension's window as the tree FreeFlix's sheet draws (the spec's "The protocol"): meaning only
  * (text, controls, structure), never sizes or colours. Every platform reads its views with it: Android
  * the real ones, the JVM its stand-ins. Main thread only. [references] gives the extension's own words for
  * one of its resource ids: Android leaves a layout's reference to them as "@id" when the app's theme can't

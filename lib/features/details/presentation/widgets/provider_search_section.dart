@@ -1,14 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 
 import '../../../../core/router/app_router.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/utils/image_fallbacks.dart';
-import 'package:skystream/features/search/presentation/search_provider.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/utils/image_fallbacks.dart';
+import 'package:freeflix/features/search/presentation/search_provider.dart';
 
 import '../../../../shared/widgets/cards_wrapper.dart';
 
@@ -17,7 +18,7 @@ import '../../../../shared/widgets/shimmer_placeholder.dart';
 import '../../../../shared/widgets/thumbnail_error_placeholder.dart';
 import '../../../../shared/widgets/loading_indicator.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../../search/presentation/widgets/check_section.dart';
 import 'source_section_card.dart';
@@ -307,6 +308,12 @@ class _ProviderSearchSectionState extends ConsumerState<ProviderSearchSection> {
                                           ) ??
                                           '',
                                       fit: BoxFit.cover,
+                                      memCacheWidth: ImageUtils.coverDecodeWidth(
+                                        context,
+                                        width: 90,
+                                        sourceAspectRatio:
+                                            ImageUtils.posterAspectRatio,
+                                      ),
                                       placeholder: (_, _) =>
                                           ShimmerPlaceholder(borderRadius: 8),
                                       errorWidget: (_, _, _) =>

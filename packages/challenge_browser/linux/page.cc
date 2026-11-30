@@ -130,7 +130,7 @@ void Page::Evaluate(const gchar* script, ChallengeBrowserPageHostApiResponseHand
 
 void Page::EvaluateIsolated(const gchar* script, ChallengeBrowserPageHostApiResponseHandle* response) {
   webkit_web_view_evaluate_javascript(
-      web_view_, script, -1, "skystream", nullptr, nullptr,
+      web_view_, script, -1, "freeflix", nullptr, nullptr,
       [](GObject* web_view, GAsyncResult* result, gpointer data) {
         g_autoptr(ChallengeBrowserPageHostApiResponseHandle) response = CHALLENGE_BROWSER_PAGE_HOST_API_RESPONSE_HANDLE(data);
         g_autoptr(GError) error = nullptr;

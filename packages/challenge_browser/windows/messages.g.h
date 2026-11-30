@@ -409,7 +409,7 @@ class PageHostApi {
   virtual void UserAgent(
     int64_t page_id,
     std::function<void(ErrorOr<std::string> reply)> result) = 0;
-  // Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): SkyStream's clearances keep the
+  // Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): FreeFlix's clearances keep the
   // engine's own, which earned them.
   virtual std::optional<FlutterError> SetUserAgent(
     int64_t page_id,

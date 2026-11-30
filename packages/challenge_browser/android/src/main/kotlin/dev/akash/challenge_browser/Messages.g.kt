@@ -621,7 +621,7 @@ interface PageHostApi {
   suspend fun deleteCookies(pageId: Long, url: String, name: String?)
   suspend fun userAgent(pageId: Long): String
   /**
-   * Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): SkyStream's clearances keep the
+   * Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): FreeFlix's clearances keep the
    * engine's own, which earned them.
    */
   fun setUserAgent(pageId: Long, userAgent: String)

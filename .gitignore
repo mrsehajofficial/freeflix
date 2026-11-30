@@ -87,8 +87,8 @@ packages/flutter_torrent_server/go_src/.gradle/
 /coverage/
 plugins/
 keystore/
-skystream-plugins/
-skystream-tools/
+freeflix-plugins/
+freeflix-tools/
 tree-shaking-test*.js
 
 # No trailing slash: a symlink named node_modules is a file to git, and `node_modules/` let one in.
@@ -110,3 +110,4 @@ docs/superpowers/*
 
 # The QoE suite's generated media (tool/qoe/mkmedia.sh).
 tool/qoe/media/
+backend/

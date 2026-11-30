@@ -16,7 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** What CloudStream keeps about a person's watching, as plugins read it. SkyStream keeps none of it. */
+/** What CloudStream keeps about a person's watching, as plugins read it. FreeFlix keeps none of it. */
 class LibraryStateTest {
     @Test
     fun `watch states keep CloudStream's order and ids`() {

@@ -44,7 +44,7 @@ class WebPagesTest {
         val pages = Recording()
         WebPages.install(pages)
         val view = WebView(context)
-        view.settings.userAgentString = "SkyStreamTest/1.0"
+        view.settings.userAgentString = "FreeFlixTest/1.0"
         val bridge = Any()
         view.addJavascriptInterface(bridge, "Bridge")
         view.loadUrl("https://site.test/login", mapOf("Referer" to "https://site.test/"))
@@ -52,7 +52,7 @@ class WebPagesTest {
         var answer: String? = null
         view.evaluateJavascript("document.title") { answer = it }
         view.destroy()
-        val load = Triple<String?, Map<String, String>, String?>("https://site.test/login", mapOf("Referer" to "https://site.test/"), "SkyStreamTest/1.0")
+        val load = Triple<String?, Map<String, String>, String?>("https://site.test/login", mapOf("Referer" to "https://site.test/"), "FreeFlixTest/1.0")
         assertEquals(listOf(load, load), pages.loads)
         assertEquals(listOf("document.title"), pages.scripts)
         assertEquals("\"answered\"", answer)

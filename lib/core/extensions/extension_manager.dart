@@ -139,7 +139,7 @@ class ExtensionManager extends _$ExtensionManager {
   }
 
   @override
-  List<SkyStreamProvider> build() {
+  List<FreeFlixProvider> build() {
     _engine = ref.watch(jsEngineProvider);
     _storageService = ref.watch(pluginStorageServiceProvider);
     return [];
@@ -147,7 +147,7 @@ class ExtensionManager extends _$ExtensionManager {
 
   /// Providers from other extension systems (CloudStream), by source. They sit beside the JS
   /// plugins' providers in [state] and are left alone by plugin syncs.
-  final Map<String, List<SkyStreamProvider>> _externalProviders = {};
+  final Map<String, List<FreeFlixProvider>> _externalProviders = {};
 
   /// Sources expected to report through [setExternalProviders] that have not yet.
   final Set<String> _pendingExternalSources = {};
@@ -162,9 +162,9 @@ class ExtensionManager extends _$ExtensionManager {
   bool hasPendingExternalSources() => _pendingExternalSources.isNotEmpty;
 
   /// Replaces [source]'s providers with [providers].
-  void setExternalProviders(String source, List<SkyStreamProvider> providers) {
+  void setExternalProviders(String source, List<FreeFlixProvider> providers) {
     final previous = {
-      for (final p in _externalProviders[source] ?? const <SkyStreamProvider>[]) p.packageName,
+      for (final p in _externalProviders[source] ?? const <FreeFlixProvider>[]) p.packageName,
     };
     _externalProviders[source] = List.unmodifiable(providers);
     _pendingExternalSources.remove(source);
@@ -174,7 +174,7 @@ class ExtensionManager extends _$ExtensionManager {
     ];
   }
 
-  bool _isExternal(SkyStreamProvider provider) =>
+  bool _isExternal(FreeFlixProvider provider) =>
       _externalProviders.values.any((list) => list.contains(provider));
 
   /// Called by the extensions feature when installed plugins change, so core
@@ -251,7 +251,7 @@ class ExtensionManager extends _$ExtensionManager {
 
       for (int i = 0; i < sortedPlugins.length; i += batchSize) {
         final batch = sortedPlugins.skip(i).take(batchSize);
-        final batchLoads = <Future<List<SkyStreamProvider>>>[];
+        final batchLoads = <Future<List<FreeFlixProvider>>>[];
 
         for (final plugin in batch) {
           final alreadyLoaded = _hasLoadedProviders(plugin.packageName);
@@ -284,7 +284,7 @@ class ExtensionManager extends _$ExtensionManager {
       // Unload Removed Plugins
       final installedPackageNames = installed.map((e) => e.packageName).toSet();
 
-      final providersToRemove = <SkyStreamProvider>[];
+      final providersToRemove = <FreeFlixProvider>[];
 
       for (final provider in state) {
         if (_isExternal(provider)) continue;
@@ -299,7 +299,7 @@ class ExtensionManager extends _$ExtensionManager {
             "ExtensionManager: Unloading ${providersToRemove.length} providers",
           );
         }
-        final newState = List<SkyStreamProvider>.from(state);
+        final newState = List<FreeFlixProvider>.from(state);
         for (final p in providersToRemove) {
           if (kDebugMode) {
             debugPrint(
@@ -365,7 +365,7 @@ class ExtensionManager extends _$ExtensionManager {
   /// Dynamic provider mode: when plugin.json has `"providers": []` (empty array),
   /// a bootstrap JsBasedProvider is created to call `getProviders()` and fetch
   /// the live list, then fan-out into sub-providers exactly like the static path.
-  Future<List<SkyStreamProvider>> _loadPlugin(ExtensionPlugin plugin) async {
+  Future<List<FreeFlixProvider>> _loadPlugin(ExtensionPlugin plugin) async {
     if (_engine == null || _storageService == null) return [];
     try {
       // SHA-256 verification of plugin.js against meta.json's installSha256
@@ -482,7 +482,7 @@ class ExtensionManager extends _$ExtensionManager {
         );
 
         // Fan-out — identical structure to the static path below.
-        final results = <SkyStreamProvider>[];
+        final results = <FreeFlixProvider>[];
         for (final sub in dynamicProviders) {
           if (!_isSubProviderEnabled(plugin.packageName, sub.id)) continue;
           final subId = sub.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '_');
@@ -515,7 +515,7 @@ class ExtensionManager extends _$ExtensionManager {
 
       // ── Static provider fan-out ───────────────────────────────────────────
       if (plugin.providers != null && plugin.providers!.isNotEmpty) {
-        final results = <SkyStreamProvider>[];
+        final results = <FreeFlixProvider>[];
         for (final sub in plugin.providers!) {
           if (!_isSubProviderEnabled(plugin.packageName, sub.id)) continue;
           final subId = sub.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '_');
@@ -590,7 +590,7 @@ class ExtensionManager extends _$ExtensionManager {
   }
 
   /// First loaded provider belonging to [packageName], or null.
-  SkyStreamProvider? _firstLoadedProvider(String packageName) {
+  FreeFlixProvider? _firstLoadedProvider(String packageName) {
     try {
       return state.firstWhere(
         (p) =>
@@ -629,7 +629,7 @@ class ExtensionManager extends _$ExtensionManager {
     return false;
   }
 
-  void _addProvider(SkyStreamProvider provider) {
+  void _addProvider(FreeFlixProvider provider) {
     if (!state.any((p) => p.packageName == provider.packageName)) {
       if (kDebugMode) {
         debugPrint(
@@ -646,9 +646,9 @@ class ExtensionManager extends _$ExtensionManager {
     }
   }
 
-  List<SkyStreamProvider> getAllProviders() => state;
+  List<FreeFlixProvider> getAllProviders() => state;
 
-  SkyStreamProvider? getProvider(String packageName) {
+  FreeFlixProvider? getProvider(String packageName) {
     try {
       return state.firstWhere((p) => p.packageName == packageName);
     } catch (_) {
@@ -685,7 +685,7 @@ class ActiveProvider extends _$ActiveProvider {
   bool _initialLoadDone = false;
 
   @override
-  SkyStreamProvider? build() {
+  FreeFlixProvider? build() {
     // Safety net: when sync finishes but no further extensionManager state
     // change fires, check one final time for the target provider.
     ref.listen(pluginSyncCompleteProvider, (_, complete) {
@@ -761,7 +761,7 @@ class ActiveProvider extends _$ActiveProvider {
     return null;
   }
 
-  void _loadFromStorage(List<SkyStreamProvider> currentProviders) {
+  void _loadFromStorage(List<FreeFlixProvider> currentProviders) {
     final storage = ref.read(settingsRepositoryProvider);
     final id = storage.getActiveProviderId();
 
@@ -785,7 +785,7 @@ class ActiveProvider extends _$ActiveProvider {
     }
   }
 
-  Future<void> set(SkyStreamProvider? provider) async {
+  Future<void> set(FreeFlixProvider? provider) async {
     state = provider;
     _targetProviderId = null;
     ref.read(providerResolutionLoadingProvider.notifier).set(false);

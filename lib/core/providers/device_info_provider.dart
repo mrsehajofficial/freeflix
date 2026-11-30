@@ -60,6 +60,25 @@ class DeviceProfile {
   bool get isLowEnd => tier == DeviceTier.low;
 }
 
+/// Lightweight, synchronous view of the resolved [DeviceProfile] for widgets
+/// and utilities that do not have a Riverpod [WidgetRef] (such as
+/// [ShimmerPlaceholder], [MatteGlassPill], and [TmdbConfig]).
+///
+/// Updated once when [deviceProfileProvider] resolves in `MyApp`.
+class DeviceCapabilities {
+  const DeviceCapabilities._();
+
+  static DeviceProfile _profile = const DeviceProfile();
+
+  static DeviceProfile get profile => _profile;
+  static bool get isLowEnd => _profile.isLowEnd;
+  static bool get isTv => _profile.isTv;
+
+  static void setProfile(DeviceProfile profile) {
+    _profile = profile;
+  }
+}
+
 /// Whether a handset or tablet turns its screen when an app asks.
 ///
 /// iPadOS 26.5 and 27 refuse in both windowing modes, and Android 16 (API 36)

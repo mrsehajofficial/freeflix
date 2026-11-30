@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:challenge_browser/challenge_browser.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/cloudstream/extension_ui/extension_pages.dart';
+import 'package:freeflix/core/cloudstream/extension_ui/extension_pages.dart';
 
 import 'fake_page_browser.dart';
 
@@ -19,7 +19,7 @@ Map<String, dynamic> _open({
   'node': 9,
   'url': 'https://site.test/login',
   'headers': {'Referer': 'https://site.test/'},
-  'userAgent': 'SkyStreamTest/1.0 (sign-in)',
+  'userAgent': 'FreeFlixTest/1.0 (sign-in)',
   'interfaces': interfaces,
   'answering': answering,
 };
@@ -48,7 +48,7 @@ void main() {
       ),
       report.call,
     );
-    expect(browser.agent, 'SkyStreamTest/1.0 (sign-in)');
+    expect(browser.agent, 'FreeFlixTest/1.0 (sign-in)');
     expect(browser.scripts, [
       requestsScript('POST'),
       interfacesScript('POST', {
@@ -185,9 +185,9 @@ void main() {
     expect(requestsScript('P'), contains('var post = P;'));
     expect(requestsScript('P'), contains("'cs3-req': 1"));
     final interfaces = interfacesScript('P', {
-      'SkyStreamTest': ['signedIn'],
+      'FreeFlixTest': ['signedIn'],
     });
-    expect(interfaces, contains('{"SkyStreamTest":["signedIn"]}'));
+    expect(interfaces, contains('{"FreeFlixTest":["signedIn"]}'));
     expect(interfaces, contains("'cs3-js': 1"));
   });
 
@@ -222,7 +222,7 @@ void main() {
   });
 
   test("a page whose window asks for the whole screen after it opened gets that page's script then, once", () async {
-    // Opened before its window turned full screen, a desktop page had no × of its own, and SkyStream draws none over a
+    // Opened before its window turned full screen, a desktop page had no × of its own, and FreeFlix draws none over a
     // page: no way out.
     final desktop = ExtensionPages(create: () async => browser, desktop: true);
     await desktop.open(_open(), report.call);
@@ -545,7 +545,7 @@ void main() {
       expect(browser.answered.single, (id: 2, accept: false, text: null));
     });
 
-    test('a client that leaves one to the app has SkyStream show it; pages that are windows of their own step aside meanwhile', () async {
+    test('a client that leaves one to the app has FreeFlix show it; pages that are windows of their own step aside meanwhile', () async {
       final shown = <PageDialog>[];
       final person = Completer<({bool accept, String? text})>();
       pages.dialogs = (dialog, gone) {
@@ -596,7 +596,7 @@ void main() {
       expect(two.showsDialog, isFalse);
     });
 
-    test("SkyStream's dialog hears when its page goes", () async {
+    test("FreeFlix's dialog hears when its page goes", () async {
       Future<void>? gone;
       final person = Completer<({bool accept, String? text})>();
       pages.dialogs = (dialog, pageGone) {
@@ -618,7 +618,7 @@ void main() {
     });
 
     test(
-      "closing a page lets go of SkyStream's dialog at once, though an eval ahead of the close waits on it",
+      "closing a page lets go of FreeFlix's dialog at once, though an eval ahead of the close waits on it",
       () async {
         // Part 2's review (2a): an eval waits while the page is held in its dialog, and the close waited behind it, so
         // the dialog lingered after its window went (up to 10 s per eval: challenge_browser's limit; here, for ever).
@@ -626,7 +626,7 @@ void main() {
         pages.dialogs = (dialog, pageGone) {
           gone = pageGone;
           final person = Completer<({bool accept, String? text})>();
-          // As SkyStream's dialog does: it closes itself, cancelled, when its page goes.
+          // As FreeFlix's dialog does: it closes itself, cancelled, when its page goes.
           unawaited(pageGone.then((_) => person.isCompleted ? null : person.complete((accept: false, text: null))));
           return person.future;
         };
@@ -725,7 +725,7 @@ void main() {
       report.answers['dialog'] = {'show': true};
       await two.open(_open(), report.call);
       await two.open({..._open(rid: 5), 'node': 10}, report.call);
-      // The first page's eval runs a while (it holds nothing); the second page shows SkyStream's dialog.
+      // The first page's eval runs a while (it holds nothing); the second page shows FreeFlix's dialog.
       final saving = Completer<void>();
       browser.held = saving;
       unawaited(two.eval(4, 'autoSave()'));
@@ -761,7 +761,7 @@ void main() {
         chrome.complete();
         browser.controller.add(PageFinished(Uri.parse('https://other.test/')));
         await _settle();
-        expect(report.types.last, 'finished', reason: "while SkyStream's dialog waits for the person");
+        expect(report.types.last, 'finished', reason: "while FreeFlix's dialog waits for the person");
         expect(pages.showsDialog, isTrue);
         person.complete((accept: true, text: null));
         await _settle();

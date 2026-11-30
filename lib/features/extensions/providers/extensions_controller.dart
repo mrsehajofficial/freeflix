@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'dart:async';
@@ -10,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/extensions/models/extension_plugin.dart';
 import '../../../../core/extensions/models/extension_repository.dart';
+import '../../../../core/extensions/base_provider.dart';
 import '../../../../core/extensions/extension_manager.dart';
 import '../../../../core/extensions/providers.dart';
 import '../../../../core/extensions/services/repository_service.dart';
@@ -17,6 +19,18 @@ import '../../../core/models/extension_update_report.dart';
 import '../../../core/storage/settings_repository.dart';
 
 part 'extensions_controller.g.dart';
+
+class ExtensionBootstrapStatusNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void setStatus(String? status) => state = status;
+}
+
+final extensionBootstrapStatusProvider =
+    NotifierProvider<ExtensionBootstrapStatusNotifier, String?>(
+      ExtensionBootstrapStatusNotifier.new,
+    );
 
 // State for the Extensions Screen (Sealed Class Hierarchy)
 sealed class ExtensionsState {
@@ -89,6 +103,22 @@ class ExtensionsController extends _$ExtensionsController {
   /// apart by.
   static const String seenPluginsKey = 'extension_seen_plugins';
 
+  /// SharedPreferences key recording that the first-launch Universe repository
+  /// and starter providers have been bootstrapped.
+  static const String universeBootstrappedKey = 'universe_bootstrapped_v1';
+
+  /// Curated starter providers installed from the Universe repository on a
+  /// fresh install, ordered by priority (first available becomes default).
+  static const List<String> defaultUniversePackages = <String>[
+    'com.igris.repo.cinestream',
+    'dev.akash.stars.4khd',
+    'com.rivestream.plugin',
+    'dev.akash.stars.hdhub4u',
+    'com.igris.repo.movies4u',
+    'com.igris.repo.hianime',
+    'com.igris.repo.katdrama',
+  ];
+
   bool _initialized = false;
 
   /// Whether a repository the user saved did not load at launch: it may be
@@ -99,6 +129,89 @@ class ExtensionsController extends _$ExtensionsController {
   @override
   ExtensionsState build() {
     return const ExtensionsLoading();
+  }
+
+  /// On a fresh install (no repos and no installed plugins yet), installs the
+  /// `universe` repository collection, installs the curated starter providers,
+  /// and selects the first available provider as default.
+  Future<void> bootstrapUniverseDefaults() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(universeBootstrappedKey) == true) {
+        await _ensureDefaultActiveProvider();
+        return;
+      }
+
+      final existingRepos = prefs.getStringList(repoUrlsKey) ?? const [];
+      if (existingRepos.isNotEmpty || state.installedPlugins.isNotEmpty) {
+        await prefs.setBool(universeBootstrappedKey, true);
+        await _ensureDefaultActiveProvider();
+        return;
+      }
+
+      // Mark initialized so addRepository/installPlugins don't collide with
+      // ensureInitialized() later.
+      _initialized = true;
+
+      final statusNotifier =
+          ref.read(extensionBootstrapStatusProvider.notifier);
+      statusNotifier.setStatus('Installing extensions...');
+
+      await addRepository('universe');
+
+      final byPackage = <String, ExtensionPlugin>{};
+      for (final list in state.availablePlugins.values) {
+        for (final plugin in list) {
+          byPackage.putIfAbsent(plugin.packageName, () => plugin);
+        }
+      }
+
+      final toInstall = <ExtensionPlugin>[
+        for (final pkg in defaultUniversePackages)
+          if (byPackage.containsKey(pkg)) byPackage[pkg]!,
+      ];
+
+      if (toInstall.isNotEmpty) {
+        statusNotifier.setStatus(
+          'Installing ${toInstall.length} starter extensions...',
+        );
+        await installPlugins(toInstall, quiet: true);
+        await prefs.setBool(universeBootstrappedKey, true);
+      }
+
+      statusNotifier.setStatus('Selecting default provider...');
+      await _ensureDefaultActiveProvider();
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('Universe bootstrap failed (will retry next launch): $e');
+      }
+    } finally {
+      ref.read(extensionBootstrapStatusProvider.notifier).setStatus(null);
+    }
+  }
+
+  Future<void> _ensureDefaultActiveProvider() async {
+    final settings = ref.read(settingsRepositoryProvider);
+    if (settings.getActiveProviderId() != null) return;
+    if (ref.read(activeProviderProvider) != null) return;
+
+    final providers = ref.read(extensionManagerProvider);
+    if (providers.isEmpty) return;
+
+    FreeFlixProvider? preferred;
+    for (final pkg in defaultUniversePackages) {
+      for (final p in providers) {
+        if (p.packageName == pkg) {
+          preferred = p;
+          break;
+        }
+      }
+      if (preferred != null) break;
+    }
+
+    await ref
+        .read(activeProviderProvider.notifier)
+        .set(preferred ?? providers.first);
   }
 
   /// Call once (e.g. from Extensions screen or app startup) to load plugins and repos.

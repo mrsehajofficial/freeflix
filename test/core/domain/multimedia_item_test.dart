@@ -4,7 +4,7 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
 
 MultimediaItem _roundTrip(MultimediaItem item) =>
     MultimediaItem.fromJson(item.toJson());
@@ -165,7 +165,7 @@ void main() {
     });
 
     test("an extractor's Unknown is no quality, and nonsense is ignored", () {
-      // Qualities.Unknown in skystream-extractors and CloudStream: plugins
+      // Qualities.Unknown in freeflix-extractors and CloudStream: plugins
       // pass extractor links on as they are.
       expect(parseStreamQuality(400), isNull);
       expect(parseStreamQuality(null), isNull);

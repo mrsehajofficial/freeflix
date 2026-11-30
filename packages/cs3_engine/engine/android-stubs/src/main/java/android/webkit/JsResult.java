@@ -2,10 +2,10 @@ package android.webkit;
 
 /**
  * A page dialog's answer, which the extension's chrome client gives (Phase 7c's §8): confirm or cancel, once, from any
- * thread, now or later. SkyStream's stand-in hears it through its receiver, as Android's WebView does through its own.
+ * thread, now or later. FreeFlix's stand-in hears it through its receiver, as Android's WebView does through its own.
  */
 public class JsResult {
-    /** Hears the answer: SkyStream's own, as Android's (hidden) one is its WebView's. */
+    /** Hears the answer: FreeFlix's own, as Android's (hidden) one is its WebView's. */
     public interface ResultReceiver {
         void onJsResultComplete(JsResult result);
     }

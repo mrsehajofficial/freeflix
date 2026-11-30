@@ -8,7 +8,7 @@ import java.util.WeakHashMap
 
 /**
  * Lists in hidden extension windows, made as tall as all their items. A RecyclerView or ListView binds
- * only what fits, and SkyStream's sheet shows every item. Nobody sees the list either way, and its item
+ * only what fits, and FreeFlix's sheet shows every item. Nobody sees the list either way, and its item
  * views then stay bound for the session, so an action reaches the item it was aimed at. Main thread only.
  */
 internal object Lists {

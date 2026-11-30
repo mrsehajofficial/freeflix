@@ -1,6 +1,6 @@
 # challenge_browser
 
-Runs one short-lived page in the platform's own browser engine, hidden or shown, so SkyStream can clear a site's check (Cloudflare and the like) and resolve pages the way a browser would.
+Runs one short-lived page in the platform's own browser engine, hidden or shown, so FreeFlix can clear a site's check (Cloudflare and the like) and resolve pages the way a browser would.
 
 | Platform | Engine | Shown as |
 |---|---|---|

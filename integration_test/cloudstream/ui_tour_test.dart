@@ -1,5 +1,5 @@
-/// The CloudStream UI in SkyStream: the Settings tile, the CloudStream screen, the provider
-/// list with the CloudStream badge, a CloudStream provider's home page on SkyStream's home, and
+/// The CloudStream UI in FreeFlix: the Settings tile, the CloudStream screen, the provider
+/// list with the CloudStream badge, a CloudStream provider's home page on FreeFlix's home, and
 /// the global switch hiding the providers. Saves a PNG of each screen to the temporary
 /// directory and prints its path (`CS3-UI`). Installs Internet Archive if it is missing, and
 /// removes whatever it added.
@@ -10,9 +10,9 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/features/cloudstream/presentation/cloudstream_badge.dart';
-import 'package:skystream/shared/widgets/custom_widgets.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/features/cloudstream/presentation/cloudstream_badge.dart';
+import 'package:freeflix/shared/widgets/custom_widgets.dart';
 
 import 'support.dart';
 

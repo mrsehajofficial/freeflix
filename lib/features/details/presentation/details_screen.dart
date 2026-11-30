@@ -12,13 +12,15 @@ import '../../../core/utils/image_fallbacks.dart';
 import '../../../core/utils/image_utils.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:skystream/core/utils/layout_constants.dart';
-import 'package:skystream/core/utils/responsive_breakpoints.dart';
+import 'package:freeflix/core/utils/layout_constants.dart';
+import 'package:freeflix/core/utils/responsive_breakpoints.dart';
 
-import 'package:skystream/shared/widgets/custom_widgets.dart';
+import 'package:freeflix/shared/widgets/custom_widgets.dart';
 
 import '../../library/presentation/library_provider.dart';
 import '../../library/presentation/library_state.dart';
+import '../../social/presentation/social_provider.dart';
+import '../../social/presentation/widgets/playlist_dialogs.dart';
 
 import 'details_controller.dart';
 import "widgets/details_layout_widgets.dart";
@@ -29,7 +31,7 @@ import "../../../shared/widgets/loading_indicator.dart";
 import "../../../shared/widgets/check_line.dart";
 import "../../../core/extensions/extension_manager.dart";
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 class DetailsScreen extends ConsumerStatefulWidget {
   final MultimediaItem item;
@@ -112,6 +114,9 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
       ),
     );
     final libraryNotifier = ref.read(libraryProvider.notifier);
+    final isPrivateBookmarked = ref.watch(
+      socialProvider.select((s) => s.isPrivatelyBookmarked(widget.item.url)),
+    );
     final isLarge = context.isTabletOrLarger;
 
     final detailsAsync = ref.watch(
@@ -257,6 +262,46 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
               ),
             ),
             actions: [
+              Focus(
+                descendantsAreTraversable: false,
+                child: IconButton(
+                  tooltip: 'Add to Playlist',
+                  icon: const Icon(
+                    Icons.playlist_add_rounded,
+                    color: Colors.white,
+                  ),
+                  onPressed: () => showAddToPlaylistSheet(context, item),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.black45,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Focus(
+                descendantsAreTraversable: false,
+                child: IconButton(
+                  tooltip: isPrivateBookmarked
+                      ? 'Remove Private Bookmark'
+                      : 'Private Bookmark',
+                  icon: Icon(
+                    isPrivateBookmarked
+                        ? Icons.lock_rounded
+                        : Icons.lock_outline_rounded,
+                    color: isPrivateBookmarked
+                        ? Theme.of(context).colorScheme.secondary
+                        : Colors.white,
+                  ),
+                  onPressed: () => ref
+                      .read(socialProvider.notifier)
+                      .togglePrivateBookmark(item),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.black45,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
               Focus(
                 descendantsAreTraversable: false,
                 child: IconButton(
@@ -476,6 +521,50 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
           ),
         ),
         actions: [
+          // Add to Playlist — D-pad reachable
+          IconButton(
+            tooltip: 'Add to Playlist',
+            icon: Icon(Icons.playlist_add_rounded, color: textColor),
+            onPressed: () => showAddToPlaylistSheet(context, item),
+            style: IconButton.styleFrom(
+              backgroundColor: isDark ? Colors.black45 : Colors.white54,
+              foregroundColor: textColor,
+            ),
+          ),
+          const SizedBox(width: 4),
+          // Private Bookmark — D-pad reachable
+          IconButton(
+            tooltip: ref.watch(
+              socialProvider.select(
+                (s) => s.isPrivatelyBookmarked(item.url),
+              ),
+            )
+                ? 'Remove Private Bookmark'
+                : 'Private Bookmark',
+            icon: Icon(
+              ref.watch(
+                socialProvider.select(
+                  (s) => s.isPrivatelyBookmarked(item.url),
+                ),
+              )
+                  ? Icons.lock_rounded
+                  : Icons.lock_outline_rounded,
+              color: ref.watch(
+                socialProvider.select(
+                  (s) => s.isPrivatelyBookmarked(item.url),
+                ),
+              )
+                  ? Theme.of(context).colorScheme.secondary
+                  : textColor,
+            ),
+            onPressed: () =>
+                ref.read(socialProvider.notifier).togglePrivateBookmark(item),
+            style: IconButton.styleFrom(
+              backgroundColor: isDark ? Colors.black45 : Colors.white54,
+              foregroundColor: textColor,
+            ),
+          ),
+          const SizedBox(width: 4),
           // Bookmark — D-pad reachable
           IconButton(
             icon: Icon(
@@ -533,6 +622,7 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _buildCloseFriendBookmarkBanner(context, item),
         // Loading / Error / Season chips
         if (detailsState is AsyncLoading)
           Column(
@@ -590,6 +680,66 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
     );
   }
 
+  Widget _buildCloseFriendBookmarkBanner(
+    BuildContext context,
+    MultimediaItem item,
+  ) {
+    final matches = ref.watch(
+      socialProvider.select((s) {
+        final targetUrl = item.url;
+        final targetTitle = item.title.trim().toLowerCase();
+        return s.sharedPrivateBookmarks
+            .where(
+              (b) =>
+                  b.itemUrl == targetUrl ||
+                  (targetTitle.isNotEmpty &&
+                      b.title.trim().toLowerCase() == targetTitle),
+            )
+            .toList();
+      }),
+    );
+
+    if (matches.isEmpty) return const SizedBox.shrink();
+
+    final theme = Theme.of(context);
+    final friends = matches
+        .map((m) => '@${m.ownerUsername}')
+        .toSet()
+        .join(', ');
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.65),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: theme.colorScheme.secondary.withValues(alpha: 0.45),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.favorite_rounded,
+            size: 16,
+            color: theme.colorScheme.secondary,
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              'In $friends\'s Private Bookmarks',
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSecondaryContainer,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   List<Widget> _buildMobileSlivers(
     BuildContext context,
     MultimediaItem item,
@@ -605,6 +755,7 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              _buildCloseFriendBookmarkBanner(context, item),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -649,7 +800,17 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .headlineSmall
-                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                          shadows: const [
+                                            Shadow(
+                                              blurRadius: 8,
+                                              color: Colors.black87,
+                                              offset: Offset(0, 1),
+                                            ),
+                                          ],
+                                        ),
                                   ),
                                 )
                               : Text(
@@ -657,7 +818,15 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: Theme.of(context).brightness ==
+                                                Brightness.dark
+                                            ? Colors.white
+                                            : Theme.of(context)
+                                                .colorScheme
+                                                .onSurface,
+                                      ),
                                 ),
                         ),
                         const SizedBox(height: 8),

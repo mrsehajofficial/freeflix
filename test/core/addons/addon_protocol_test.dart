@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/addons/data/addon_stream_service.dart';
-import 'package:skystream/core/addons/data/debrid_service.dart';
-import 'package:skystream/core/addons/models/addon_manifest.dart';
-import 'package:skystream/core/addons/models/addon_stream_source.dart';
+import 'package:freeflix/core/addons/data/addon_stream_service.dart';
+import 'package:freeflix/core/addons/data/debrid_service.dart';
+import 'package:freeflix/core/addons/models/addon_manifest.dart';
+import 'package:freeflix/core/addons/models/addon_stream_source.dart';
 
 void main() {
   group('AddonTransport', () {

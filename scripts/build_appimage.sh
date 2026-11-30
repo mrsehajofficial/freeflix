@@ -2,7 +2,7 @@
 # Packs a Linux release bundle into an AppImage.
 #
 #   scripts/build_appimage.sh ARCH BUNDLE_DIR OUTPUT
-#   scripts/build_appimage.sh x64 build/linux/x64/release/bundle skystream-linux-x64.AppImage
+#   scripts/build_appimage.sh x64 build/linux/x64/release/bundle freeflix-linux-x64.AppImage
 #
 # ARCH is the bundle's, x64 or arm64. The AppImage runs where the bundle does:
 # on that architecture, with a glibc at least as new as the build machine's
@@ -11,7 +11,7 @@
 # and its AppRun names whichever is missing.
 #
 # appimagetool and the AppImage runtime are pinned releases, checked against
-# their SHA-256 before use and kept in ~/.cache/skystream-appimage. To build
+# their SHA-256 before use and kept in ~/.cache/freeflix-appimage. To build
 # with another appimagetool, set APPIMAGETOOL to its executable; the runtime
 # stays the pinned one.
 set -euo pipefail
@@ -31,7 +31,7 @@ declare -A RUNTIME_SHA256=(
 # which Wayland compositors report as the window's app ID. The desktop file,
 # the icon and the AppStream entry are named after it, so the window gets the
 # launcher's name and icon.
-APP_ID=dev.akash.skystream
+APP_ID=dev.sehaj.freeflix
 
 die() {
   echo "error: $*" >&2
@@ -46,7 +46,7 @@ case "$1" in
 esac
 bundle="$2"
 output="$(realpath -m "$3")"
-[[ -x "$bundle/skystream" ]] || die "no skystream binary in '$bundle'; run 'flutter build linux --release' first"
+[[ -x "$bundle/freeflix" ]] || die "no freeflix binary in '$bundle'; run 'flutter build linux --release' first"
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 packaging="$root/linux/packaging/appimage"
@@ -56,7 +56,7 @@ version="$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' "$root/pubspec.yaml")"
 # The release date AppStream shows: the commit's, so a rebuild matches.
 date="$(git -C "$root" log -1 --format=%cs 2>/dev/null || date -u +%F)"
 
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/skystream-appimage"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/freeflix-appimage"
 
 # Downloads URL to DEST unless DEST already has the SHA256.
 fetch() {
@@ -100,11 +100,11 @@ fi
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-appdir="$work/SkyStream.AppDir"
+appdir="$work/FreeFlix.AppDir"
 
-echo "==> Packing $bundle ($arch, SkyStream $version)"
-mkdir -p "$appdir/opt/skystream"
-cp -a "$bundle/." "$appdir/opt/skystream/"
+echo "==> Packing $bundle ($arch, FreeFlix $version)"
+mkdir -p "$appdir/opt/freeflix"
+cp -a "$bundle/." "$appdir/opt/freeflix/"
 install -m 755 "$packaging/AppRun" "$appdir/AppRun"
 install -Dm 644 "$packaging/$APP_ID.desktop" "$appdir/usr/share/applications/$APP_ID.desktop"
 ln -s "usr/share/applications/$APP_ID.desktop" "$appdir/$APP_ID.desktop"

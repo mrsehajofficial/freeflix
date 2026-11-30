@@ -153,7 +153,7 @@ class JvmPagesTest {
     }
 
     private fun pageView(): WebView = WebView(Context()).apply {
-        settings.userAgentString = "SkyStreamTest/1.0"
+        settings.userAgentString = "FreeFlixTest/1.0"
         webViewClient = Client()
         webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView, newProgress: Int) {
@@ -175,7 +175,7 @@ class JvmPagesTest {
         assertEquals(host.locate(onMain { view })!!.second, node)
         assertEquals("https://site.test/login", url)
         assertEquals(mapOf("Referer" to "https://site.test/"), headers)
-        assertEquals("SkyStreamTest/1.0", agent)
+        assertEquals("FreeFlixTest/1.0", agent)
         assertEquals(mapOf("Bridge" to listOf("signedIn")), interfaces)
         onMain { view.loadUrl("https://site.test/next") }
         assertEquals(listOf("https://site.test/next"), bridge.navigated)
@@ -590,7 +590,7 @@ class JvmPagesTest {
     }
 
     @Test
-    fun `a chrome client that leaves a dialog to the app has SkyStream show it`() {
+    fun `a chrome client that leaves a dialog to the app has FreeFlix show it`() {
         screenWith {
             WebView(Context()).apply {
                 webChromeClient = WebChromeClient()

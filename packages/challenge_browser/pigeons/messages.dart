@@ -153,7 +153,7 @@ abstract class PageHostApi {
   @async
   String userAgent(int pageId);
 
-  /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): SkyStream's clearances keep the
+  /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): FreeFlix's clearances keep the
   /// engine's own, which earned them.
   void setUserAgent(int pageId, String userAgent);
 

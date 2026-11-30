@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 
 import '../../../../core/addons/models/addon_meta.dart';
 import '../../../../core/storage/episode_watch_repository.dart';
@@ -213,6 +214,11 @@ class AddonEpisodeCard extends ConsumerWidget {
                   : CachedNetworkImage(
                       imageUrl: thumbnail,
                       fit: BoxFit.cover,
+                      memCacheWidth: ImageUtils.coverDecodeWidth(
+                        context,
+                        width: 140,
+                        sourceAspectRatio: ImageUtils.backdropAspectRatio,
+                      ),
                       errorWidget: (context, url, error) =>
                           const ThumbnailErrorPlaceholder(),
                       placeholder: (context, url) => ColoredBox(

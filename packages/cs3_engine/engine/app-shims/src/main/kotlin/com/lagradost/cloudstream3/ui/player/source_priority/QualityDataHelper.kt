@@ -10,7 +10,7 @@ import com.lagradost.cloudstream3.utils.UiText
 import com.lagradost.cloudstream3.utils.txt
 
 /**
- * The priorities CloudStream's player sorts links by, per profile. SkyStream's player does not
+ * The priorities CloudStream's player sorts links by, per profile. FreeFlix's player does not
  * read them; a plugin that sets them reads back what it set.
  */
 object QualityDataHelper {

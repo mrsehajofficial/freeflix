@@ -26,7 +26,7 @@ class ResourcesTest {
 
     @Test
     fun `an extension's words and values come from its own table`() {
-        assertEquals("SkyStream test settings", res.getString(id("string", "title")))
+        assertEquals("FreeFlix test settings", res.getString(id("string", "title")))
         assertEquals(listOf("480p", "720p", "1080p"), res.getStringArray(id("array", "qualities")).toList())
         assertEquals(0xFF336699.toInt(), res.getColor(id("color", "accent")))
         assertEquals(32, res.getDimensionPixelSize(id("dimen", "gap")), "16dp at density 2")
@@ -55,7 +55,7 @@ class ResourcesTest {
         System.setProperty("cs3.language", "hi")
         val hindi = Resources.of(Fixtures.cs3, loader)
         assertEquals("हिन्दी", hindi.getString(id("string", "language_probe")))
-        assertEquals("SkyStream test settings", hindi.getString(id("string", "title")), "not shipped in Hindi: the default")
+        assertEquals("FreeFlix test settings", hindi.getString(id("string", "title")), "not shipped in Hindi: the default")
         assertEquals("hi", hindi.configuration.locales[0].language)
     }
 

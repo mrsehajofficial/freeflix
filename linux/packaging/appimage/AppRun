@@ -1,7 +1,7 @@
 #!/bin/sh
-# SkyStream's AppImage entry point.
+# FreeFlix's AppImage entry point.
 #
-# SkyStream takes GTK 3, WebKitGTK 4.1, libsecret and VLC from the system, as
+# FreeFlix takes GTK 3, WebKitGTK 4.1, libsecret and VLC from the system, as
 # the .deb and the tarball do, and needs a system at least as new as the one
 # it was built on. When either fails the binary can't start, and the loader
 # says so only on a terminal, which a launch from the desktop never shows. So
@@ -9,11 +9,11 @@
 # has a dialog tool.
 #
 # Nothing is exported. The binary finds its own libraries through its RUNPATH,
-# and anything set here would pass to every program SkyStream starts, the
+# and anything set here would pass to every program FreeFlix starts, the
 # browser it opens links in included.
 
 here="${APPDIR:-$(dirname "$(readlink -f "$0")")}"
-bin="$here/opt/skystream/skystream"
+bin="$here/opt/freeflix/freeflix"
 
 if command -v ldd >/dev/null 2>&1; then
   # The loader's own account: libraries it can't find, and symbol versions the
@@ -43,7 +43,7 @@ if command -v ldd >/dev/null 2>&1; then
     needs="$(printf '%s\n' "$report" | cut -d'|' -f1 | sed 's/^/  • /')"
     packages="$(printf '%s\n' "$report" | cut -d'|' -f2 | tr ' ' '\n' | sed '/^$/d' | sort -u | tr '\n' ' ')"
 
-    message="SkyStream can't start: it needs these from your system.
+    message="FreeFlix can't start: it needs these from your system.
 
 $needs"
     if [ -n "$packages" ]; then
@@ -55,7 +55,7 @@ On Debian or Ubuntu, install them with:
 On other systems, install them with your package manager."
     fi
   elif [ -n "$too_old" ]; then
-    message="SkyStream can't start: this system is older than it needs.
+    message="FreeFlix can't start: this system is older than it needs.
 
 $(printf '%s\n' "$too_old" | sed 's/^/  • /')
 
@@ -65,9 +65,9 @@ It runs on Ubuntu 22.04, Debian 12, Fedora 36 and newer."
   if [ -n "$message" ]; then
     printf '%s\n' "$message" >&2
     if command -v zenity >/dev/null 2>&1; then
-      zenity --error --title=SkyStream --no-wrap --text="$message" 2>/dev/null
+      zenity --error --title=FreeFlix --no-wrap --text="$message" 2>/dev/null
     elif command -v kdialog >/dev/null 2>&1; then
-      kdialog --title SkyStream --error "$message" 2>/dev/null
+      kdialog --title FreeFlix --error "$message" 2>/dev/null
     fi
     exit 1
   fi

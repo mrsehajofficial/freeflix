@@ -1,17 +1,17 @@
 [Setup]
 AppId={{DA3F45DE-00B2-4EFC-81B0-BA101DCA73E8}
-AppName=SkyStream
+AppName=FreeFlix
 AppVersion={#AppVersion}
 ; Inno 6's default text; Inno 7's drops "version" from the Add/Remove Programs name.
-AppVerName=SkyStream version {#AppVersion}
-AppPublisher=SkyStream
-AppPublisherURL=https://github.com/skystream
-AppSupportURL=https://github.com/skystream
-AppUpdatesURL=https://github.com/skystream
-DefaultDirName={autopf}\SkyStream
-DefaultGroupName=SkyStream
+AppVerName=FreeFlix version {#AppVersion}
+AppPublisher=FreeFlix
+AppPublisherURL=https://github.com/freeflix
+AppSupportURL=https://github.com/freeflix
+AppUpdatesURL=https://github.com/freeflix
+DefaultDirName={autopf}\FreeFlix
+DefaultGroupName=FreeFlix
 DisableProgramGroupPage=yes
-OutputBaseFilename=SkyStream-Windows-{#AppArch}-Setup-{#AppVersion}
+OutputBaseFilename=FreeFlix-Windows-{#AppArch}-Setup-{#AppVersion}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -36,8 +36,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#AppDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\SkyStream"; Filename: "{app}\skystream.exe"
-Name: "{autodesktop}\SkyStream"; Filename: "{app}\skystream.exe"; Tasks: desktopicon
+Name: "{group}\FreeFlix"; Filename: "{app}\freeflix.exe"
+Name: "{autodesktop}\FreeFlix"; Filename: "{app}\freeflix.exe"; Tasks: desktopicon
 
 [Run]
 ; libVLC's plugin cache, made on the installed files: Inno rounds timestamps to
@@ -45,7 +45,7 @@ Name: "{autodesktop}\SkyStream"; Filename: "{app}\skystream.exe"; Tasks: desktop
 ; exactly. Without it the first player after launch loads all 360 plugins
 ; (spec 1.7).
 Filename: "{app}\vlc-cache-gen.exe"; Parameters: """{app}\plugins"""; Flags: runhidden waituntilterminated
-Filename: "{app}\skystream.exe"; Description: "{cm:LaunchProgram,SkyStream}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\freeflix.exe"; Description: "{cm:LaunchProgram,FreeFlix}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: files; Name: "{app}\plugins\plugins.dat"

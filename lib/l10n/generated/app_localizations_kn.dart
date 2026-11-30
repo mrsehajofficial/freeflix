@@ -10,7 +10,7 @@ class AppLocalizationsKn extends AppLocalizations {
   AppLocalizationsKn([String locale = 'kn']) : super(locale);
 
   @override
-  String get appTitle => 'SkyStream';
+  String get appTitle => 'FreeFlix';
 
   @override
   String get languageName => 'ಕನ್ನಡ';
@@ -160,11 +160,11 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get openSourceLicencesSubtitle =>
-      'SkyStream, GNU GPL v3 ಅಡಿಯಲ್ಲಿ ಉಚಿತ ತಂತ್ರಾಂಶವಾಗಿದೆ';
+      'FreeFlix, GNU GPL v3 ಅಡಿಯಲ್ಲಿ ಉಚಿತ ತಂತ್ರಾಂಶವಾಗಿದೆ';
 
   @override
   String get appLegalese =>
-      'ಹಕ್ಕುಸ್ವಾಮ್ಯ © 2025–2026 SkyStream ಕೊಡುಗೆದಾರರು.\nSkyStream ಉಚಿತ ತಂತ್ರಾಂಶ: GNU ಜನರಲ್ ಪಬ್ಲಿಕ್ ಲೈಸೆನ್ಸ್, ಆವೃತ್ತಿ 3 ರ ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ನೀವು ಇದನ್ನು ಮರುಹಂಚಿಕೆ ಮಾಡಬಹುದು ಮತ್ತು ಮಾರ್ಪಡಿಸಬಹುದು. ಇದು ಯಾವುದೇ ಖಾತರಿ ಇಲ್ಲದೆ ಬರುತ್ತದೆ. ಇದರ ಮೂಲ ಕೋಡ್ github.com/akashdh11/skystream ನಲ್ಲಿದೆ.';
+      'ಹಕ್ಕುಸ್ವಾಮ್ಯ © 2025–2026 FreeFlix ಕೊಡುಗೆದಾರರು.\nFreeFlix ಉಚಿತ ತಂತ್ರಾಂಶ: GNU ಜನರಲ್ ಪಬ್ಲಿಕ್ ಲೈಸೆನ್ಸ್, ಆವೃತ್ತಿ 3 ರ ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ನೀವು ಇದನ್ನು ಮರುಹಂಚಿಕೆ ಮಾಡಬಹುದು ಮತ್ತು ಮಾರ್ಪಡಿಸಬಹುದು. ಇದು ಯಾವುದೇ ಖಾತರಿ ಇಲ್ಲದೆ ಬರುತ್ತದೆ. ಇದರ ಮೂಲ ಕೋಡ್ github.com/mrsehajofficial/freeflix ನಲ್ಲಿದೆ.';
 
   @override
   String get enabled => 'ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ';
@@ -2017,7 +2017,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get cloudStream => 'CloudStream';
 
   @override
-  String get searchTagSkyStream => 'SkyStream';
+  String get searchTagFreeFlix => 'FreeFlix';
 
   @override
   String get searchTagStremio => 'Stremio';
@@ -2281,7 +2281,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get checkStateIneffective =>
-      'ಪರಿಶೀಲನೆ ಪೂರ್ಣವಾಯಿತು, ಆದರೆ ಈ ಸೈಟ್ ಇನ್ನೂ SkyStream ಅನ್ನು ನಿರಾಕರಿಸುತ್ತಿದೆ. ಕೆಲವು ನಿಮಿಷಗಳಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ.';
+      'ಪರಿಶೀಲನೆ ಪೂರ್ಣವಾಯಿತು, ಆದರೆ ಈ ಸೈಟ್ ಇನ್ನೂ FreeFlix ಅನ್ನು ನಿರಾಕರಿಸುತ್ತಿದೆ. ಕೆಲವು ನಿಮಿಷಗಳಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ.';
 
   @override
   String get checkStateKeepsAsking =>
@@ -2316,7 +2316,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get extensionSheetCantShow =>
-      'ಈ ಭಾಗವನ್ನು ಇನ್ನೂ SkyStream ನಲ್ಲಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.';
+      'ಈ ಭಾಗವನ್ನು ಇನ್ನೂ FreeFlix ನಲ್ಲಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.';
 
   @override
   String get extensionSheetClose => 'ಮುಚ್ಚಿ';

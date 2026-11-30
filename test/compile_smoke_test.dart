@@ -9,21 +9,21 @@
 import 'package:flutter_test/flutter_test.dart';
 
 // Entry point: pulls in routing, shell, settings and everything they touch.
-import 'package:skystream/main.dart' as app;
+import 'package:freeflix/main.dart' as app;
 
 // Screens and sheets that the plugin/add-on work keeps changing.
-import 'package:skystream/features/addons/presentation/addon_sources_sheet.dart';
-import 'package:skystream/features/addons/presentation/addons_screen.dart';
-import 'package:skystream/features/details/presentation/details_screen.dart';
-import 'package:skystream/features/details/presentation/tmdb_movie_details_screen.dart';
-import 'package:skystream/features/details/presentation/widgets/episode_picker_sheet.dart';
-import 'package:skystream/features/details/presentation/widgets/movie_seasons_list.dart';
-import 'package:skystream/features/extensions/screens/extensions_screen.dart';
-import 'package:skystream/features/nuvio/presentation/nuvio_plugins_view.dart';
-import 'package:skystream/features/nuvio/presentation/nuvio_scraper_settings_dialog.dart';
-import 'package:skystream/features/player/presentation/vlc/vlc_player_screen.dart';
-import 'package:skystream/features/sources/presentation/plugin_sources_sheet.dart';
-import 'package:skystream/features/sources/presentation/source_sheet_widgets.dart';
+import 'package:freeflix/features/addons/presentation/addon_sources_sheet.dart';
+import 'package:freeflix/features/addons/presentation/addons_screen.dart';
+import 'package:freeflix/features/details/presentation/details_screen.dart';
+import 'package:freeflix/features/details/presentation/tmdb_movie_details_screen.dart';
+import 'package:freeflix/features/details/presentation/widgets/episode_picker_sheet.dart';
+import 'package:freeflix/features/details/presentation/widgets/movie_seasons_list.dart';
+import 'package:freeflix/features/extensions/screens/extensions_screen.dart';
+import 'package:freeflix/features/nuvio/presentation/nuvio_plugins_view.dart';
+import 'package:freeflix/features/nuvio/presentation/nuvio_scraper_settings_dialog.dart';
+import 'package:freeflix/features/player/presentation/vlc/vlc_player_screen.dart';
+import 'package:freeflix/features/sources/presentation/plugin_sources_sheet.dart';
+import 'package:freeflix/features/sources/presentation/source_sheet_widgets.dart';
 
 void main() {
   test('every screen touched by plugin work still compiles', () {

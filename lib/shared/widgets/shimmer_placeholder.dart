@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../core/providers/device_info_provider.dart';
+
 class ShimmerPlaceholder extends StatelessWidget {
   final double? width;
   final double? height;
@@ -34,9 +36,21 @@ class ShimmerPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final baseColor = isDark ? Colors.grey[850]! : Colors.grey[300]!;
+
+    // On low-end TVs/devices (or when platform animations are disabled),
+    // skip the continuous ShaderMask shimmer animation to save GPU/CPU frames.
+    if (DeviceCapabilities.isLowEnd ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return Container(
+        width: width,
+        height: height,
+        decoration: ShapeDecoration(color: baseColor, shape: shapeBorder),
+      );
+    }
 
     return Shimmer.fromColors(
-      baseColor: isDark ? Colors.grey[850]! : Colors.grey[300]!,
+      baseColor: baseColor,
       highlightColor: isDark ? Colors.grey[800]! : Colors.grey[100]!,
       child: Container(
         width: width,

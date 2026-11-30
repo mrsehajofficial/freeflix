@@ -27,7 +27,7 @@ import kotlin.coroutines.resume
 
 /**
  * Extension screens on the JVM and iOS. The stand-in windows an open screen's extension shows are read
- * into trees for SkyStream's sheet, and acted on as the person would. A window is an extension's by its
+ * into trees for FreeFlix's sheet, and acted on as the person would. A window is an extension's by its
  * fragment's class, its dialog's own class, or the extension's code on the stack where it showed. A screen
  * is read after a main-thread task that changed a stand-in, at most every [READ_MS] (the spec's
  * "Changes"). A window of an extension with no screen open is sorted by the spec's pop-up rules

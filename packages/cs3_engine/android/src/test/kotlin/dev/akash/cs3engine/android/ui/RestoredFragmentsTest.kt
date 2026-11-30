@@ -19,7 +19,7 @@ private class WithoutExtensions(parent: ClassLoader) : ClassLoader(parent) {
         if (name == ExtensionSettings::class.java.name) throw ClassNotFoundException(name) else super.loadClass(name, resolve)
 }
 
-/** An activity on CloudStream's MainActivity, as SkyStream's is, with the app's class loader. */
+/** An activity on CloudStream's MainActivity, as FreeFlix's is, with the app's class loader. */
 class HostActivity : com.lagradost.cloudstream3.MainActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(com.google.android.material.R.style.Theme_MaterialComponents_DayNight_NoActionBar)

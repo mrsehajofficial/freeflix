@@ -51,6 +51,8 @@ class ClearanceImageCacheManager extends CacheManager with ImageCacheManager {
     : super(
         Config(
           DefaultCacheManager.key,
+          stalePeriod: const Duration(days: 7),
+          maxNrOfCacheObjects: 120,
           fileService: ClearanceImageFileService(),
         ),
       );

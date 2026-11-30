@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds CloudStream's `library` module (GPL-3.0) from upstream source at a pinned commit, with
-# SkyStream's patches in ./patches applied, and publishes it into ../m2, the Maven repository both
+# FreeFlix's patches in ./patches applied, and publishes it into ../m2, the Maven repository both
 # the Android build and the engine resolve it from. Commit what it writes there.
 #
 # Needs JDK 21 and the Android SDK (ANDROID_HOME).

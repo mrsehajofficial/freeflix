@@ -6,15 +6,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/network/doh_service.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
-import 'package:skystream/features/player/domain/track_language.dart';
-import 'package:skystream/features/player/presentation/player_platform_service.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/features/settings/presentation/widgets/settings_dialogs.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/network/doh_service.dart';
+import 'package:freeflix/core/storage/settings_repository.dart';
+import 'package:freeflix/core/storage/storage_service.dart';
+import 'package:freeflix/core/providers/device_info_provider.dart';
+import 'package:freeflix/features/player/domain/track_language.dart';
+import 'package:freeflix/features/player/presentation/player_platform_service.dart';
+import 'package:freeflix/features/settings/presentation/player_settings_provider.dart';
+import 'package:freeflix/features/settings/presentation/widgets/settings_dialogs.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 /// Keeps [playerSettingsProvider] off the on-disk repository: these tests are
 /// about what the dialogs *offer*, not about what is stored.

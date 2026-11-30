@@ -1,8 +1,8 @@
-/// SkyStream's own test extension (packages/cs3_engine/test_extension, built by
+/// FreeFlix's own test extension (packages/cs3_engine/test_extension, built by
 /// packages/cs3_engine/tool/build_test_extension.sh), installed straight into CloudStream's folder: the
 /// app installs extensions only from HTTPS repositories, and the tests serve this one from the computer
-/// running them. Pass its URL with `--dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/SkyStreamTest.cs3`
-/// (an Android emulator) or `http://127.0.0.1:8765/SkyStreamTest.cs3` (desktop, simulators).
+/// running them. Pass its URL with `--dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/FreeFlixTest.cs3`
+/// (an Android emulator) or `http://127.0.0.1:8765/FreeFlixTest.cs3` (desktop, simulators).
 library;
 
 import 'dart:convert';
@@ -10,20 +10,20 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_models.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/core/cloudstream/extension_ui/ui_tree.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_models.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/core/cloudstream/extension_ui/ui_tree.dart';
 
 import 'support.dart';
 
 const testExtensionUrl = String.fromEnvironment('CS3_TEST_EXTENSION');
 
 const testExtensionInfo = CsPluginInfo(
-  internalName: 'SkyStreamTest',
-  name: 'SkyStream Test',
+  internalName: 'FreeFlixTest',
+  name: 'FreeFlix Test',
   url: testExtensionUrl,
-  repositoryUrl: 'https://skystream.invalid/test/repo.json',
+  repositoryUrl: 'https://freeflix.invalid/test/repo.json',
   version: 1,
   tvTypes: ['Movie'],
 );
@@ -54,7 +54,7 @@ Future<CsInstalledPlugin> installTestExtension(WidgetTester tester, ProviderCont
     final bytes = await _download(testExtensionUrl);
     final root = (await CloudStreamPaths.root()).path;
     final dir = await Directory('${(await CloudStreamPaths.plugins()).path}/test').create(recursive: true);
-    final file = File('${dir.path}/SkyStreamTest.cs3');
+    final file = File('${dir.path}/FreeFlixTest.cs3');
     await host.unload(file.path, uninstalling: false);
     if (await file.exists()) await file.delete();
     await file.writeAsBytes(bytes, flush: true);

@@ -127,12 +127,6 @@ class _SettingsTileState extends State<SettingsTile> {
             duration: AppFocus.duration,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              // A neutral wash and a neutral ring, and only for whoever is
-              // driving the app without a pointer. What was here was a 22 %
-              // accent fill and a 2 dp accent border that stayed on screen
-              // after a tap on a phone, where nothing about the interaction
-              // called for a focus indicator at all.
-              color: AppFocus.rowTint(context, focused: showFocus),
               border:
                   AppFocus.border(context, focused: showFocus) ??
                   Border.all(
@@ -141,7 +135,9 @@ class _SettingsTileState extends State<SettingsTile> {
                   ),
             ),
             child: Material(
-              type: MaterialType.transparency,
+              color: AppFocus.rowTint(context, focused: showFocus),
+              borderRadius: BorderRadius.circular(16),
+              clipBehavior: Clip.antiAlias,
               child: ListTile(
                 focusColor: Colors.transparent,
                 hoverColor: primary.withValues(alpha: 0.10),

@@ -3,7 +3,7 @@ package dev.akash.cs3engine.ui
 import java.io.File
 
 /**
- * Windows SkyStream keeps for extensions' Support buttons (the spec's pop-up rules): at most [max] per
+ * Windows FreeFlix keeps for extensions' Support buttons (the spec's pop-up rules): at most [max] per
  * extension, newest first; one with the same words as one kept already takes its place. The platform's main
  * thread only.
  */

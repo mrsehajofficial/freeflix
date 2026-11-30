@@ -588,7 +588,7 @@ protocol PageHostApi {
   /// Deletes [url]'s cookie [name], or all of its cookies when [name] is null.
   func deleteCookies(pageId: Int64, url: String, name: String?) async throws
   func userAgent(pageId: Int64) async throws -> String
-  /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): SkyStream's clearances keep the
+  /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): FreeFlix's clearances keep the
   /// engine's own, which earned them.
   func setUserAgent(pageId: Int64, userAgent: String) throws
   /// Reports each request the page makes as a `captured` event while [enabled]. Engines that can't
@@ -772,7 +772,7 @@ class PageHostApiSetup {
     } else {
       userAgentChannel.setMessageHandler(nil)
     }
-    /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): SkyStream's clearances keep the
+    /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): FreeFlix's clearances keep the
     /// engine's own, which earned them.
     let setUserAgentChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.challenge_browser.PageHostApi.setUserAgent\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {

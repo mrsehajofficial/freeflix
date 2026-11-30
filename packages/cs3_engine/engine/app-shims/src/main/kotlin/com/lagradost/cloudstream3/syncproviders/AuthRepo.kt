@@ -5,7 +5,7 @@ package com.lagradost.cloudstream3.syncproviders
 class PlainAuthRepo(api: AuthAPI) : AuthRepo(api)
 
 /**
- * A service with the app's accounts on it. SkyStream signs nobody in to CloudStream's services,
+ * A service with the app's accounts on it. FreeFlix signs nobody in to CloudStream's services,
  * so plugins see what CloudStream shows a person who never signed in.
  */
 abstract class AuthRepo(open val api: AuthAPI) {

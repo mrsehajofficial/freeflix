@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../../../core/extensions/base_provider.dart';
 import '../../../../core/network/clearance/clearance.dart';
@@ -25,7 +25,7 @@ class CheckSection extends StatefulWidget {
   final DateTime since;
 
   /// The search's extensions: they pick which checks show, and name them.
-  final List<SkyStreamProvider> providers;
+  final List<FreeFlixProvider> providers;
 
   /// Extensions searching again after their site cleared.
   final Set<String> rerunning;

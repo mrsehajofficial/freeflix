@@ -26,8 +26,8 @@ import 'package:challenge_browser/challenge_browser.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
 
 import 'extension_run.dart';
 import 'own_webview_group.dart';

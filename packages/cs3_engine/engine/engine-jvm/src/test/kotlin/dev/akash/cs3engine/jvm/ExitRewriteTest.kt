@@ -23,7 +23,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class ExitRewriteTest {
-    private val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
+    private val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
     private val exits = "dev/akash/cs3engine/stubs/Exits"
 
     /** Every method call [className] makes, as owner.name+descriptor, in order. */

@@ -27,19 +27,29 @@ class TmdbService {
       talker.warning('TmdbService.getGenres: No TMDB API key configured');
       return [];
     }
-    try {
-      final response = await _dio.get<Map<String, dynamic>>(
-        '/genre/movie/list',
-        queryParameters: {'api_key': TmdbConfig.apiKey, 'language': language},
-      );
-      if (response.statusCode == 200 && response.data != null) {
-        return (response.data!['genres'] as List)
-            .map((dynamic i) => TmdbGenre.fromJson(i as Map<String, dynamic>))
-            .toList();
+    int attempts = 0;
+    while (attempts < 3) {
+      attempts++;
+      try {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '/genre/movie/list',
+          queryParameters: {'api_key': TmdbConfig.apiKey, 'language': language},
+        );
+        if (response.statusCode == 200 && response.data != null) {
+          return (response.data!['genres'] as List)
+              .map((dynamic i) => TmdbGenre.fromJson(i as Map<String, dynamic>))
+              .toList();
+        }
+        talker.warning('TmdbService.getGenres: status ${response.statusCode}');
+        return [];
+      } catch (e, st) {
+        if (attempts < 3 && _isTransientError(e)) {
+          await Future<void>.delayed(Duration(milliseconds: 300 * attempts));
+          continue;
+        }
+        talker.error('TmdbService.getGenres failed', e, st);
+        break;
       }
-      talker.warning('TmdbService.getGenres: status ${response.statusCode}');
-    } catch (e, st) {
-      talker.error('TmdbService.getGenres failed', e, st);
     }
     return [];
   }
@@ -49,19 +59,29 @@ class TmdbService {
       talker.warning('TmdbService.getTvGenres: No TMDB API key configured');
       return [];
     }
-    try {
-      final response = await _dio.get<Map<String, dynamic>>(
-        '/genre/tv/list',
-        queryParameters: {'api_key': TmdbConfig.apiKey, 'language': language},
-      );
-      if (response.statusCode == 200 && response.data != null) {
-        return (response.data!['genres'] as List)
-            .map((dynamic i) => TmdbGenre.fromJson(i as Map<String, dynamic>))
-            .toList();
+    int attempts = 0;
+    while (attempts < 3) {
+      attempts++;
+      try {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '/genre/tv/list',
+          queryParameters: {'api_key': TmdbConfig.apiKey, 'language': language},
+        );
+        if (response.statusCode == 200 && response.data != null) {
+          return (response.data!['genres'] as List)
+              .map((dynamic i) => TmdbGenre.fromJson(i as Map<String, dynamic>))
+              .toList();
+        }
+        talker.warning('TmdbService.getTvGenres: status ${response.statusCode}');
+        return [];
+      } catch (e, st) {
+        if (attempts < 3 && _isTransientError(e)) {
+          await Future<void>.delayed(Duration(milliseconds: 300 * attempts));
+          continue;
+        }
+        talker.error('TmdbService.getTvGenres failed', e, st);
+        break;
       }
-      talker.warning('TmdbService.getTvGenres: status ${response.statusCode}');
-    } catch (e, st) {
-      talker.error('TmdbService.getTvGenres failed', e, st);
     }
     return [];
   }
@@ -74,27 +94,37 @@ class TmdbService {
     String language = 'en-US',
   }) async {
     if (TmdbConfig.apiKey.isEmpty) return null;
-    try {
-      final langCode = language.split('-')[0];
-      final response = await _dio.get<Map<String, dynamic>>(
-        '/$mediaType/$id',
-        queryParameters: {
-          'api_key': TmdbConfig.apiKey,
-          'language': 'en-US',
-          'append_to_response': 'images',
-          'include_image_language': '$langCode,null,en',
-        },
-      );
-      if (response.statusCode == 200) return response.data;
-      talker.warning(
-        'TmdbService.getDetailsForCarousel: status ${response.statusCode} for $mediaType $id',
-      );
-    } catch (e, st) {
-      talker.error(
-        'TmdbService.getDetailsForCarousel failed for $mediaType $id',
-        e,
-        st,
-      );
+    final langCode = language.split('-')[0];
+    int attempts = 0;
+    while (attempts < 3) {
+      attempts++;
+      try {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '/$mediaType/$id',
+          queryParameters: {
+            'api_key': TmdbConfig.apiKey,
+            'language': 'en-US',
+            'append_to_response': 'images',
+            'include_image_language': '$langCode,null,en',
+          },
+        );
+        if (response.statusCode == 200) return response.data;
+        talker.warning(
+          'TmdbService.getDetailsForCarousel: status ${response.statusCode} for $mediaType $id',
+        );
+        return null;
+      } catch (e, st) {
+        if (attempts < 3 && _isTransientError(e)) {
+          await Future<void>.delayed(Duration(milliseconds: 300 * attempts));
+          continue;
+        }
+        talker.error(
+          'TmdbService.getDetailsForCarousel failed for $mediaType $id',
+          e,
+          st,
+        );
+        break;
+      }
     }
     return null;
   }
@@ -619,22 +649,32 @@ class TmdbService {
       return [];
     }
 
-    try {
-      final response = await _dio.get<Map<String, dynamic>>(
-        path,
-        queryParameters: query,
-      );
+    int attempts = 0;
+    while (attempts < 3) {
+      attempts++;
+      try {
+        final response = await _dio.get<Map<String, dynamic>>(
+          path,
+          queryParameters: query,
+        );
 
-      if (response.statusCode == 200 && response.data != null) {
-        return (response.data!['results'] as List)
-            .map((i) => MultimediaItem.fromTmdbJson(i as Map<String, dynamic>))
-            .toList();
+        if (response.statusCode == 200 && response.data != null) {
+          return (response.data!['results'] as List)
+              .map((i) => MultimediaItem.fromTmdbJson(i as Map<String, dynamic>))
+              .toList();
+        }
+        talker.warning(
+          'TmdbService discovery on $path: status ${response.statusCode}',
+        );
+        return [];
+      } catch (e, st) {
+        if (attempts < 3 && _isTransientError(e)) {
+          await Future<void>.delayed(Duration(milliseconds: 300 * attempts));
+          continue;
+        }
+        talker.error('TmdbService discovery failed on $path', e, st);
+        break;
       }
-      talker.warning(
-        'TmdbService discovery on $path: status ${response.statusCode}',
-      );
-    } catch (e, st) {
-      talker.error('TmdbService discovery failed on $path', e, st);
     }
     return [];
   }
@@ -650,25 +690,35 @@ class TmdbService {
       return [];
     }
 
-    try {
-      final response = await _dio.get<Map<String, dynamic>>(
-        path,
-        queryParameters: {
-          'api_key': TmdbConfig.apiKey,
-          'language': language,
-          'page': page,
-        },
-      );
-      if (response.statusCode == 200 && response.data != null) {
-        return (response.data!['results'] as List)
-            .map((i) => MultimediaItem.fromTmdbJson(i as Map<String, dynamic>))
-            .toList();
+    int attempts = 0;
+    while (attempts < 3) {
+      attempts++;
+      try {
+        final response = await _dio.get<Map<String, dynamic>>(
+          path,
+          queryParameters: {
+            'api_key': TmdbConfig.apiKey,
+            'language': language,
+            'page': page,
+          },
+        );
+        if (response.statusCode == 200 && response.data != null) {
+          return (response.data!['results'] as List)
+              .map((i) => MultimediaItem.fromTmdbJson(i as Map<String, dynamic>))
+              .toList();
+        }
+        talker.warning(
+          'TmdbService request on $path: status ${response.statusCode}',
+        );
+        return [];
+      } catch (e, st) {
+        if (attempts < 3 && _isTransientError(e)) {
+          await Future<void>.delayed(Duration(milliseconds: 300 * attempts));
+          continue;
+        }
+        talker.error('TmdbService request failed on $path', e, st);
+        break;
       }
-      talker.warning(
-        'TmdbService request on $path: status ${response.statusCode}',
-      );
-    } catch (e, st) {
-      talker.error('TmdbService request failed on $path', e, st);
     }
     return [];
   }

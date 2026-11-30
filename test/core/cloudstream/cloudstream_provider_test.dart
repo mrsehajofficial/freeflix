@@ -1,16 +1,16 @@
-/// A CloudStream provider's pure parts: how episode data travels through SkyStream, how links are
-/// labelled, how CloudStream's types map to SkyStream's, and the provider ids.
+/// A CloudStream provider's pure parts: how episode data travels through FreeFlix, how links are
+/// labelled, how CloudStream's types map to FreeFlix's, and the provider ids.
 library;
 
 import 'package:cs3_engine/cs3_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_models.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/utils/stream_quality_sorter.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_models.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_provider.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/utils/stream_quality_sorter.dart';
+import 'package:freeflix/features/settings/presentation/player_settings_provider.dart';
 
 void main() {
   group('episode tokens', () {
@@ -50,7 +50,7 @@ void main() {
     });
   });
 
-  test('CloudStream types map to SkyStream content types', () {
+  test('CloudStream types map to FreeFlix content types', () {
     expect(CloudStreamProvider.contentType('TvSeries'), MultimediaContentType.series);
     expect(CloudStreamProvider.contentType('AsianDrama'), MultimediaContentType.series);
     expect(CloudStreamProvider.contentType('Anime'), MultimediaContentType.anime);

@@ -17,7 +17,7 @@ class ArscTest {
         val table = table()
         assertEquals("dev.akash.cs3test", table.packageName())
         assertEquals(0x7f, table.packageId())
-        assertEquals("SkyStream test settings", table.string("title"))
+        assertEquals("FreeFlix test settings", table.string("title"))
         val qualities = table.entry(table.identifier("array", "qualities"))!!
         assertTrue(qualities.isBag)
         assertEquals(listOf("480p", "720p", "1080p"), qualities.bagValues.map { it.string })
@@ -53,7 +53,7 @@ class ArscTest {
     @Test
     fun `the app's language wins only where the extension ships it`() {
         assertEquals("हिन्दी", table("hi").string("language_probe"))
-        assertEquals("SkyStream test settings", table("hi").string("title"), "not shipped in Hindi: the default")
+        assertEquals("FreeFlix test settings", table("hi").string("title"), "not shipped in Hindi: the default")
         assertEquals("English", table("de").string("language_probe"))
     }
 

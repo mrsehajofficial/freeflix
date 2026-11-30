@@ -4,16 +4,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
-import 'package:skystream/core/storage/history_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/features/details/presentation/details_controller.dart';
-import 'package:skystream/features/details/presentation/downloaded_file_provider.dart';
-import 'package:skystream/features/details/presentation/widgets/details_layout_widgets.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/providers/device_info_provider.dart';
+import 'package:freeflix/core/storage/history_repository.dart';
+import 'package:freeflix/core/storage/storage_service.dart';
+import 'package:freeflix/features/details/presentation/details_controller.dart';
+import 'package:freeflix/features/details/presentation/downloaded_file_provider.dart';
+import 'package:freeflix/features/details/presentation/widgets/details_layout_widgets.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 /// Every history getter goes through Hive-backed [StorageService]; the action
 /// row only asks for the resume position, so answer "never watched" and skip
@@ -53,13 +53,13 @@ class _FakeDownloadedFiles extends DownloadedFiles {
 
 class _FakeExtensionManager extends ExtensionManager {
   _FakeExtensionManager(this._providers);
-  final List<SkyStreamProvider> _providers;
+  final List<FreeFlixProvider> _providers;
 
   @override
-  List<SkyStreamProvider> build() => _providers;
+  List<FreeFlixProvider> build() => _providers;
 }
 
-class _FakeProvider extends SkyStreamProvider {
+class _FakeProvider extends FreeFlixProvider {
   _FakeProvider({required this.packageName, required this.name});
 
   @override
@@ -149,7 +149,7 @@ Future<void> _pumpActionButtons(
 Future<void> _pumpProviderChip(
   WidgetTester tester, {
   required String providerName,
-  required List<SkyStreamProvider> installed,
+  required List<FreeFlixProvider> installed,
 }) async {
   final container = ProviderContainer(
     overrides: [

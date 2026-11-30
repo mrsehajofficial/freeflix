@@ -13,40 +13,40 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skystream/core/addons/data/addon_client.dart';
-import 'package:skystream/core/addons/models/addon_manifest.dart';
-import 'package:skystream/core/addons/models/addon_meta.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/core/network/link_probe_service.dart';
-import 'package:skystream/core/nuvio/data/nuvio_repository.dart';
-import 'package:skystream/core/nuvio/data/nuvio_stream_service.dart';
-import 'package:skystream/core/nuvio/models/nuvio_models.dart';
-import 'package:skystream/core/services/tmdb_service.dart';
-import 'package:skystream/features/cloudstream/presentation/cloudstream_badge.dart';
-import 'package:skystream/features/details/presentation/widgets/episode_picker_sheet.dart';
-import 'package:skystream/features/explore/data/explore_language_provider.dart';
-import 'package:skystream/features/explore/data/explore_tmdb_provider.dart';
-import 'package:skystream/features/search/data/search_history_store.dart';
-import 'package:skystream/features/search/presentation/search_provider.dart';
-import 'package:skystream/features/search/presentation/search_screen.dart';
-import 'package:skystream/features/search/presentation/search_sources.dart';
-import 'package:skystream/features/search/presentation/widgets/search_result_section.dart';
-import 'package:skystream/features/settings/presentation/general_settings_provider.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/features/sources/presentation/plugin_sources_sheet.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/widgets/multimedia_card.dart';
+import 'package:freeflix/core/addons/data/addon_client.dart';
+import 'package:freeflix/core/addons/models/addon_manifest.dart';
+import 'package:freeflix/core/addons/models/addon_meta.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/core/network/link_probe_service.dart';
+import 'package:freeflix/core/nuvio/data/nuvio_repository.dart';
+import 'package:freeflix/core/nuvio/data/nuvio_stream_service.dart';
+import 'package:freeflix/core/nuvio/models/nuvio_models.dart';
+import 'package:freeflix/core/services/tmdb_service.dart';
+import 'package:freeflix/features/cloudstream/presentation/cloudstream_badge.dart';
+import 'package:freeflix/features/details/presentation/widgets/episode_picker_sheet.dart';
+import 'package:freeflix/features/explore/data/explore_language_provider.dart';
+import 'package:freeflix/features/explore/data/explore_tmdb_provider.dart';
+import 'package:freeflix/features/search/data/search_history_store.dart';
+import 'package:freeflix/features/search/presentation/search_provider.dart';
+import 'package:freeflix/features/search/presentation/search_screen.dart';
+import 'package:freeflix/features/search/presentation/search_sources.dart';
+import 'package:freeflix/features/search/presentation/widgets/search_result_section.dart';
+import 'package:freeflix/features/settings/presentation/general_settings_provider.dart';
+import 'package:freeflix/features/settings/presentation/player_settings_provider.dart';
+import 'package:freeflix/features/sources/presentation/plugin_sources_sheet.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
+import 'package:freeflix/shared/widgets/multimedia_card.dart';
 
 class _Manager extends ExtensionManager {
   @override
-  List<SkyStreamProvider> build() => const [];
+  List<FreeFlixProvider> build() => const [];
 }
 
 class _History implements SearchHistoryStore {
@@ -285,7 +285,7 @@ void main() {
     ) async {
       tvSize(tester);
       for (final (kind, id, label) in [
-        (SearchSourceKind.skystream, 'p.a', 'SkyStream'),
+        (SearchSourceKind.freeflix, 'p.a', 'FreeFlix'),
         (SearchSourceKind.stremio, 'stremio:x', 'Stremio'),
         (SearchSourceKind.nuvio, 'nuvio', 'Nuvio'),
       ]) {

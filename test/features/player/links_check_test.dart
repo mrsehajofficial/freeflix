@@ -4,20 +4,20 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
 
 import 'vlc_screen_harness.dart';
 
 /// While the plugin's links wait on a bot check, the startup view says which
 /// site is being checked, and for how long.
-class _Plugin extends SkyStreamProvider {
+class _Plugin extends FreeFlixProvider {
   _Plugin(this.links);
 
   final Future<List<StreamResult>> Function() links;
@@ -51,10 +51,10 @@ class _Plugin extends SkyStreamProvider {
 class _Manager extends ExtensionManager {
   _Manager(this.plugins);
 
-  final List<SkyStreamProvider> plugins;
+  final List<FreeFlixProvider> plugins;
 
   @override
-  List<SkyStreamProvider> build() => plugins;
+  List<FreeFlixProvider> build() => plugins;
 }
 
 void main() {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 
 import '../../../../core/router/app_router.dart';
 
@@ -334,6 +335,12 @@ class _SearchSuggestionsListState
           width: 52,
           height: 76,
           fit: BoxFit.cover,
+          memCacheWidth: ImageUtils.coverDecodeWidth(
+            context,
+            width: 52,
+            height: 76,
+            sourceAspectRatio: ImageUtils.posterAspectRatio,
+          ),
           placeholder: (_, _) => ShimmerPlaceholder(borderRadius: 8),
           errorWidget: (_, _, _) => Container(
             width: 52,

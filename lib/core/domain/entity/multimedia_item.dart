@@ -719,7 +719,7 @@ class Episode {
 ///
 /// Plugins write it as a number (`1080`) or a string: `"1080p"`, `"720"`,
 /// `"4K"`/`"UHD"` (2160), `"2K"` (1440), `"Auto"` (0). Anything else is
-/// ignored, and so is the number 400: CloudStream's and skystream-extractors'
+/// ignored, and so is the number 400: CloudStream's and freeflix-extractors'
 /// `Qualities.Unknown`, which a plugin passing an extractor's links on hands
 /// over as it is.
 int? parseStreamQuality(Object? value) {
@@ -739,7 +739,7 @@ int? parseStreamQuality(Object? value) {
   return match == null ? null : _plausibleHeight(int.parse(match.group(1)!));
 }
 
-/// `Qualities.Unknown` in CloudStream and skystream-extractors.
+/// `Qualities.Unknown` in CloudStream and freeflix-extractors.
 const int _kUnknownStreamQuality = 400;
 
 final RegExp _qualityDigits = RegExp(r'^(\d{3,4})\s*p?$');

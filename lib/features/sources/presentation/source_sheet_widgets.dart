@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import '../../../core/network/link_probe_service.dart';
+import '../../../core/providers/device_info_provider.dart';
 import '../../../shared/focus/app_focus.dart';
 
 /// The sheets' accent is [ColorScheme.primary]: it is what the rest of the
@@ -283,15 +284,23 @@ class GlassSheetScaffold extends StatelessWidget {
                         children: [
                           // Translucent obsidian base behind a backdrop blur.
                           Positioned.fill(
-                            child: BackdropFilter(
-                              filter: ui.ImageFilter.blur(
-                                sigmaX: blurSigma,
-                                sigmaY: blurSigma,
-                              ),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(color: palette.pane),
-                              ),
-                            ),
+                            child: DeviceCapabilities.isLowEnd
+                                ? DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: palette.pane.withValues(alpha: 0.92),
+                                    ),
+                                  )
+                                : BackdropFilter(
+                                    filter: ui.ImageFilter.blur(
+                                      sigmaX: blurSigma,
+                                      sigmaY: blurSigma,
+                                    ),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: palette.pane,
+                                      ),
+                                    ),
+                                  ),
                           ),
                           // Hairline edge on the glass. It used to be wrapped
                           // in a full-bleed ShaderMask that faded the line out

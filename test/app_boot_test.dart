@@ -34,22 +34,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/models/extension_plugin.dart';
-import 'package:skystream/core/extensions/models/extension_repository.dart';
-import 'package:skystream/core/extensions/providers.dart';
-import 'package:skystream/core/extensions/services/plugin_storage_service.dart';
-import 'package:skystream/core/extensions/services/repository_service.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
-import 'package:skystream/core/providers/update_provider.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/core/services/download_service.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/features/extensions/providers/extensions_controller.dart';
-import 'package:skystream/features/extensions/widgets/extensions_sync_bridge.dart';
-import 'package:skystream/main.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/extensions/models/extension_plugin.dart';
+import 'package:freeflix/core/extensions/models/extension_repository.dart';
+import 'package:freeflix/core/extensions/providers.dart';
+import 'package:freeflix/core/extensions/services/plugin_storage_service.dart';
+import 'package:freeflix/core/extensions/services/repository_service.dart';
+import 'package:freeflix/core/providers/device_info_provider.dart';
+import 'package:freeflix/core/providers/update_provider.dart';
+import 'package:freeflix/core/router/app_router.dart';
+import 'package:freeflix/core/services/download_service.dart';
+import 'package:freeflix/core/storage/storage_service.dart';
+import 'package:freeflix/features/extensions/providers/extensions_controller.dart';
+import 'package:freeflix/features/extensions/widgets/extensions_sync_bridge.dart';
+import 'package:freeflix/main.dart';
 
 const String _repoUrl = 'https://example.test/repo.json';
 const String _packageName = 'com.example.superstream';
@@ -62,7 +62,7 @@ final ExtensionPlugin _installedPlugin = ExtensionPlugin(
   version: 1,
 );
 
-class _FakeProvider extends SkyStreamProvider {
+class _FakeProvider extends FreeFlixProvider {
   _FakeProvider(this.packageName);
 
   @override
@@ -136,7 +136,7 @@ class _FakeExtensionManager extends ExtensionManager {
   final List<List<String>> syncedPackages = <List<String>>[];
 
   @override
-  List<SkyStreamProvider> build() => const <SkyStreamProvider>[];
+  List<FreeFlixProvider> build() => const <FreeFlixProvider>[];
 
   @override
   Future<void> syncFromPlugins(List<ExtensionPlugin> installed) async {
@@ -321,7 +321,7 @@ void main() {
       expect(
         container
             .read(extensionManagerProvider)
-            .map((SkyStreamProvider p) => p.packageName),
+            .map((FreeFlixProvider p) => p.packageName),
         <String>[_packageName],
         reason: 'getAllProviders() is empty: nothing can be searched or played',
       );
@@ -394,7 +394,7 @@ void main() {
       expect(
         container
             .read(extensionManagerProvider)
-            .map((SkyStreamProvider p) => p.packageName),
+            .map((FreeFlixProvider p) => p.packageName),
         <String>[_packageName],
         reason:
             'the provider picker would offer nothing and Home would claim no '

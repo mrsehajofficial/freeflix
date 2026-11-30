@@ -1,4 +1,4 @@
-package dev.akash.skystream
+package dev.sehaj.freeflix
 
 import android.content.Context
 import android.content.res.Resources
@@ -95,7 +95,7 @@ internal class TextEditorProxy private constructor(
 }
 
 /**
- * What android_text_editing.dart's calls on `dev.akash.skystream/text_input` do: say whether this
+ * What android_text_editing.dart's calls on `dev.sehaj.freeflix/text_input` do: say whether this
  * device needs a [TextEditorProxy], and keep the one in Flutter's view editing while a Flutter text
  * field has focus.
  */

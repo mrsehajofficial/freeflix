@@ -47,7 +47,7 @@ class ProviderSearchResult {
            source?.kind ??
            (CloudStreamProvider.isCloudStreamId(providerId)
                ? SearchSourceKind.cloudstream
-               : SearchSourceKind.skystream);
+               : SearchSourceKind.freeflix);
 }
 
 class SearchAggregateState {
@@ -62,7 +62,7 @@ class SearchAggregateState {
 
   /// The searchers this search ran besides the extensions: Stremio add-ons'
   /// and Nuvio's. Their checks show with the extensions'.
-  final List<SkyStreamProvider> others;
+  final List<FreeFlixProvider> others;
 
   const SearchAggregateState({
     this.results = const [],
@@ -313,12 +313,12 @@ Stream<SearchAggregateState> searchAllProviders(
   ExtensionManager manager, {
   required SearchFilter filter,
   required bool Function() isCancelled,
-  List<SkyStreamProvider> others = const [],
+  List<FreeFlixProvider> others = const [],
 }) async* {
   final allProviders = manager.getAllProviders();
   final searchers = filter == SearchFilter.content
       ? others
-      : const <SkyStreamProvider>[];
+      : const <FreeFlixProvider>[];
   final providers = [
     ...allProviders.where((p) {
       final isLiveOnly =
@@ -407,12 +407,12 @@ Stream<SearchAggregateState> searchAllProviders(
   /// no extension engine work, only a request or two, so they start at once
   /// and take no slot an extension waits for.
   int activeSlots = 0;
-  bool takesSlot(SkyStreamProvider p) => p is! SearchSource;
+  bool takesSlot(FreeFlixProvider p) => p is! SearchSource;
 
   // Livestream-only providers (large M3U playlists) are deprioritized to the
   // back of the queue. They still run and IPTV channel searches work; we just
   // let movie/series providers finish their burst first to reduce peak jank.
-  final sortedProviders = List<SkyStreamProvider>.from(providers)
+  final sortedProviders = List<FreeFlixProvider>.from(providers)
     ..sort((a, b) {
       final aLiveOnly =
           a.supportedTypes.isNotEmpty &&
@@ -423,9 +423,9 @@ Stream<SearchAggregateState> searchAllProviders(
       if (aLiveOnly == bLiveOnly) return 0;
       return aLiveOnly ? 1 : -1;
     });
-  final queue = List<SkyStreamProvider>.from(sortedProviders);
+  final queue = List<FreeFlixProvider>.from(sortedProviders);
   final List<CancelToken> activeTokens = [];
-  final List<SkyStreamProvider> activeProviders = [];
+  final List<FreeFlixProvider> activeProviders = [];
   bool isCompleted = false;
   StreamSubscription<void>? cleared;
 

@@ -8,16 +8,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/core/services/download_service.dart';
-import 'package:skystream/core/services/notification_service.dart';
-import 'package:skystream/features/details/presentation/playback_launcher.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/widgets/loading_dialog.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/router/app_router.dart';
+import 'package:freeflix/core/services/download_service.dart';
+import 'package:freeflix/core/services/notification_service.dart';
+import 'package:freeflix/features/details/presentation/playback_launcher.dart';
+import 'package:freeflix/features/settings/presentation/player_settings_provider.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
+import 'package:freeflix/shared/widgets/loading_dialog.dart';
 
 /// Where an already-resolved link goes.
 ///
@@ -445,7 +445,7 @@ Future<_Harness> _pump(
 /// A provider whose links went to its own full-screen screen (a game). [shown] puts that screen up, still there as the
 /// call answers (the engine ends a screen 300 ms after its last window goes); the call then answers [links], throws
 /// [error], or ends quietly.
-class _ScreenProvider implements SkyStreamProvider {
+class _ScreenProvider implements FreeFlixProvider {
   _ScreenProvider({this.shown, this.links, this.error});
 
   final void Function()? shown;

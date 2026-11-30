@@ -8,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/focus/app_focus.dart';
-import 'package:skystream/shared/widgets/app_sidebar.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
+import 'package:freeflix/shared/focus/app_focus.dart';
+import 'package:freeflix/shared/widgets/app_sidebar.dart';
 
 /// The rail as the app installs it: under the root's [FocusVisibilityScope].
 Future<List<FocusNode>> _pump(

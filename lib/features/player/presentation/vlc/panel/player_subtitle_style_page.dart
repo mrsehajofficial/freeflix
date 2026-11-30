@@ -1,7 +1,7 @@
 /// The panel's Subtitle style page: every setting of how subtitles look,
 /// stepped in place while the video plays.
 ///
-/// Both renderers follow it. SkyStream's own subtitle files restyle at once.
+/// Both renderers follow it. FreeFlix's own subtitle files restyle at once.
 /// libVLC's lines inside the video take the size, the colours, the box, the
 /// outline and the lift from their next line - the screen hands it each
 /// change, see `subtitleLookFrom` - and bold, the font, the text opacity and

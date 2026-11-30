@@ -19,7 +19,7 @@ import com.lagradost.cloudstream3.newAnimeLoadResponse
 import com.lagradost.cloudstream3.newAnimeSearchResponse
 import com.lagradost.cloudstream3.newEpisode
 
-/** A title with everything CloudStream's details page shows, for SkyStream's details tests (CloudStream details, Part 1). */
+/** A title with everything CloudStream's details page shows, for FreeFlix's details tests (CloudStream details, Part 1). */
 internal object Rich {
     private const val DAY_MS = 24 * 3600 * 1000L
 

@@ -25,7 +25,7 @@ public final class StubEnv {
 
     /** The app's name, as Android's manifest label gives it: extensions show it (FshareProvider). */
     public static String appLabel() {
-        return System.getProperty("cs3.appLabel", "SkyStream");
+        return System.getProperty("cs3.appLabel", "FreeFlix");
     }
 
     /** The app's language (the engine's setLanguage sets it): extensions' resources and configuration follow it. */

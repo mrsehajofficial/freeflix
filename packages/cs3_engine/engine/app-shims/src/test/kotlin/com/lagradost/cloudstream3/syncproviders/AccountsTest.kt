@@ -11,7 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** CloudStream's accounts, as plugins built for the app reach them. SkyStream signs nobody in to them. */
+/** CloudStream's accounts, as plugins built for the app reach them. FreeFlix signs nobody in to them. */
 class AccountsTest {
     @Test
     fun `a plugin reading a person's Simkl or AniList lists finds nobody signed in`() = runBlocking {

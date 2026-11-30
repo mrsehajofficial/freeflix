@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=SkyStream
+Name=FreeFlix
 GenericName=Media Player
 Comment=A modern, media streaming client.
-Icon=dev.akash.skystream
-Exec=skystream
+Icon=dev.sehaj.freeflix
+Exec=freeflix
 Terminal=false
 Categories=AudioVideo;Video;Player;
-StartupWMClass=dev.akash.skystream
+StartupWMClass=dev.sehaj.freeflix

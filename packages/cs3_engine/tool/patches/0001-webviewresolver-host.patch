@@ -1,4 +1,4 @@
-SkyStream: CloudStream's WebViewResolver asks the app that embeds the library first
+FreeFlix: CloudStream's WebViewResolver asks the app that embeds the library first
 (WebViewResolverHost.resolver, set by the engine), so its pages load in the app's own browser on
 every platform. Unset, it works as upstream's: Android's in a WebView of its own, the JVM's
 (a TODO() upstream) finding nothing instead of throwing.
@@ -27,7 +27,7 @@ index 0000000..c4faf5c
 +import okhttp3.Request
 +
 +/**
-+ * SkyStream: resolves pages for the app that embeds this library, in its own browser. Unset,
++ * FreeFlix: resolves pages for the app that embeds this library, in its own browser. Unset,
 + * WebViewResolver works as upstream's: Android's in a WebView of its own, and the JVM's finds
 + * nothing.
 + */

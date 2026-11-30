@@ -13,7 +13,7 @@ import '../../../search/presentation/search_provider.dart';
 import '../../../search/presentation/widgets/search_suggestion_row.dart';
 import '../../../../shared/focus/text_field_keys.dart';
 
-import 'package:skystream/shared/widgets/multimedia_card.dart';
+import 'package:freeflix/shared/widgets/multimedia_card.dart';
 
 import '../../../../core/network/clearance/clearance.dart';
 import '../../../../shared/widgets/check_line.dart';
@@ -350,7 +350,7 @@ class _HomeSearchResultsState extends ConsumerState<_HomeSearchResults> {
       _searchedAt = clearance.isReady ? clearance.checks.now : DateTime.now();
     });
 
-    final SkyStreamProvider? provider = ref.read(activeProviderProvider);
+    final FreeFlixProvider? provider = ref.read(activeProviderProvider);
     if (provider == null) {
       if (mounted) setState(() => isLoading = false);
       return;

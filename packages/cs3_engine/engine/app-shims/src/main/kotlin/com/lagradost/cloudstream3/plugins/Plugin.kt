@@ -13,7 +13,7 @@ abstract class Plugin : BasePlugin() {
         load()
     }
 
-    /** The app lists these on a video's links; SkyStream shows none, so the action is only marked as the plugin's. */
+    /** The app lists these on a video's links; FreeFlix shows none, so the action is only marked as the plugin's. */
     fun registerVideoClickAction(element: VideoClickAction) {
         element.sourcePlugin = this.filename
     }

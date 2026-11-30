@@ -37,7 +37,7 @@ class FilledStandInsTest {
         val compat = FrameworkClassLoader(javaClass.classLoader).loadClass("androidx.core.content.res.ResourcesCompat")
         val type = MethodType.methodType(Drawable::class.java, Resources::class.java, Int::class.java, Resources.Theme::class.java)
         val getDrawable = MethodHandles.publicLookup().findStatic(compat, "getDrawable", type)
-        val resources = Resources.of(File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI()), javaClass.classLoader)
+        val resources = Resources.of(File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI()), javaClass.classLoader)
         val accent = resources.getIdentifier("accent", "color", "dev.akash.cs3test")
         val drawable = getDrawable.invoke(resources, accent, null) as Drawable?
         assertEquals(resources.getDrawable(accent, null).javaClass, drawable?.javaClass)

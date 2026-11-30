@@ -7,7 +7,7 @@
 /// packages/cs3_engine/tool/build_test_extension.sh
 /// python3 -m http.server 8765 --bind 127.0.0.1 --directory packages/cs3_engine/test_extension/build &
 /// flutter test integration_test/cloudstream/details_metadata_test.dart -d DEVICE \
-///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/SkyStreamTest.cs3
+///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/FreeFlixTest.cs3
 /// ```
 // The printed line is the test's report.
 // ignore_for_file: avoid_print
@@ -19,11 +19,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/features/details/presentation/widgets/premium_details_widgets.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_provider.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/router/app_router.dart';
+import 'package:freeflix/features/details/presentation/widgets/premium_details_widgets.dart';
 
 import 'support.dart';
 import 'test_extension.dart';
@@ -32,7 +32,7 @@ import 'test_extension.dart';
 CloudStreamProvider? _providerA(ProviderContainer container) => container
     .read(extensionManagerProvider)
     .whereType<CloudStreamProvider>()
-    .where((p) => p.plugin.info.internalName == testExtensionInfo.internalName && p.info.name == 'SkyStream Test A')
+    .where((p) => p.plugin.info.internalName == testExtensionInfo.internalName && p.info.name == 'FreeFlix Test A')
     .firstOrNull;
 
 void main() {
@@ -46,7 +46,7 @@ void main() {
         await pumpUntil(tester, () => _providerA(container) != null, what: 'the test extension listed');
         final item = MultimediaItem(
           title: 'Rich Title',
-          url: 'https://skystream.invalid/anime/rich',
+          url: 'https://freeflix.invalid/anime/rich',
           posterUrl: '',
           provider: _providerA(container)!.packageName,
           contentType: MultimediaContentType.anime,

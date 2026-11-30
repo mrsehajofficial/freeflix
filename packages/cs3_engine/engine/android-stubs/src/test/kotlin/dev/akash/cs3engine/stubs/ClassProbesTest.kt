@@ -5,7 +5,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertSame
 
 class ClassProbesTest {
-    /** As the engine's class loader makes one for an app class SkyStream lacks. */
+    /** As the engine's class loader makes one for an app class FreeFlix lacks. */
     private class Made : Placeholder
 
     @Test

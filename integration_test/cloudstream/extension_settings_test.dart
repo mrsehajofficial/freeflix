@@ -1,4 +1,4 @@
-/// An extension's own settings screen in SkyStream's sheet, on a device, with SkyStream's own test
+/// An extension's own settings screen in FreeFlix's sheet, on a device, with FreeFlix's own test
 /// extension (test_extension.dart):
 /// - on Android, its windows stay invisible and untouchable while the sheet shows them (elsewhere they're
 ///   the engine's stand-ins, which nothing draws);
@@ -14,15 +14,15 @@
 /// packages/cs3_engine/tool/build_test_extension.sh
 /// python3 -m http.server 8765 --directory packages/cs3_engine/test_extension/build &
 /// flutter test integration_test/cloudstream/extension_settings_test.dart -d DEVICE \
-///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/SkyStreamTest.cs3 \
+///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/FreeFlixTest.cs3 \
 ///   [--dart-define=CS3_TV_KEYS=true] --dart-define-from-file=DEFINES
 /// ```
 ///
 /// It expects the test extension's own defaults, as a first install has them (its second provider on, its
 /// timeout below the slider's end), and leaves what it saved. Before running it again on the same app
 /// data, with the app closed, delete the extension's preferences: on the desktops
-/// `<app support>/extensions/cloudstream/engine/shared_prefs/skystream_test.properties`, on Android the
-/// app's `shared_prefs/skystream_test.xml`. iOS installs the app afresh for each run.
+/// `<app support>/extensions/cloudstream/engine/shared_prefs/freeflix_test.properties`, on Android the
+/// app's `shared_prefs/freeflix_test.xml`. iOS installs the app afresh for each run.
 // The printed line is the test's report.
 // ignore_for_file: avoid_print
 library;
@@ -34,10 +34,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/core/cloudstream/extension_ui/ui_tree.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/core/cloudstream/extension_ui/ui_tree.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
 
 import 'support.dart';
 import 'test_extension.dart';
@@ -47,7 +47,7 @@ const _tvKeys = bool.fromEnvironment('CS3_TV_KEYS');
 List<String> _providers(ProviderContainer container) => container
     .read(cloudStreamRepositoryProvider)
     .installed
-    .firstWhere((p) => p.info.internalName == 'SkyStreamTest')
+    .firstWhere((p) => p.info.internalName == 'FreeFlixTest')
     .providers
     .map((p) => p.name)
     .toList();
@@ -62,10 +62,10 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> _openSettings(WidgetTester tester) async {
-  final button = find.byKey(const ValueKey('cs3_settings_SkyStreamTest'));
+  final button = find.byKey(const ValueKey('cs3_settings_FreeFlixTest'));
   await waitFor(tester, button);
   await tester.tap(button);
-  await waitFor(tester, find.text('SkyStream test settings'), timeout: const Duration(seconds: 30));
+  await waitFor(tester, find.text('FreeFlix test settings'), timeout: const Duration(seconds: 30));
   // The sheet is there before it has slid up: taps wait for it to be in place.
   await tester.pump(const Duration(seconds: 1));
 }
@@ -91,7 +91,7 @@ Future<void> _sheetGone(WidgetTester tester) =>
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets("an extension's settings open in SkyStream's sheet, apply without a restart, and never restart the app", (
+  testWidgets("an extension's settings open in FreeFlix's sheet, apply without a restart, and never restart the app", (
     tester,
   ) async {
     await withApp(tester, (container) async {
@@ -103,7 +103,7 @@ void main() {
         go(tester, '/settings/cloudstream');
         await _openSettings(tester);
 
-        // On Android the extension's own windows are invisible and untouchable: the sheet is SkyStream's
+        // On Android the extension's own windows are invisible and untouchable: the sheet is FreeFlix's
         // drawing. Elsewhere they're the engine's stand-ins, which nothing draws, and say nothing of it.
         if (Platform.isAndroid) expect(lastWindows(events).every((w) => w.hidden == true), isTrue);
         expect(find.text('Second provider'), findsOneWidget);
@@ -149,7 +149,7 @@ void main() {
           () => _providers(container).length == 1,
           what: 'the reload dropped the second provider',
         );
-        expect(_providers(container), ['SkyStream Test A']);
+        expect(_providers(container), ['FreeFlix Test A']);
 
         // Back on, closed with No: a change applies once the screen closes.
         await _openSettings(tester);
@@ -167,7 +167,7 @@ void main() {
           () => _providers(container).length == 2,
           what: 'the reload brought the second provider back',
         );
-        expect(snackBarText(tester), contains("SkyStream Test's settings applied"));
+        expect(snackBarText(tester), contains("FreeFlix Test's settings applied"));
 
         // Back on the alert closes the alert alone, as on any phone (Android 16 sends a dialog no Back key);
         // a swipe down on the sheet's header is Back too, and closes the extension's screen, then the sheet.
@@ -179,7 +179,7 @@ void main() {
         await pumpUntil(tester, () => find.text('Restart required').evaluate().isEmpty, what: 'Back closed the alert');
         expect(find.byType(ExtensionSheet), findsOneWidget, reason: 'its screen stays');
         expect(lastWindows(events), hasLength(1));
-        await tester.fling(_inSheet(find.text('SkyStream Test')), const Offset(0, 300), 1500);
+        await tester.fling(_inSheet(find.text('FreeFlix Test')), const Offset(0, 300), 1500);
         await _sheetGone(tester);
         await pumpUntil(
           tester,

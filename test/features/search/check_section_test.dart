@@ -4,21 +4,21 @@ import 'package:challenge_browser/challenge_browser.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart' hide Step;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/features/search/presentation/widgets/check_section.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/features/search/presentation/widgets/check_section.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../core/network/clearance/fakes.dart';
 
 /// The checks a search met, above its results: a line that sums them up, a
 /// row per site when opened, and Verify where a person is needed.
-class _Plugin extends SkyStreamProvider {
+class _Plugin extends FreeFlixProvider {
   _Plugin(this.name, [this.source]);
 
   /// Its bot-check tag, `js:<name>` unless given.
@@ -63,7 +63,7 @@ void main() {
     WidgetTester tester, {
     List<FakePage> pages = const [],
     Set<String> rerunning = const {},
-    List<SkyStreamProvider>? providers,
+    List<FreeFlixProvider>? providers,
   }) {
     final keys = SiteKeys.parse(
       File('assets/clearance/public_suffix_list.dat').readAsStringSync(),
@@ -210,7 +210,7 @@ void main() {
       );
       expect(
         find.text(
-          'The check passed, but this site still refuses SkyStream. Trying '
+          'The check passed, but this site still refuses FreeFlix. Trying '
           'again in a few minutes.',
         ),
         findsOneWidget,

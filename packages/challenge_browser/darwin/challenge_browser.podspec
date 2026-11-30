@@ -2,9 +2,9 @@ Pod::Spec.new do |s|
   s.name             = 'challenge_browser'
   s.version          = '0.1.0'
   s.summary          = 'Runs one short-lived page in WKWebView, hidden or shown in a platform view.'
-  s.homepage         = 'https://github.com/akashdh11/skystream'
+  s.homepage         = 'https://github.com/mrsehajofficial/freeflix'
   s.license          = { :file => '../LICENSE' }
-  s.author           = 'SkyStream'
+  s.author           = 'FreeFlix'
   s.source           = { :path => '.' }
   s.source_files     = 'challenge_browser/Sources/challenge_browser/**/*.swift'
   s.ios.dependency 'Flutter'

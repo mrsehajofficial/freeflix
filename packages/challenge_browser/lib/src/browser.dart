@@ -11,7 +11,7 @@ import 'messages.g.dart';
 /// WebView2 (Windows) or WebKitGTK (Linux). It is hidden until a `ChallengeBrowserView` shows it.
 ///
 /// Create one for a job and [dispose] it as soon as the job is done: nothing is pre-warmed or
-/// cached, so no browser runs while SkyStream is idle.
+/// cached, so no browser runs while FreeFlix is idle.
 class ChallengeBrowser {
   ChallengeBrowser._(this.id, this._channel);
 
@@ -123,7 +123,7 @@ class ChallengeBrowser {
   Future<int> _createIsolatedWorld() async {
     final tree = await _devTools('Page.getFrameTree', const {});
     final frameId = ((tree['frameTree'] as Map<String, dynamic>)['frame'] as Map<String, dynamic>)['id'] as String;
-    final world = await _devTools('Page.createIsolatedWorld', {'frameId': frameId, 'worldName': 'skystream'});
+    final world = await _devTools('Page.createIsolatedWorld', {'frameId': frameId, 'worldName': 'freeflix'});
     return world['executionContextId'] as int;
   }
 
@@ -165,7 +165,7 @@ class ChallengeBrowser {
   /// The page's user agent: the engine's own, unless [setUserAgent] changed it.
   Future<String> get userAgent => _host.userAgent(id);
 
-  /// Gives the page [agent] as its user agent: an extension's own page only. SkyStream's clearances never use it: a
+  /// Gives the page [agent] as its user agent: an extension's own page only. FreeFlix's clearances never use it: a
   /// clearance holds only with the agent that earned it.
   Future<void> setUserAgent(String agent) => _host.setUserAgent(id, agent);
 

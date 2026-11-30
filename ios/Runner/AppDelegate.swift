@@ -39,7 +39,7 @@ import UserNotifications
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
     let channel = FlutterMethodChannel(
-      name: "dev.akash.skystream/download_continued_processing",
+      name: "dev.sehaj.freeflix/download_continued_processing",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
 
@@ -160,7 +160,7 @@ import UserNotifications
     // lock. The player asks here for the device's own orientation, which UIKit
     // reports with the lock applied.
     let orientationChannel = FlutterMethodChannel(
-      name: "dev.akash.skystream/orientation",
+      name: "dev.sehaj.freeflix/orientation",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     orientationChannel.setMethodCallHandler { call, result in
@@ -179,7 +179,7 @@ import UserNotifications
 
     // What the player sizes its read-ahead from (lib/core/providers/device_memory.dart).
     let memoryChannel = FlutterMethodChannel(
-      name: "dev.akash.skystream/device_memory",
+      name: "dev.sehaj.freeflix/device_memory",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     memoryChannel.setMethodCallHandler { call, result in

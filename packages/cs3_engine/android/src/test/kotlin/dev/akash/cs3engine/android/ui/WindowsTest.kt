@@ -22,7 +22,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
-/** An AppCompat activity, themed as SkyStream's will be. */
+/** An AppCompat activity, themed as FreeFlix's will be. */
 class ThemedActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(com.google.android.material.R.style.Theme_MaterialComponents_DayNight_NoActionBar)

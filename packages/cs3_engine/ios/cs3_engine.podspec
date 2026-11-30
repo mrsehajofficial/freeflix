@@ -2,9 +2,9 @@ Pod::Spec.new do |s|
   s.name             = 'cs3_engine'
   s.version          = '0.3.0'
   s.summary          = 'Runs CloudStream extensions in an embedded OpenJDK Zero VM (no JIT).'
-  s.homepage         = 'https://github.com/akashdh11/skystream'
+  s.homepage         = 'https://github.com/mrsehajofficial/freeflix'
   s.license          = { :file => '../LICENSE' }
-  s.author           = 'SkyStream'
+  s.author           = 'FreeFlix'
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.public_header_files = 'Classes/**/*.h'

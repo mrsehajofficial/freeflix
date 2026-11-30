@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:skystream/core/utils/layout_constants.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/widgets/cards_wrapper.dart';
-import 'package:skystream/features/home/presentation/delegates/home_search_delegate.dart';
-import 'package:skystream/features/home/presentation/home_provider.dart';
-import 'package:skystream/features/explore/presentation/widgets/hover_border_gradient.dart';
+import 'package:freeflix/core/utils/layout_constants.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
+import 'package:freeflix/shared/widgets/cards_wrapper.dart';
+import 'package:freeflix/shared/widgets/app_cinematic_logo.dart';
+import 'package:freeflix/features/home/presentation/delegates/home_search_delegate.dart';
+import 'package:freeflix/features/home/presentation/home_provider.dart';
+import 'package:freeflix/features/explore/presentation/widgets/hover_border_gradient.dart';
 
 import 'dart:async';
 
 /// A custom header bar for the widescreen dashboard layout.
 ///
-/// Contains: carousel prev/next arrows, capsule search, provider chip.
+/// Contains: brand cinematic logo, carousel prev/next arrows, capsule search, provider chip.
 class DashboardHeaderBar extends ConsumerWidget {
   final FocusNode searchFocusNode;
   final VoidCallback onShowProviderSelector;
@@ -46,6 +47,10 @@ class DashboardHeaderBar extends ConsumerWidget {
       ),
       child: Row(
         children: [
+          // Brand Cinematic Logo
+          const AppCinematicLogo(size: 26, showWordmark: true),
+          const SizedBox(width: 20),
+
           // Carousel prev / next arrows
           CardsWrapper(
             scaleFactor: 1.01,

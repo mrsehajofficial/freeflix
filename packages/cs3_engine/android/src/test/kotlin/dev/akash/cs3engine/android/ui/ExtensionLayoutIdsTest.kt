@@ -17,7 +17,7 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 
-/** The app's activity as SkyStream's extends it, themed as the app is. */
+/** The app's activity as FreeFlix's extends it, themed as the app is. */
 class ThemedHost : com.lagradost.cloudstream3.MainActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(com.google.android.material.R.style.Theme_MaterialComponents_DayNight_NoActionBar)

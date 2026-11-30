@@ -89,7 +89,7 @@ class EnginePagesTest {
                         for (step in script(rid, event["url"].asText())) engine.call("webPage", *(step + ("rid" to rid)).toList().toTypedArray())
                     }
                     "eval" -> app.execute {
-                        val answer = if (event["script"].asText() == "document.title") "\"SkyStream Test sign-in\"" else "null"
+                        val answer = if (event["script"].asText() == "document.title") "\"FreeFlix Test sign-in\"" else "null"
                         engine.call("webReply", "rid" to rid, "result" to answer)
                     }
                 }
@@ -100,8 +100,8 @@ class EnginePagesTest {
     private fun start(name: String): Pair<Engine, File> {
         val dataDir = createTempDirectory(name).toFile()
         val engine = JvmEngine.create(dataDir, "test")
-        val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
-        val plugin = File(dataDir, "plugins/SkyStreamTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
+        val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
+        val plugin = File(dataDir, "plugins/FreeFlixTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
         return engine to plugin
     }
 
@@ -113,28 +113,28 @@ class EnginePagesTest {
                 listOf(
                     mapOf("type" to "started", "url" to url),
                     mapOf("type" to "request", "url" to "${site}api/me", "method" to "GET", "headers" to mapOf("Authorization" to "Bearer cs3test-token")),
-                    mapOf("type" to "message", "message" to """{"cs3-js": 1, "name": "SkyStreamTest", "method": "signedIn", "args": ["Test Person", "SkyStreamTest/1.0 (sign-in)"]}"""),
-                    mapOf("type" to "finished", "url" to url, "title" to "SkyStream Test sign-in", "cookies" to listOf(mapOf("name" to "cs3test_session", "value" to "signed-in", "domain" to "test.invalid"))),
+                    mapOf("type" to "message", "message" to """{"cs3-js": 1, "name": "FreeFlixTest", "method": "signedIn", "args": ["Test Person", "FreeFlixTest/1.0 (sign-in)"]}"""),
+                    mapOf("type" to "finished", "url" to url, "title" to "FreeFlix Test sign-in", "cookies" to listOf(mapOf("name" to "cs3test_session", "value" to "signed-in", "domain" to "test.invalid"))),
                     mapOf("type" to "started", "url" to "${site}signed-in.html?code=cs3test-code"),
                 )
             } else {
                 emptyList()
             }
         }
-        engine.call("loadPlugin", "path" to plugin.path, "url" to "${site}SkyStreamTest.cs3")
+        engine.call("loadPlugin", "path" to plugin.path, "url" to "${site}FreeFlixTest.cs3")
         val session = engine.call("openSettings", "path" to plugin.path)["session"].asInt()
         val settings = windows(session) { it.toString().contains("Sign in to the test site") }
         engine.call("uiAction", "session" to session, "node" to find(settings, "button", "Sign in to the test site")["id"].asInt(), "action" to "click")
         val page = await { it["event"].asText() == "webRequest" && it["op"].asText() == "page" }
         assertEquals(session, page["session"].asInt())
         assertEquals("${site}signin.html", page["url"].asText())
-        assertEquals("SkyStreamTest/1.0 (sign-in)", page["userAgent"].asText())
-        assertEquals("signedIn", page["interfaces"]["SkyStreamTest"][0].asText())
+        assertEquals("FreeFlixTest/1.0 (sign-in)", page["userAgent"].asText())
+        assertEquals("signedIn", page["interfaces"]["FreeFlixTest"][0].asText())
         assertTrue(windows(session) { it.toString().contains("\"page\"") }.size() >= 1, "the page node is in the screen")
         val signedIn = windows(session) { it.toString().contains("Signed in:") }
         assertTrue(
             signedIn.toString().contains(
-                "Signed in: cookie ok, token cs3test-token, name Test Person, title SkyStream Test sign-in, code cs3test-code, agent ok",
+                "Signed in: cookie ok, token cs3test-token, name Test Person, title FreeFlix Test sign-in, code cs3test-code, agent ok",
             ),
             "$signedIn",
         )
@@ -148,11 +148,11 @@ class EnginePagesTest {
     fun `a page while the person waits opens a screen with the page in it, and a page promotion is kept for Support`() {
         val (engine, plugin) = start("engine-pages-popups")
         browse(engine) { _, url -> listOf(mapOf("type" to "started", "url" to url), mapOf("type" to "finished", "url" to url)) }
-        engine.call("loadPlugin", "path" to plugin.path, "url" to "${site}SkyStreamTest.cs3")
+        engine.call("loadPlugin", "path" to plugin.path, "url" to "${site}FreeFlixTest.cs3")
 
         // Home's second page shows a page no call waits on: kept, 5 s on, and Support opens it with its page. First:
         // within 5 s after a title opens, the extension's windows are the person's, not the background's.
-        engine.call("mainPage", "provider" to "SkyStream Test A", "page" to 2, "plugin" to plugin.path)
+        engine.call("mainPage", "provider" to "FreeFlix Test A", "page" to 2, "plugin" to plugin.path)
         await { it["event"].asText() == "popups" && it["titles"].map { t -> t.asText() }.contains("Test promotion") }
         assertTrue(events.none { it["event"].asText() == "popupDropped" })
         val support = engine.call("openPopups", "path" to plugin.path)["session"].asInt()
@@ -164,7 +164,7 @@ class EnginePagesTest {
         // Opening a title waits on a page: it opens in a screen of its own, page and all; closing it ends the wait.
         var loaded: JsonNode? = null
         val opening = thread {
-            loaded = engine.call("load", "provider" to "SkyStream Test A", "url" to "https://skystream.invalid/movie/1#verify", "plugin" to plugin.path)
+            loaded = engine.call("load", "provider" to "FreeFlix Test A", "url" to "https://freeflix.invalid/movie/1#verify", "plugin" to plugin.path)
         }
         val waiting = await { it["event"].asText() == "uiOpened" }["session"].asInt()
         val page = await { it["event"].asText() == "webRequest" && it["op"].asText() == "page" && it["session"].asInt() == waiting }

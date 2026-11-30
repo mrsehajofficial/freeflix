@@ -160,11 +160,11 @@ class PlatformTest {
     }
 
     @Test
-    fun `the app's label is SkyStream, as Android's manifest gives it, and a label is never null`() {
+    fun `the app's label is FreeFlix, as Android's manifest gives it, and a label is never null`() {
         val context = Context()
         val info = context.applicationInfo
-        assertEquals("SkyStream", info.loadLabel(context.packageManager).toString())
-        assertEquals("SkyStream", context.packageManager.getApplicationLabel(info).toString())
+        assertEquals("FreeFlix", info.loadLabel(context.packageManager).toString())
+        assertEquals("FreeFlix", context.packageManager.getApplicationLabel(info).toString())
         // Without a label, Android's order: the class name, then the package.
         val bare = ApplicationInfo().apply { packageName = "a.b" }
         assertEquals("a.b", bare.loadLabel(context.packageManager).toString())

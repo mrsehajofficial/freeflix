@@ -31,7 +31,7 @@ class SearchSourceTag extends StatelessWidget {
       ),
       _ => (
         Icons.extension_rounded,
-        l10n.searchTagSkyStream,
+        l10n.searchTagFreeFlix,
         cs.surfaceContainerHighest,
         cs.onSurfaceVariant,
       ),

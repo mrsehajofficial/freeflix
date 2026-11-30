@@ -17,11 +17,12 @@ import '../../settings/presentation/player_settings_provider.dart';
 import 'package:collection/collection.dart';
 
 import 'details_controller.dart';
+import '../../player/domain/stream_resolver.dart';
 import '../../../core/services/download_service.dart';
 import '../../../shared/widgets/loading_dialog.dart';
 import '../../../core/utils/app_utils.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../../core/services/notification_service.dart';
 
@@ -200,7 +201,7 @@ class PlaybackLauncher {
 
     try {
       final manager = _ref.read(extensionManagerProvider.notifier);
-      SkyStreamProvider? provider;
+      FreeFlixProvider? provider;
       if (item.provider != null) {
         try {
           final val = item.provider!;
@@ -214,7 +215,13 @@ class PlaybackLauncher {
       provider ??= _ref.read(activeProviderProvider);
       if (provider == null) throw Exception('No active provider');
 
-      final streams = await provider.loadStreams(episodeDataUrl);
+      final streams = await loadStreamsWithFallback(
+        read: _ref.read,
+        primaryProvider: provider,
+        item: item,
+        videoUrl: episodeDataUrl,
+        isCancelled: () => isCanceled,
+      );
       if (isCanceled || !context.mounted) return;
 
       if (!dialogDismissed) {

@@ -8,9 +8,9 @@
 # instead of the suite; other arguments go to flutter as they are.
 #
 #   macos    in the scratch mirror $QOE_MIRROR, refreshed from this tree first. Its bundle id is
-#            dev.akash.skystream.cs3mvp, so the owner's own app data (dev.akash.skystream) is never touched.
+#            dev.sehaj.freeflix.cs3mvp, so the owner's own app data (dev.sehaj.freeflix) is never touched.
 #   ios      on the one booted simulator.
-#   android  boots the $QOE_AVD emulator (SkyStream_SignIn_Phone by default) on its cellular link, because an
+#   android  boots the $QOE_AVD emulator (FreeFlix_SignIn_Phone by default) on its cellular link, because an
 #            emulator's virtual Wi-Fi drops connections every 30-60 s, and shuts it down after with its Wi-Fi back
 #            on. A television (no telephony) keeps its own network. A device already on adb (the owner's phone
 #            over wireless debugging) is never used.
@@ -65,9 +65,9 @@ case $platform in
     rsync -a --delete --exclude .git --exclude build --exclude .dart_tool --exclude .superpowers \
       --exclude dart-defines.json --exclude tool/qoe/media --exclude macos/Runner/Configs/AppInfo.xcconfig \
       "$root/" "$QOE_MIRROR/"
-    sed 's/^PRODUCT_BUNDLE_IDENTIFIER = dev\.akash\.skystream$/PRODUCT_BUNDLE_IDENTIFIER = dev.akash.skystream.cs3mvp/' \
+    sed 's/^PRODUCT_BUNDLE_IDENTIFIER = dev\.akash\.freeflix$/PRODUCT_BUNDLE_IDENTIFIER = dev.sehaj.freeflix.cs3mvp/' \
       "$root/macos/Runner/Configs/AppInfo.xcconfig" > "$QOE_MIRROR/macos/Runner/Configs/AppInfo.xcconfig"
-    grep -q '^PRODUCT_BUNDLE_IDENTIFIER = dev.akash.skystream.cs3mvp$' \
+    grep -q '^PRODUCT_BUNDLE_IDENTIFIER = dev.sehaj.freeflix.cs3mvp$' \
       "$QOE_MIRROR/macos/Runner/Configs/AppInfo.xcconfig"
     cd "$QOE_MIRROR"
     device=macos
@@ -82,7 +82,7 @@ case $platform in
       echo 'an emulator is already running: one at a time' >&2
       exit 1
     fi
-    "${ANDROID_HOME:-$HOME/Library/Android/sdk}/emulator/emulator" -avd "${QOE_AVD:-SkyStream_SignIn_Phone}" \
+    "${ANDROID_HOME:-$HOME/Library/Android/sdk}/emulator/emulator" -avd "${QOE_AVD:-FreeFlix_SignIn_Phone}" \
       -no-snapshot-save > /dev/null 2>&1 &
     for _ in $(seq 90); do
       emulator=$(adb devices | awk 'NR > 1 && $1 ~ /^emulator-/ {print $1}')

@@ -42,7 +42,7 @@ import 'core/services/notification_service.dart';
 import 'features/player/domain/qoe_log.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import 'core/providers/locale_provider.dart';
 import 'core/network/clearance/clearance.dart';
@@ -51,7 +51,6 @@ import 'core/network/clearance/clearance_images.dart';
 import 'core/config/tmdb_config.dart';
 import 'core/providers/device_info_provider.dart';
 import 'shared/focus/app_focus.dart';
-import 'shared/widgets/loading_indicator.dart';
 import 'shared/widgets/tv_logical_scale.dart';
 import 'core/widgets/m3_toast_overlay.dart';
 import 'features/settings/presentation/general_settings_provider.dart';
@@ -186,6 +185,20 @@ class _AppRootState extends State<AppRoot> {
     }
   }
 
+  bool _resolveIsDark() {
+    if (_initialized) {
+      final saved = _storageService.getThemeMode();
+      if (saved == 'dark') return true;
+      if (saved == 'light') return false;
+      if (saved == 'system') {
+        return WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+            Brightness.dark;
+      }
+    }
+    return WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+        Brightness.dark;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
@@ -196,28 +209,20 @@ class _AppRootState extends State<AppRoot> {
       );
     }
 
+    final isDark = _resolveIsDark();
+
     if (!_initialized) {
-      return Directionality(
-        textDirection: TextDirection.ltr,
-        child: DynamicColorBuilder(
-          builder: (lightDynamic, darkDynamic) {
-            final color =
-                lightDynamic?.primary ??
-                const Color(0xFF6200EE); // Default Purple/Blue
-            return ColoredBox(
-              color: Colors.black,
-              child: Center(child: AppLoadingIndicator(color: color)),
-            );
-          },
-        ),
+      return ColoredBox(
+        color: isDark ? const Color(0xFF000000) : const Color(0xFFFFFFFF),
       );
     }
 
     return ProviderScope(
-      // The app's root scope - below AppRoot only because storage has to open
-      // first - so there is no parent scope for dependencies to describe.
-      // ignore: riverpod_lint/scoped_providers_should_specify_dependencies
-      overrides: [storageServiceProvider.overrideWithValue(_storageService)],
+      key: const ValueKey('app_main'),
+      overrides: [
+        // ignore: riverpod_lint/scoped_providers_should_specify_dependencies
+        storageServiceProvider.overrideWithValue(_storageService),
+      ],
       child: const ExtensionsSyncBridge(
         child: ClearanceBridge(child: MyApp()),
       ),
@@ -232,7 +237,7 @@ class MyApp extends ConsumerStatefulWidget {
   ConsumerState<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends ConsumerState<MyApp> {
+class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   StreamSubscription<ExtensionUpdateReport>? _cloudStreamNews;
   StreamSubscription<ExtensionNotice>? _cloudStreamNotices;
   StreamSubscription<WaitingScreen>? _cloudStreamWaiting;
@@ -240,12 +245,13 @@ class _MyAppState extends ConsumerState<MyApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     FocusManager.instance.addEarlyKeyEventHandler(_handleEarlyKeyEvent);
     // Brings back the ten-foot layout if the last session was left in it.
     // Applied here rather than in `main` because it reads through a provider,
     // which needs the scope this widget sits inside.
     ref.read(fullScreenModeProvider.notifier).initialize();
-    // A page's own dialog its extension left to the app: SkyStream's, over whatever shows (Phase 7c).
+    // A page's own dialog its extension left to the app: FreeFlix's, over whatever shows (Phase 7c).
     ExtensionPages.shared.dialogs = _showPageDialog;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(downloadServiceProvider).init();
@@ -269,7 +275,15 @@ class _MyAppState extends ConsumerState<MyApp> {
   }
 
   @override
+  void didHaveMemoryPressure() {
+    // Evict decoded image bitmaps when Android / iOS signals memory pressure
+    // (critical on 1–2 GB RAM Android TV sticks and budget phones).
+    PaintingBinding.instance.imageCache.clear();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     FocusManager.instance.removeEarlyKeyEventHandler(_handleEarlyKeyEvent);
     unawaited(_cloudStreamNews?.cancel());
     unawaited(_cloudStreamNotices?.cancel());
@@ -368,6 +382,11 @@ class _MyAppState extends ConsumerState<MyApp> {
       await ref
           .read(extensionsControllerProvider.notifier)
           .loadInstalledPlugins();
+      unawaited(
+        ref
+            .read(extensionsControllerProvider.notifier)
+            .bootstrapUniverseDefaults(),
+      );
     } catch (e) {
       if (kDebugMode) debugPrint('Installed extension load failed: $e');
     }
@@ -383,7 +402,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   /// screen, so it waits until the launch is over rather than racing it.
   static const Duration _extensionsCheckDelay = Duration(seconds: 15);
 
-  /// Brings every extension system up to date in the background - SkyStream
+  /// Brings every extension system up to date in the background - FreeFlix
   /// plugins, Nuvio scrapers, Stremio add-ons and CloudStream extensions - and
   /// says what changed: what was updated, which repositories a followed
   /// collection (or a CloudStream plugin like MegaRepo's) brought in, and
@@ -400,7 +419,7 @@ class _MyAppState extends ConsumerState<MyApp> {
 
     final reports = await Future.wait(<Future<ExtensionUpdateReport>>[
       _updating(
-        'SkyStream plugins',
+        'FreeFlix plugins',
         () => ref.read(extensionsControllerProvider.notifier).autoUpdate(),
       ),
       _updating(
@@ -516,7 +535,16 @@ class _MyAppState extends ConsumerState<MyApp> {
     // frames may use w1280 backdrops on TV before snapping to original.
     ref.listen<AsyncValue<DeviceProfile>>(deviceProfileProvider, (prev, next) {
       final value = next.value;
-      if (value != null) TmdbConfig.setProfile(value);
+      if (value != null) {
+        TmdbConfig.setProfile(value);
+        DeviceCapabilities.setProfile(value);
+        if (value.isLowEnd ||
+            (value.isTv && (value.physicalRamMb ?? 4096) <= 2048)) {
+          PaintingBinding.instance.imageCache
+            ..maximumSize = 80
+            ..maximumSizeBytes = 24 * 1024 * 1024; // 24 MB
+        }
+      }
     });
 
     return DynamicColorBuilder(
@@ -530,7 +558,7 @@ class _MyAppState extends ConsumerState<MyApp> {
           scaffoldMessengerKey: ref
               .read(notificationServiceProvider)
               .messengerKey,
-          title: 'SkyStream',
+          title: 'FreeFlix',
           debugShowCheckedModeBanner: false,
           themeMode: themeMode,
           theme: lightDynamic != null
@@ -612,7 +640,7 @@ class _MyAppState extends ConsumerState<MyApp> {
           rootWidget = PlatformMenuBar(
             menus: <PlatformMenuItem>[
               PlatformMenu(
-                label: 'SkyStream',
+                label: 'FreeFlix',
                 menus: <PlatformMenuItem>[
                   if (PlatformProvidedMenuItem.hasMenu(
                     PlatformProvidedMenuItemType.about,

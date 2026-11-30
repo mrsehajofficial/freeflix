@@ -11,7 +11,7 @@ import 'premium_details_widgets.dart';
 import 'details_layout_widgets.dart';
 import '../../../../core/services/notification_service.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 /// Immersive desktop/TV hero for non-TMDB details.
 ///
@@ -52,8 +52,8 @@ class DetailsDesktopHero extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scaffoldColor = theme.scaffoldBackgroundColor;
-    final textColor = theme.colorScheme.onSurface;
-    final textSecondary = textColor.withValues(alpha: 0.7);
+    const textColor = Colors.white;
+    final textSecondary = Colors.white.withValues(alpha: 0.78);
     final l10n = AppLocalizations.of(context)!;
 
     final backdropUrl =
@@ -264,11 +264,18 @@ class DetailsDesktopHero extends ConsumerWidget {
   Widget _buildTitle(Color textColor) {
     return Text(
       displayItem.title,
-      style: TextStyle(
-        color: textColor,
+      style: const TextStyle(
+        color: Colors.white,
         fontSize: 56,
         fontWeight: FontWeight.bold,
         height: 1.1,
+        shadows: [
+          Shadow(
+            blurRadius: 12,
+            color: Colors.black87,
+            offset: Offset(0, 2),
+          ),
+        ],
       ),
     );
   }

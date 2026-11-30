@@ -791,6 +791,7 @@ class _ExploreCarouselState extends ConsumerState<ExploreCarousel>
       imageUrl: logoUrl,
       height: 140,
       width: 300,
+      memCacheWidth: (300 * View.of(context).devicePixelRatio).round(),
       fit: BoxFit.contain,
       alignment: Alignment.bottomCenter,
       placeholder: (context, url) => const SizedBox(height: 140, width: 300),

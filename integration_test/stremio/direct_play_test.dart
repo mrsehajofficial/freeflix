@@ -28,16 +28,16 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/addons/data/addon_repository.dart';
-import 'package:skystream/core/addons/models/addon_meta.dart'
+import 'package:freeflix/core/addons/data/addon_repository.dart';
+import 'package:freeflix/core/addons/models/addon_meta.dart'
     show kAddonItemSource;
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/core/storage/episode_watch_repository.dart';
-import 'package:skystream/features/home/presentation/widgets/continue_watching_card.dart';
-import 'package:skystream/features/library/presentation/history_provider.dart';
-import 'package:skystream/shared/widgets/custom_widgets.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/router/app_router.dart';
+import 'package:freeflix/core/storage/episode_watch_repository.dart';
+import 'package:freeflix/features/home/presentation/widgets/continue_watching_card.dart';
+import 'package:freeflix/features/library/presentation/history_provider.dart';
+import 'package:freeflix/shared/widgets/custom_widgets.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 import '../cloudstream/support.dart';

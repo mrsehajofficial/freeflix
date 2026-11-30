@@ -34,8 +34,8 @@ void main() {
 
   test("setUserAgent sends the page's new agent: an extension's own page only", () async {
     final browser = await ChallengeBrowser.create();
-    await browser.setUserAgent('SkyStreamTest/1.0 (sign-in)');
-    expect(host.callsOf('setUserAgent').single, [browser.id, 'SkyStreamTest/1.0 (sign-in)']);
+    await browser.setUserAgent('FreeFlixTest/1.0 (sign-in)');
+    expect(host.callsOf('setUserAgent').single, [browser.id, 'FreeFlixTest/1.0 (sign-in)']);
     await browser.dispose();
   });
 
@@ -78,8 +78,8 @@ void main() {
   test("title answers the page's title as its engine has it, running nothing in the page", () async {
     // Phase 7c: a page that waits in a held prompt runs no script, so reading document.title would wait with it.
     final browser = await ChallengeBrowser.create();
-    host.titleReply = 'SkyStream Test sign-in';
-    expect(await browser.title(), 'SkyStream Test sign-in');
+    host.titleReply = 'FreeFlix Test sign-in';
+    expect(await browser.title(), 'FreeFlix Test sign-in');
     expect(host.callsOf('title').single, [browser.id]);
     expect(host.callsOf('evaluate'), isEmpty);
     host.titleReply = null;
@@ -124,7 +124,7 @@ void main() {
       List<String> methods() => [for (final call in host.callsOf('devTools')) call[1] as String];
       expect(methods(), ['Page.getFrameTree', 'Page.createIsolatedWorld', 'Runtime.evaluate']);
       final world = jsonDecode(host.callsOf('devTools')[1][2] as String) as Map;
-      expect(world, {'frameId': 'F1', 'worldName': 'skystream'});
+      expect(world, {'frameId': 'F1', 'worldName': 'freeflix'});
       final evaluate = jsonDecode(host.callsOf('devTools')[2][2] as String) as Map;
       expect(evaluate, {'expression': '[1, "a"]', 'contextId': 7, 'returnByValue': true});
 

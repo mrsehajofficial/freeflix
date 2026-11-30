@@ -27,7 +27,7 @@ import '../../../../core/providers/device_info_provider.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../player/presentation/player_platform_service.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../../../core/services/notification_service.dart';
 import '../cache_provider.dart';
@@ -236,7 +236,7 @@ Future<void> showDownloadSettingsDialog(
                       leading: const Icon(Icons.folder_open_rounded),
                       title: const Text('Download location'),
                       subtitle: Text(
-                        directory ?? 'System Downloads/Skystream',
+                        directory ?? 'System Downloads/Freeflix',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -344,7 +344,7 @@ Future<void> showDownloadLocationDialog(
                     leading: const Icon(Icons.folder_open_rounded),
                     title: const Text('Target Directory'),
                     subtitle: Text(
-                      directory ?? 'System Downloads/Skystream',
+                      directory ?? 'System Downloads/Freeflix',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -1529,7 +1529,7 @@ void showDeveloperDialog(BuildContext context) {
               ),
               child: ClipOval(
                 child: Image.network(
-                  'https://avatars.githubusercontent.com/u/74624467?v=4',
+                  'https://github.com/mrsehajofficial.png',
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) return child;
                     return const Center(child: AppLoadingIndicator());
@@ -1542,7 +1542,7 @@ void showDeveloperDialog(BuildContext context) {
             const SizedBox(height: 20),
             // Name and Title
             Text(
-              'Akash',
+              'Sehaj Varma',
               style: Theme.of(context).textTheme.headlineSmall
                   ?.copyWith(fontWeight: FontWeight.bold, letterSpacing: 0.5),
             ),
@@ -1559,34 +1559,19 @@ void showDeveloperDialog(BuildContext context) {
                     0xFF909692,
                   ), // GitHub Official Black/Dark Grey
                   onTap: () => launchUrl(
-                    Uri.parse('https://github.com/akashdh11'),
+                    Uri.parse('https://github.com/mrsehajofficial'),
                     mode: LaunchMode.externalApplication,
                   ),
                 ),
                 _SocialButton(
-                  svgUrl: 'https://raw.githubusercontent.com/simple-icons/simple-icons/11.10.0/icons/linkedin.svg',
-                  color: const Color(0xFF2d65bc), // LinkedIn Official Blue
+                  iconData: Icons.language_rounded,
+                  color: const Color(0xFF673AB7), // Website / Portfolio
                   onTap: () => launchUrl(
-                    Uri.parse('https://www.linkedin.com/in/akashdh11'),
+                    Uri.parse('https://sehaj.wasmer.app'),
                     mode: LaunchMode.externalApplication,
                   ),
                 ),
-                _SocialButton(
-                  svgUrl: 'https://raw.githubusercontent.com/simple-icons/simple-icons/11.10.0/icons/discord.svg',
-                  color: const Color(0xFF5865F2), // Discord Blurple
-                  onTap: () => launchUrl(
-                    Uri.parse('https://discord.gg/73XGA8Mxn9'),
-                    mode: LaunchMode.externalApplication,
-                  ),
-                ),
-                _SocialButton(
-                  svgUrl: 'https://raw.githubusercontent.com/simple-icons/simple-icons/11.10.0/icons/telegram.svg',
-                  color: const Color(0xFF5baae3), // Telegram Official Blue
-                  onTap: () => launchUrl(
-                    Uri.parse('https://t.me/+Ez5Vsv2pUUFjZmNl'),
-                    mode: LaunchMode.externalApplication,
-                  ),
-                ),
+               
               ],
             ),
           ],
@@ -1603,12 +1588,14 @@ void showDeveloperDialog(BuildContext context) {
 }
 
 class _SocialButton extends StatelessWidget {
-  final String svgUrl;
+  final String? svgUrl;
+  final IconData? iconData;
   final Color color;
   final VoidCallback onTap;
 
   const _SocialButton({
-    required this.svgUrl,
+    this.svgUrl,
+    this.iconData,
     required this.color,
     required this.onTap,
   });
@@ -1620,16 +1607,18 @@ class _SocialButton extends StatelessWidget {
       color: color.withValues(alpha: 0.15),
       shape: const CircleBorder(),
       child: IconButton(
-        icon: SvgPicture.network(
-          svgUrl,
-          colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-          width: 24,
-          height: 24,
-          placeholderBuilder: (context) => AppLoadingIndicator(
-            color: color.withValues(alpha: 0.5),
-            constraints: BoxConstraints.tight(const Size(24, 24)),
-          ),
-        ),
+        icon: iconData != null
+            ? Icon(iconData, color: color, size: 24)
+            : SvgPicture.network(
+                svgUrl!,
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+                width: 24,
+                height: 24,
+                placeholderBuilder: (context) => AppLoadingIndicator(
+                  color: color.withValues(alpha: 0.5),
+                  constraints: BoxConstraints.tight(const Size(24, 24)),
+                ),
+              ),
         onPressed: onTap,
         tooltip: l10n.openLink,
       ),

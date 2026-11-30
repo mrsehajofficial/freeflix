@@ -10,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'SkyStream';
+  String get appTitle => 'FreeFlix';
 
   @override
   String get languageName => 'Español';
@@ -159,11 +159,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get openSourceLicencesSubtitle =>
-      'SkyStream is free software under the GNU GPL v3';
+      'FreeFlix is free software under the GNU GPL v3';
 
   @override
   String get appLegalese =>
-      'Copyright © 2025–2026 SkyStream contributors.\nSkyStream is free software: you can redistribute it and modify it under the terms of the GNU General Public License, version 3. It comes with ABSOLUTELY NO WARRANTY. Its source code is at github.com/akashdh11/skystream.';
+      'Copyright © 2025–2026 FreeFlix contributors.\nFreeFlix is free software: you can redistribute it and modify it under the terms of the GNU General Public License, version 3. It comes with ABSOLUTELY NO WARRANTY. Its source code is at github.com/mrsehajofficial/freeflix.';
 
   @override
   String get enabled => 'Activado';
@@ -2017,7 +2017,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cloudStream => 'CloudStream';
 
   @override
-  String get searchTagSkyStream => 'SkyStream';
+  String get searchTagFreeFlix => 'FreeFlix';
 
   @override
   String get searchTagStremio => 'Stremio';
@@ -2285,7 +2285,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get checkStateIneffective =>
-      'The check passed, but this site still refuses SkyStream. Trying again in a few minutes.';
+      'The check passed, but this site still refuses FreeFlix. Trying again in a few minutes.';
 
   @override
   String get checkStateKeepsAsking =>
@@ -2320,7 +2320,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get extensionSheetCantShow =>
-      'This part can\'t be shown in SkyStream yet.';
+      'This part can\'t be shown in FreeFlix yet.';
 
   @override
   String get extensionSheetClose => 'Close';

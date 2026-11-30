@@ -115,6 +115,49 @@ Dio dioClient(Ref ref) {
     },
   );
 
+  // CDNs and WAFs (CloudFront / TMDB) reset connections if GET/HEAD requests
+  // carry an empty-body content-type header.
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        if ((options.method == 'GET' || options.method == 'HEAD') &&
+            options.data == null) {
+          options.headers.remove(Headers.contentTypeHeader);
+          options.contentType = null;
+        }
+        handler.next(options);
+      },
+      onError: (err, handler) async {
+        final options = err.requestOptions;
+        final retries = (options.extra['kNetworkRetries'] as int?) ?? 0;
+        final isConnectionReset =
+            err.type == DioExceptionType.connectionError ||
+            err.type == DioExceptionType.connectionTimeout ||
+            err.error is SocketException ||
+            (err.error?.toString().contains('Connection reset by peer') ?? false) ||
+            (err.message?.contains('Connection reset by peer') ?? false);
+
+        if (isConnectionReset && retries < 3 && options.method == 'GET') {
+          options.extra['kNetworkRetries'] = retries + 1;
+          final delayMs = 150 * (1 << retries); // 150ms, 300ms, 600ms backoff
+          await Future<void>.delayed(Duration(milliseconds: delayMs));
+          try {
+            final response = await dio.fetch<dynamic>(options);
+            return handler.resolve(response);
+          } catch (e) {
+            if (e is DioException) {
+              return handler.next(e);
+            }
+            return handler.next(
+              DioException(requestOptions: options, error: e),
+            );
+          }
+        }
+        handler.next(err);
+      },
+    ),
+  );
+
   // Bot checks (Cloudflare, DDoS-Guard): a cleared site's requests carry its
   // clearance, and a check is solved and the request sent again. See
   // clearance/clearance.dart.

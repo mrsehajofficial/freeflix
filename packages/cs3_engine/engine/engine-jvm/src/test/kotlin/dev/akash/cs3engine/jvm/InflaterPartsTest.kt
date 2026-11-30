@@ -22,7 +22,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class InflaterPartsTest {
-    private val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
+    private val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
     private val res = Resources.of(fixture, FrameworkClassLoader(javaClass.classLoader))
     private fun id(type: String, name: String) = res.getIdentifier(name, type, "dev.akash.cs3test")
 
@@ -32,7 +32,7 @@ class InflaterPartsTest {
     fun `every kind of element extensions use inflates, with its meaning, include and merge too`() {
         val parts = LayoutInflater.from(Context()).inflate(res.getLayout(id("layout", "test_parts")), null)
         val heading = parts.find<TextView>("heading")
-        assertEquals("SkyStream test settings", heading.text.toString(), "the extension's own string")
+        assertEquals("FreeFlix test settings", heading.text.toString(), "the extension's own string")
         assertTrue(heading.typeface.isBold)
         assertEquals(40f, heading.textSize)
 

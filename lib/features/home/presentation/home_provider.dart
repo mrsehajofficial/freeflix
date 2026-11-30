@@ -88,7 +88,7 @@ class HomeData extends _$HomeData {
   }
 
   /// The check [provider] met during this fetch, while it isn't cleared.
-  SiteCheck? _unclearedCheck(SkyStreamProvider provider) {
+  SiteCheck? _unclearedCheck(FreeFlixProvider provider) {
     final clearance = Clearance.instance;
     final started = fetchStartedAt;
     if (!clearance.isReady || started == null) return null;
@@ -101,7 +101,7 @@ class HomeData extends _$HomeData {
 
   /// Fetches again when the site Home's plugin waits on clears after the
   /// fetch gave up on it: Verify, or a kept page that cleared later.
-  void _watchChecks(SkyStreamProvider provider) {
+  void _watchChecks(FreeFlixProvider provider) {
     unawaited(_checks?.cancel());
     final clearance = Clearance.instance;
     final source = provider.checkSource;

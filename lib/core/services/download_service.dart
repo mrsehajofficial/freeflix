@@ -683,7 +683,7 @@ class DownloadService {
 
       if (isIOS && !hasCustomDir) {
         baseDir = BaseDirectory.applicationDocuments;
-        // On iOS, 'directory' (from getDownloadPath(absolute: false)) is relative: "Skystream/Title"
+        // On iOS, 'directory' (from getDownloadPath(absolute: false)) is relative: "Freeflix/Title"
         taskDirectory = directory;
       } else {
         // Android, Windows, macOS, Linux: use absolute paths with BaseDirectory.root
@@ -777,6 +777,23 @@ class DownloadService {
     }
   }
 
+  Future<void> requestStoragePermission() async {
+    if (!Platform.isAndroid) return;
+    try {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      if (androidInfo.version.sdkInt >= 30) {
+        final status = await Permission.manageExternalStorage.status;
+        if (!status.isGranted) {
+          await Permission.manageExternalStorage.request();
+        }
+      } else {
+        await Permission.storage.request();
+      }
+    } catch (e) {
+      talker.warning("Storage permission request error: $e");
+    }
+  }
+
   Future<String?> pickDownloadDirectory() async {
     final selected = await FilePicker.getDirectoryPath(
       dialogTitle: 'Select download folder',
@@ -809,19 +826,19 @@ class DownloadService {
     final baseRoot = hasCustomDir ? customDir.trim() : publicDir;
 
     if (Platform.isIOS && !hasCustomDir) {
-      path = p.join("Skystream", sanitizedTitle);
+      path = p.join("Freeflix", sanitizedTitle);
       if (absolute) {
         path = p.join(baseRoot, path);
       }
     } else if (Platform.isAndroid && !hasCustomDir) {
-      path = p.join("Skystream", sanitizedTitle);
+      path = p.join("Freeflix", sanitizedTitle);
       if (absolute) {
         path = p.join(baseRoot, path);
       }
     } else if (hasCustomDir) {
-      path = p.join(baseRoot, "Skystream", sanitizedTitle);
+      path = p.join(baseRoot, "Freeflix", sanitizedTitle);
     } else {
-      path = p.join(dir.path, "Skystream", sanitizedTitle);
+      path = p.join(dir.path, "Freeflix", sanitizedTitle);
     }
 
     // Add Season subdirectory if it's a series and we have an episode
@@ -848,8 +865,27 @@ class DownloadService {
       episode: episode,
       absolute: true,
     );
+    if (Platform.isAndroid) {
+      try {
+        final status = await Permission.manageExternalStorage.status;
+        if (!status.isGranted) {
+          final res = await Permission.manageExternalStorage.request();
+          if (!res.isGranted) {
+            await Permission.storage.request();
+          }
+        }
+      } catch (e) {
+        talker.warning("Permission request error: $e");
+      }
+    }
+
     final directory = Directory(directoryPath);
-    if (!await directory.exists()) return null;
+    try {
+      if (!await directory.exists()) return null;
+    } catch (e) {
+      talker.warning("Directory exists check failed: $e");
+      return null;
+    }
 
     final sanitizedTitle = item.title
         .replaceAll(RegExp(r'[^\w\s-]'), '')
@@ -868,8 +904,12 @@ class DownloadService {
     final extensions = ['.mp4', '.mkv', '.webm', '.avi'];
     for (final ext in extensions) {
       final file = File(p.join(directoryPath, '$baseName$ext'));
-      if (await file.exists()) {
-        return file;
+      try {
+        if (await file.exists()) {
+          return file;
+        }
+      } catch (e) {
+        talker.warning("File exists check failed: $e");
       }
     }
 
@@ -914,12 +954,12 @@ class DownloadService {
 
   Future<void> _deleteEmptyParentDirectories(Directory directory) async {
     try {
-      // 1. Safety check: Only delete if it's within a 'Skystream' folder
-      if (!directory.path.contains('Skystream')) return;
+      // 1. Safety check: Only delete if it's within a 'Freeflix' folder
+      if (!directory.path.contains('Freeflix')) return;
 
-      // 2. Stop at the main 'Skystream' root to avoid deleting the base app directory
-      if (directory.path.endsWith('Skystream') ||
-          directory.path.endsWith('Skystream/')) {
+      // 2. Stop at the main 'Freeflix' root to avoid deleting the base app directory
+      if (directory.path.endsWith('Freeflix') ||
+          directory.path.endsWith('Freeflix/')) {
         return;
       }
 

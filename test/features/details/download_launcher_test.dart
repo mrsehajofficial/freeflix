@@ -5,16 +5,16 @@ import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/logger/app_logger.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/core/services/download_service.dart';
-import 'package:skystream/core/services/notification_service.dart';
-import 'package:skystream/features/details/presentation/download_launcher.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/widgets/loading_dialog.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/logger/app_logger.dart';
+import 'package:freeflix/core/router/app_router.dart';
+import 'package:freeflix/core/services/download_service.dart';
+import 'package:freeflix/core/services/notification_service.dart';
+import 'package:freeflix/features/details/presentation/download_launcher.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
+import 'package:freeflix/shared/widgets/loading_dialog.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// "Download Now" used to be able to do nothing at all.
@@ -103,7 +103,7 @@ void main() {
       tester,
       failure: const FileSystemException(
         'Creation failed',
-        '/storage/emulated/0/Download/Skystream',
+        '/storage/emulated/0/Download/Freeflix',
       ),
     );
 
@@ -122,7 +122,7 @@ void main() {
     expect(toasts.single.message, contains('FileSystemException'));
     expect(
       toasts.single.message,
-      contains('/storage/emulated/0/Download/Skystream'),
+      contains('/storage/emulated/0/Download/Freeflix'),
       reason: 'the path is the one thing that tells the user what to fix',
     );
 
@@ -286,7 +286,7 @@ class _StubDownloadService extends DownloadService {
     MultimediaItem? item, {
     Episode? episode,
     bool absolute = false,
-  }) async => '/storage/emulated/0/Download/Skystream/A Movie';
+  }) async => '/storage/emulated/0/Download/Freeflix/A Movie';
 
   @override
   Future<bool> startDownload({
@@ -316,7 +316,7 @@ class _OneLinkProvider extends _GameProvider {
 }
 
 /// A game's provider: its links call puts the game's screen up ([shown]) and ends with it still there.
-class _GameProvider implements SkyStreamProvider {
+class _GameProvider implements FreeFlixProvider {
   _GameProvider(this.shown);
 
   final void Function() shown;

@@ -69,7 +69,7 @@ class StoredCookie {
   };
 }
 
-/// What SkyStream knows about one site's bot check.
+/// What FreeFlix knows about one site's bot check.
 @immutable
 class SiteClearance {
   const SiteClearance({

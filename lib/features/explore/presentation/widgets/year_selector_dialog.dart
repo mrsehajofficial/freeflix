@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/providers/device_info_provider.dart';
 import '../../data/explore_filter_provider.dart';
 
 class YearSelectorDialog extends ConsumerWidget {
@@ -15,9 +16,7 @@ class YearSelectorDialog extends ConsumerWidget {
     final currentYear = DateTime.now().year;
     final years = List.generate(50, (index) => currentYear - index);
 
-    return BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-      child: Dialog(
+    final dialog = Dialog(
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.all(20),
         child: Container(
@@ -125,9 +124,13 @@ class YearSelectorDialog extends ConsumerWidget {
                 ),
               ),
             ],
-          ),
         ),
       ),
+    );
+    if (DeviceCapabilities.isLowEnd) return dialog;
+    return BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+      child: dialog,
     );
   }
 }

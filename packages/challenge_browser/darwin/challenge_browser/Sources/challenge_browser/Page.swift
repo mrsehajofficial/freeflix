@@ -86,7 +86,7 @@ final class Page: NSObject, WKNavigationDelegate, WKScriptMessageHandler, WKUIDe
     Page.json(try await run(script))
   }
 
-  /// [script] in a content world of SkyStream's: it sees the page's DOM, but the page's scripts can't
+  /// [script] in a content world of FreeFlix's: it sees the page's DOM, but the page's scripts can't
   /// see it, or anything it defines.
   func evaluateIsolated(_ script: String) async throws -> String {
     Page.json(try await run(script, in: .defaultClient))

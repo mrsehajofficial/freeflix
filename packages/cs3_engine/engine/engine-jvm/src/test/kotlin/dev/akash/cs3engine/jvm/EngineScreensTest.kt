@@ -18,7 +18,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** The test extension's own screen, through the engine's protocol, as SkyStream's sheet drives it. */
+/** The test extension's own screen, through the engine's protocol, as FreeFlix's sheet drives it. */
 class EngineScreensTest {
     private val mapper = jacksonObjectMapper()
     private val events = CopyOnWriteArrayList<JsonNode>()
@@ -64,14 +64,14 @@ class EngineScreensTest {
         HostHooks.event = { events.add(mapper.readTree(it)) }
         val dataDir = createTempDirectory("engine-screens").toFile()
         val engine = JvmEngine.create(dataDir, "test")
-        val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
-        val plugin = File(dataDir, "plugins/SkyStreamTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
+        val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
+        val plugin = File(dataDir, "plugins/FreeFlixTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
         assertTrue(engine.call("loadPlugin", "path" to plugin.path)["hasSettings"].asBoolean())
 
         val session = engine.call("openSettings", "path" to plugin.path)["session"].asInt()
         val sheet = windows(session) { it.size() == 1 }
         assertEquals("sheet", sheet[0]["kind"].asText())
-        find(sheet, "text", "SkyStream test settings")
+        find(sheet, "text", "FreeFlix test settings")
         assertEquals(40, find(sheet, "list")["items"].asInt())
         val second = find(sheet, "checkbox")
         assertTrue(second["checked"].asBoolean())
@@ -89,9 +89,9 @@ class EngineScreensTest {
         assertEquals(plugin.absolutePath, await { it["event"].asText() == "restartRequested" }["plugin"].asText())
         await { it["event"].asText() == "uiClosed" && it["session"].asInt() == session && it["reason"].asText() == "restart" }
 
-        val saved = FilePreferences.get("skystream_test")
+        val saved = FilePreferences.get("freeflix_test")
         assertFalse(saved.getBoolean("second_provider", true))
         assertEquals("abc", saved.getString("token", null))
-        assertEquals("test", engine.call("hello")["platform"].asText(), "SkyStream runs on: no exit reached the engine")
+        assertEquals("test", engine.call("hello")["platform"].asText(), "FreeFlix runs on: no exit reached the engine")
     }
 }

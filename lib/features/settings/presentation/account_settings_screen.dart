@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/utils/layout_constants.dart';
 import '../../../core/router/app_router.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import 'widgets/settings_widgets.dart';
 import 'widgets/settings_dialogs.dart';
@@ -27,6 +27,8 @@ import '../../tracking/sign_in/tracker_sign_in.dart';
 import '../../../core/providers/device_info_provider.dart';
 import '../../../core/storage/settings_repository.dart';
 import '../../../core/services/notification_service.dart';
+import '../../social/presentation/social_provider.dart';
+import '../../social/presentation/widgets/social_account_sheet.dart';
 
 class AccountSettingsScreen extends ConsumerStatefulWidget {
   final bool isEmbedded;
@@ -53,7 +55,7 @@ class _AccountSettingsScreenState extends ConsumerState<AccountSettingsScreen> {
     super.dispose();
   }
 
-  /// Signs in to [provider] in SkyStream's own browser, in the check sheet.
+  /// Signs in to [provider] in FreeFlix's own browser, in the check sheet.
   /// See lib/features/tracking/sign_in/.
   Future<SignInResult> _signIn(
     BuildContext context,
@@ -128,6 +130,19 @@ class _AccountSettingsScreenState extends ConsumerState<AccountSettingsScreen> {
               SettingsGroup(
                 title: l10n.accounts,
                 children: [
+                  Consumer(
+                    builder: (context, ref, _) {
+                      final social = ref.watch(socialProvider);
+                      return SettingsTile(
+                        icon: Icons.people_alt_rounded,
+                        title: 'FreeFlix Cloud & Friends',
+                        subtitle: social.isLoggedIn
+                            ? '@${social.currentUser!.username} • ${social.outgoingFriends.length} friends'
+                            : l10n.notLoggedIn,
+                        onTap: () => showSocialHubSheet(context),
+                      );
+                    },
+                  ),
                   SettingsTile(
                     icon: Icons.subtitles_rounded,
                     title: l10n.openSubtitles,
@@ -634,7 +649,7 @@ class _AccountSettingsScreenState extends ConsumerState<AccountSettingsScreen> {
                     title: 'Download location',
                     subtitle:
                         generalSettings.downloadDirectory ??
-                        'System Downloads/Skystream',
+                        'System Downloads/Freeflix',
                     onTap: () => showDownloadLocationDialog(
                       context,
                       ref,

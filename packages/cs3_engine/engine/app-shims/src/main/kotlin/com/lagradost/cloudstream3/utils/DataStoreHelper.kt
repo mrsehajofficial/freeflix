@@ -13,11 +13,11 @@ import com.lagradost.cloudstream3.utils.downloader.DownloadObjects
 
 /**
  * The app's record of a person's watching: bookmarks, favourites, subscriptions, where each video
- * was left. SkyStream keeps its own and none of CloudStream's, so plugins find what a fresh
+ * was left. FreeFlix keeps its own and none of CloudStream's, so plugins find what a fresh
  * CloudStream install has: nothing.
  */
 object DataStoreHelper {
-    /** The app's profile; SkyStream has one, CloudStream's first. */
+    /** The app's profile; FreeFlix has one, CloudStream's first. */
     val currentAccount: String get() = "0"
 
     data class PosDur(
@@ -61,7 +61,7 @@ object DataStoreHelper {
 
     fun getResultWatchState(id: Int): WatchType = WatchType.NONE
 
-    /** The season a title's page opens on; SkyStream's pages don't ask. */
+    /** The season a title's page opens on; FreeFlix's pages don't ask. */
     fun setResultSeason(id: Int, value: Int?) {
     }
 }

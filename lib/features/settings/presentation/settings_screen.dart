@@ -12,7 +12,7 @@ import 'full_screen_mode_provider.dart';
 import 'general_settings_provider.dart';
 import 'app_version_provider.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/router/app_router.dart';
@@ -59,7 +59,7 @@ class SettingsScreen extends ConsumerWidget {
                   children: [
                     SettingsTile(
                       icon: Icons.extension_rounded,
-                      title: 'SkyStream Providers',
+                      title: 'FreeFlix Providers',
                       subtitle: l10n.installRemoveProviders,
                       onTap: () => const ExtensionsRoute().go(context),
                     ),
@@ -249,36 +249,20 @@ class SettingsScreen extends ConsumerWidget {
         SettingsTile(
           icon: Icons.person_outline_rounded,
           title: l10n.developer,
-          subtitle: l10n.developedBy('Akash'),
+          subtitle: l10n.developedBy('Sehaj Varma'),
           onTap: () => showDeveloperDialog(context),
         ),
-        SettingsTile(
-          icon: Icons.forum_outlined,
-          title: l10n.discord,
-          subtitle: l10n.discordSubtitle,
-          onTap: () => launchUrl(
-            Uri.parse('https://discord.gg/73XGA8Mxn9'),
-            mode: LaunchMode.externalApplication,
-          ),
-        ),
-        SettingsTile(
-          icon: Icons.send_rounded,
-          title: l10n.telegram,
-          subtitle: l10n.telegramSubtitle,
-          onTap: () => launchUrl(
-            Uri.parse('https://t.me/+Ez5Vsv2pUUFjZmNl'),
-            mode: LaunchMode.externalApplication,
-          ),
-        ),
+        
+        
         // GPL-3.0 asks an interactive program to show its legal notices. The
-        // page lists SkyStream's licence beside every dependency's.
+        // page lists FreeFlix's licence beside every dependency's.
         SettingsTile(
           icon: Icons.gavel_rounded,
           title: l10n.openSourceLicences,
           subtitle: l10n.openSourceLicencesSubtitle,
           onTap: () => showLicensePage(
             context: context,
-            applicationName: 'SkyStream',
+            applicationName: 'FreeFlix',
             applicationVersion: versionAsync.value,
             applicationLegalese: l10n.appLegalese,
           ),

@@ -25,14 +25,14 @@ enum CheckState {
   /// After its check, the browser was sent to another site.
   sentElsewhere,
 
-  /// The person pressed Done, but SkyStream found no clearance.
+  /// The person pressed Done, but FreeFlix found no clearance.
   stillNotCleared,
 
   /// Android System WebView is too old to pass the check: nothing is tried
   /// until it's updated, but Verify still shows the page.
   outdated,
 
-  /// The check passed, but the site refuses SkyStream all the same: no new
+  /// The check passed, but the site refuses FreeFlix all the same: no new
   /// try for a while.
   ineffective,
 
@@ -63,7 +63,7 @@ class SiteCheck {
   /// The last time a request met this site's check.
   final DateTime metAt;
 
-  /// The extensions whose requests met it (`SkyStreamProvider.checkSource`):
+  /// The extensions whose requests met it (`FreeFlixProvider.checkSource`):
   /// `js:<namespace>`, `cs3:<provider id>`, or `cs3` when the engine couldn't
   /// say which CloudStream extension.
   final Set<String> sources;

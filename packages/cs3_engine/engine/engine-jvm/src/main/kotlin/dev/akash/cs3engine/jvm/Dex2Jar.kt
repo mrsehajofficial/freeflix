@@ -67,7 +67,7 @@ internal object Dex2Jar {
 
     /**
      * The calls sent to the engine's stand-ins: those that end the process to Exits, which stops the
-     * extension's code instead (the spec's "Exits are blocked twice"; on iOS an exit would end SkyStream,
+     * extension's code instead (the spec's "Exits are blocked twice"; on iOS an exit would end FreeFlix,
      * elsewhere the engine), and Class.forName to ClassProbes, which answers a placeholder as missing, as
      * Android does. Keyed by owner, name and descriptor; each value is the stand-in's class, method and
      * descriptor, which takes the same arguments (an instance call's receiver first), so the stack and the

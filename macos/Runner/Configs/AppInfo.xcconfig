@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = SkyStream
+PRODUCT_NAME = FreeFlix
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = dev.akash.skystream
+PRODUCT_BUNDLE_IDENTIFIER = dev.sehaj.freeflix
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2025–2026 SkyStream contributors. Licensed under GPL-3.0.
+PRODUCT_COPYRIGHT = Copyright © 2025–2026 FreeFlix contributors. Licensed under GPL-3.0.

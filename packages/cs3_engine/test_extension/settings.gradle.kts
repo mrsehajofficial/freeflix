@@ -1,5 +1,5 @@
-// SkyStream's own CloudStream extension, for tests that need one that never changes or goes away.
-// packages/cs3_engine/tool/build_test_extension.sh builds it into build/SkyStreamTest.cs3.
+// FreeFlix's own CloudStream extension, for tests that need one that never changes or goes away.
+// packages/cs3_engine/tool/build_test_extension.sh builds it into build/FreeFlixTest.cs3.
 pluginManagement {
     repositories {
         google()
@@ -25,5 +25,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "skystream-test-extension"
+rootProject.name = "freeflix-test-extension"
 include(":extension")

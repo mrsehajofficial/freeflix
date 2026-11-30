@@ -66,17 +66,17 @@ class EnginePopupsTest {
         val engine = JvmEngine.create(dataDir, "test")
         // Its second provider on: preferences are kept per name for the whole test run, and EngineScreensTest
         // switches it off.
-        FilePreferences.get("skystream_test").edit().putBoolean("second_provider", true).commit()
-        val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
-        val plugin = File(dataDir, "plugins/SkyStreamTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
+        FilePreferences.get("freeflix_test").edit().putBoolean("second_provider", true).commit()
+        val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
+        val plugin = File(dataDir, "plugins/FreeFlixTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
         engine.call("loadPlugin", "path" to plugin.path)
 
         // Home, from both providers: the same support pop-up, kept once (Review Focus 1); no screen opens.
-        engine.call("mainPage", "provider" to "SkyStream Test A", "plugin" to plugin.path)
-        engine.call("mainPage", "provider" to "SkyStream Test B", "plugin" to plugin.path)
+        engine.call("mainPage", "provider" to "FreeFlix Test A", "plugin" to plugin.path)
+        engine.call("mainPage", "provider" to "FreeFlix Test B", "plugin" to plugin.path)
         await { it["event"].asText() == "popups" && it["titles"].size() == 1 }
         Thread.sleep(300)
-        assertEquals(listOf("Support SkyStream Test"), titles())
+        assertEquals(listOf("Support FreeFlix Test"), titles())
         assertTrue(events.none { it["event"].asText() == "uiOpened" })
 
         // Support: the kept pop-up opens live; its button thanks in place; Later closes it.
@@ -91,14 +91,14 @@ class EnginePopupsTest {
         // Search: its own bot check holds a page its call waits on: dropped once sorted, 5 s on, so the search doesn't
         // wait it out (20 s).
         val started = System.currentTimeMillis()
-        engine.call("search", "provider" to "SkyStream Test A", "query" to "anything", "plugin" to plugin.path)
+        engine.call("search", "provider" to "FreeFlix Test A", "query" to "anything", "plugin" to plugin.path)
         assertTrue(System.currentTimeMillis() - started < 10_000, "the search didn't wait out its page")
         await { it["event"].asText() == "popupDropped" && it["reason"].asText() == "page" }
 
         // Links: the person waits, so the choice opens a screen of its own; their pick reaches the extension.
         var links: JsonNode? = null
         val playing = thread {
-            links = engine.call("loadLinks", "provider" to "SkyStream Test A", "data" to "https://skystream.invalid/play/1", "plugin" to plugin.path)
+            links = engine.call("loadLinks", "provider" to "FreeFlix Test A", "data" to "https://freeflix.invalid/play/1", "plugin" to plugin.path)
         }
         val waiting = await { it["event"].asText() == "uiOpened" }["session"].asInt()
         val choice = windows(waiting) { it.toString().contains("Server 2") }

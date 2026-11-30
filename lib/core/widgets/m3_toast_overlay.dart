@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:skystream/core/router/app_router.dart';
-import 'package:skystream/core/services/notification_service.dart';
+import 'package:freeflix/core/providers/device_info_provider.dart';
+import 'package:freeflix/core/router/app_router.dart';
+import 'package:freeflix/core/services/notification_service.dart';
 
 /// Exact Material 3 Expressive animation curves & timings.
 class ToastCurves {
@@ -318,6 +319,14 @@ class _M3ToastCardState extends State<_M3ToastCard>
     }
   }
 
+  Widget _maybeBlur({required Widget child}) {
+    if (DeviceCapabilities.isLowEnd) return child;
+    return BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+      child: child,
+    );
+  }
+
   IconData _getDefaultIcon() {
     switch (widget.item.type) {
       case ToastType.success:
@@ -384,8 +393,7 @@ class _M3ToastCardState extends State<_M3ToastCard>
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(22),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                    child: _maybeBlur(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,

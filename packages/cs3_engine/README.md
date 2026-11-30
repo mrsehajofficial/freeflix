@@ -1,6 +1,6 @@
 # cs3_engine
 
-Runs CloudStream extensions (`.cs3` files) in SkyStream on Android, iOS, macOS, Windows and Linux.
+Runs CloudStream extensions (`.cs3` files) in FreeFlix on Android, iOS, macOS, Windows and Linux.
 The app side (repositories, the CloudStream screen, providers on Home and in search) lives in
 `lib/core/cloudstream/` and `lib/features/cloudstream/` of the app.
 
@@ -27,8 +27,8 @@ engine.events.listen((event) { /* {"event": "repositoryAdded", ...} */ });
 | `android/` | The Android plugin; compiles `engine/engine-core`, `engine/ui-core` and `engine/app-shims` in | - |
 | `ios/` | The iOS plugin and the embedded VM | `tool/ios/` (the xcframework) |
 | `engine/` | The engine (Kotlin, Gradle): `engine-core` (the protocol), `app-shims` (stand-ins for the CloudStream app classes extensions call), `ui-core` (extension screens read as trees, and the person's actions applied to them; Android compiles it in too), `android-stubs` (Android's classes on the JVM: hand-written stand-ins that hold state and call listeners, and the readers for an extension's resources), `framework-gen` (the build step that completes the stand-ins and indexes every other framework class), `engine-jvm` (desktop and iOS: DEX conversion, the stdio server, the JNI entry, the screens' host) | - |
-| `engine/test-fixtures/` | SkyStream's test extension, built, and a compact `resources.arsc`, for the engine's own tests; committed | `tool/build_test_extension.sh` |
-| `test_extension/` | SkyStream's own test extension: a settings screen with every kind of control, for device tests | `tool/build_test_extension.sh` (into `test_extension/build/`, not committed) |
+| `engine/test-fixtures/` | FreeFlix's test extension, built, and a compact `resources.arsc`, for the engine's own tests; committed | `tool/build_test_extension.sh` |
+| `test_extension/` | FreeFlix's own test extension: a settings screen with every kind of control, for device tests | `tool/build_test_extension.sh` (into `test_extension/build/`, not committed) |
 | `assets/engine/` | The engine's jars for desktop and iOS, committed | `tool/build_engine.sh` |
 | `assets/runtime/` | The desktop Java runtime, not committed | `tool/build_runtime.dart` |
 | `m2/` | CloudStream's library (Android and JVM variants), committed | `tool/build_cloudstream_library.sh` |
@@ -110,11 +110,11 @@ See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) for when and how to rebuild e
   - **Pop-ups never show over the app.** A window an extension shows with no screen of its open is sorted
     by the spec's rules (engine-core's `ExtensionUi`; the hosts apply them):
     - while the person waits on the extension (its `load` or `loadLinks`, and 5 s after), it opens in
-      SkyStream's sheet as a screen of its own (`uiOpened`; kept instead while another screen is open),
+      FreeFlix's sheet as a screen of its own (`uiOpened`; kept instead while another screen is open),
       and nothing reloads after. While it's open, calls' clocks stand still, as for the check sheet (5
       minutes at most);
     - in the background, one with a page in it is parked and sorted again 5 s later: dismissed as if closed
-      (`popupDropped`) while a call of its extension still runs (the call waits on it: SkyStream's own bot
+      (`popupDropped`) while a call of its extension still runs (the call waits on it: FreeFlix's own bot
       checks cover the site), else kept as a promotion, as below;
     - anything else is kept out of sight (`popupKept`, and `popups` with the titles), at most 3 per
       extension, newest first, the same words replacing the older one. The extension's row shows Support,
@@ -138,7 +138,7 @@ See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) for when and how to rebuild e
   class an extension mentions from the index `framework-gen` writes: its real superclass and
   interfaces, enum constants, R ids, and no-op methods. Each is made once, for every extension. Names
   outside the index still get empty stubs (throwables, for the exceptions and errors among them), as
-  do CloudStream app classes SkyStream lacks, so code that merely mentions one still loads. A stub is
+  do CloudStream app classes FreeFlix lacks, so code that merely mentions one still loads. A stub is
   marked as one: an extension that asks whether a class exists (`Class.forName`) gets Android's
   answer, "missing" (WatchParty tells CloudStream from Nuvio so).
   The loaders don't keep an unloaded extension's classes alive through threads it started. Unloading
@@ -149,7 +149,7 @@ See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) for when and how to rebuild e
   app uses the machine's Java 17 or newer (JAVA_HOME, macOS's java_home, Android Studio's).
 - **Android** loads the `.cs3` DEX directly, like CloudStream. The host activity must be an
   `AppCompatActivity` that extends `com.lagradost.cloudstream3.MainActivity`, because extensions
-  cast to it; SkyStream's `MainActivity` hosts Flutter in a `FlutterFragment` for that. The app's
+  cast to it; FreeFlix's `MainActivity` hosts Flutter in a `FlutterFragment` for that. The app's
   `Application` must be `dev.akash.cs3engine.android.ExtensionHostApplication` (or extend it): an
   extension restarting the app through its application context is stopped there.
 - **Failures stay contained:** calls time out even when an extension blocks its thread, a failing
@@ -159,7 +159,7 @@ See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) for when and how to rebuild e
 
 - The app's `test/core/cloudstream/` and `test/features/cloudstream/` cover the app side.
 - **Extension screens, on a device**, in `integration_test/cloudstream/`:
-  - `extension_settings_test.dart`: SkyStream's test extension, with every control, the restart
+  - `extension_settings_test.dart`: FreeFlix's test extension, with every control, the restart
     alert, and Force close;
   - `cnc_round_trip_test.dart`: CNC Verse's settings, both ways;
   - `settings_walk_test.dart`: sub-screens;

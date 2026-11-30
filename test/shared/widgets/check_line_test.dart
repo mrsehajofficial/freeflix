@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:challenge_browser/challenge_browser.dart';
 import 'package:flutter/material.dart' hide Step;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/widgets/check_line.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
+import 'package:freeflix/shared/widgets/check_line.dart';
 
 import '../../core/network/clearance/fakes.dart';
 
@@ -66,7 +66,7 @@ void main() {
       checks.update('a.com', CheckState.ineffective);
       expect(
         checkLineText(checks, 'js:a', began, l10n),
-        'The check passed, but this site still refuses SkyStream. Trying again '
+        'The check passed, but this site still refuses FreeFlix. Trying again '
         'in a few minutes.',
       );
       checks.update('a.com', CheckState.keepsAsking);

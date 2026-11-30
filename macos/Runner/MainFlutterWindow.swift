@@ -17,7 +17,7 @@ class MainFlutterWindow: NSWindow {
 
     // What the player sizes its read-ahead from (lib/core/providers/device_memory.dart).
     let memoryChannel = FlutterMethodChannel(
-      name: "dev.akash.skystream/device_memory",
+      name: "dev.sehaj.freeflix/device_memory",
       binaryMessenger: flutterViewController.engine.binaryMessenger)
     memoryChannel.setMethodCallHandler { call, result in
       guard call.method == "read" else {

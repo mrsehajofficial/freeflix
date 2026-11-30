@@ -1,6 +1,6 @@
 /// Compares the extension screens of two corpus runs: integration_test/cloudstream/settings_corpus_test.dart's
 /// `CS3-UI {json}` lines, Android's (the reference) and another platform's. Per extension, by what
-/// SkyStream's sheet draws, its visible leaves in order (kind, words up to 40 characters, details: a
+/// FreeFlix's sheet draws, its visible leaves in order (kind, words up to 40 characters, details: a
 /// dropdown's options, a slider's maximum, a field's hint, disabled; state: checked, a dropdown's choice, a
 /// slider's value; tappable):
 /// - same: equal, with their state or without it (a toggle or a choice a run changed);

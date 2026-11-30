@@ -69,18 +69,18 @@ class EngineGamesTest {
     private fun play(title: String): Triple<Engine, Future<JsonNode>, JsonNode> {
         val dataDir = createTempDirectory("engine-games").toFile()
         val engine = JvmEngine.create(dataDir, "test")
-        val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
-        val plugin = File(dataDir, "plugins/SkyStreamTest.cs3").apply {
+        val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
+        val plugin = File(dataDir, "plugins/FreeFlixTest.cs3").apply {
             parentFile.mkdirs()
             fixture.copyTo(this)
         }
         HostHooks.event = { raw -> events.add(mapper.readTree(raw)) }
-        engine.call("loadPlugin", "path" to plugin.path, "url" to "${site}SkyStreamTest.cs3")
+        engine.call("loadPlugin", "path" to plugin.path, "url" to "${site}FreeFlixTest.cs3")
         val links = playing.submit<JsonNode> {
             engine.call(
                 "loadLinks",
-                "provider" to "SkyStream Test A",
-                "data" to "https://skystream.invalid/game/$title",
+                "provider" to "FreeFlix Test A",
+                "data" to "https://freeflix.invalid/game/$title",
                 "plugin" to plugin.path,
             )
         }
@@ -160,8 +160,8 @@ class EngineGamesTest {
     }
 
     @Test
-    fun `the third title's plain chrome client leaves the page's dialogs to the app, for SkyStream's own dialog`() {
-        // Android's WebView shows its own dialog then; on the JVM the app shows SkyStream's (Phase 7c's §8).
+    fun `the third title's plain chrome client leaves the page's dialogs to the app, for FreeFlix's own dialog`() {
+        // Android's WebView shows its own dialog then; on the JVM the app shows FreeFlix's (Phase 7c's §8).
         val (engine, links, page) = play("appdialogs")
         val rid = page["rid"].asLong()
         fun dialog(kind: String, message: String, defaultText: String? = null): JsonNode = engine.call(

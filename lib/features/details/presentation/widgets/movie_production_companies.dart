@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 
 import '../../../../shared/widgets/desktop_scroll_wrapper.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
@@ -119,6 +120,8 @@ class _MovieProductionCompaniesState extends State<MovieProductionCompanies> {
               imageUrl: c.logoImageUrl!,
               height: 20,
               fit: BoxFit.contain,
+              memCacheHeight:
+                  (20 * View.of(context).devicePixelRatio).round(),
               placeholder: (_, _) => const SizedBox(width: 20, height: 20),
               errorWidget: (_, _, _) => _buildTextLogo(c.name, isDark, 8),
             )
@@ -144,6 +147,11 @@ class _MovieProductionCompaniesState extends State<MovieProductionCompanies> {
               imageUrl: company.logoImageUrl!,
               fit: BoxFit.contain,
               width: 100,
+              memCacheWidth: ImageUtils.coverDecodeWidth(
+                context,
+                width: 100,
+                sourceAspectRatio: ImageUtils.backdropAspectRatio,
+              ),
               placeholder: (_, _) => const SizedBox.shrink(),
               errorWidget: (_, _, _) =>
                   _buildTextLogo(company.name, isDark, 10),

@@ -1,6 +1,6 @@
 /// The test extension's own windows outside its settings, on a device (the spec's pop-up rules):
 /// - Home's support pop-up shows nothing over the app: the extension's row gains Support, which opens it live in
-///   SkyStream's sheet; closing the sheet puts it back behind Support, which opens it again as it was; its own
+///   FreeFlix's sheet; closing the sheet puts it back behind Support, which opens it again as it was; its own
 ///   Later closes it, and the button goes; the same pop-up again (from each provider, and from Home loaded twice)
 ///   is kept once;
 /// - the page dialog its search shows is dropped once sorted (5 s on, its call still waiting), so the search doesn't
@@ -15,7 +15,7 @@
 /// packages/cs3_engine/tool/build_test_extension.sh
 /// python3 -m http.server 8765 --directory packages/cs3_engine/test_extension/build &
 /// flutter test integration_test/cloudstream/extension_popups_test.dart -d DEVICE \
-///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/SkyStreamTest.cs3 \
+///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/FreeFlixTest.cs3 \
 ///   [--dart-define=CS3_TV_KEYS=true] --dart-define-from-file=DEFINES
 /// ```
 // The printed lines are the test's report.
@@ -29,10 +29,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_models.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_models.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
 
 import 'support.dart';
 import 'test_extension.dart';
@@ -75,7 +75,7 @@ Future<void> _homeLoads(
   }
   await pumpUntil(tester, () => _kept(container, path).isNotEmpty, what: 'the support pop-up kept');
   await pumpFor(tester, const Duration(seconds: 1));
-  expect(_kept(container, path), ['Support SkyStream Test'], reason: 'the same pop-up twice is kept once');
+  expect(_kept(container, path), ['Support FreeFlix Test'], reason: 'the same pop-up twice is kept once');
   expect(events.where((e) => e['event'] == 'uiOpened'), isEmpty, reason: 'Home is a background call');
   expect(events.where((e) => e['event'] == 'popupEscaped'), isEmpty, reason: 'nothing showed over the app');
   expect(find.byType(ExtensionSheet), findsNothing);
@@ -99,7 +99,7 @@ void main() {
 
           // Support opens it live: its button works.
           go(tester, '/settings/cloudstream');
-          final support = find.byKey(const ValueKey('cs3_support_SkyStreamTest'));
+          final support = find.byKey(const ValueKey('cs3_support_FreeFlixTest'));
           await waitFor(tester, support);
           await tester.tap(support);
           await waitFor(
@@ -135,7 +135,7 @@ void main() {
           final searching = Stopwatch()..start();
           await whilePumping(
             tester,
-            host.run(path, (e) => e.search('SkyStream Test A', 'anything', plugin: path), kind: 'search'),
+            host.run(path, (e) => e.search('FreeFlix Test A', 'anything', plugin: path), kind: 'search'),
           );
           expect(searching.elapsed, lessThan(const Duration(seconds: 10)));
           expect(events.where((e) => e['event'] == 'popupDropped' && e['reason'] == 'page'), isNotEmpty);
@@ -144,7 +144,7 @@ void main() {
           // Links: the person waits, so the extension's choice opens in the sheet, and their pick reaches it.
           final links = host.run(
             path,
-            (e) => e.loadLinks('SkyStream Test A', 'https://skystream.invalid/play/1', plugin: path),
+            (e) => e.loadLinks('FreeFlix Test A', 'https://freeflix.invalid/play/1', plugin: path),
             kind: 'loadLinks',
           );
           await waitFor(tester, _inSheet(find.text('Pick a server')), timeout: const Duration(seconds: 30));
@@ -182,7 +182,7 @@ void main() {
         await _homeLoads(tester, container, plugin, events);
         go(tester, '/settings/cloudstream');
         // Tapped, as the settings test taps Settings: the row's D-pad order is the CloudStream screen's, not this part's.
-        final support = find.byKey(const ValueKey('cs3_support_SkyStreamTest'));
+        final support = find.byKey(const ValueKey('cs3_support_FreeFlixTest'));
         await waitFor(tester, support);
         await tester.tap(support);
         await waitFor(

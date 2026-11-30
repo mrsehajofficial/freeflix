@@ -14,19 +14,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_models.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/core/cloudstream/extension_notices.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/providers.dart';
-import 'package:skystream/core/extensions/services/repository_service.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/dio_client_provider.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/features/settings/presentation/app_version_provider.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_models.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_provider.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/core/cloudstream/extension_notices.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/providers.dart';
+import 'package:freeflix/core/extensions/services/repository_service.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/dio_client_provider.dart';
+import 'package:freeflix/core/storage/settings_repository.dart';
+import 'package:freeflix/features/settings/presentation/app_version_provider.dart';
 
 const _repoUrl = 'https://repo.test/repo.json';
 const _otherUrl = 'https://other.test/repo.json';
@@ -87,7 +87,7 @@ class _FakeRepos implements HttpClientAdapter {
 /// No JS plugins, but the real handling of other extension systems' providers.
 class _NoopExtensionManager extends ExtensionManager {
   @override
-  List<SkyStreamProvider> build() => const <SkyStreamProvider>[];
+  List<FreeFlixProvider> build() => const <FreeFlixProvider>[];
 }
 
 /// An engine host whose events the test sends, and that notes the plugins it is asked to load;
@@ -187,7 +187,7 @@ class _Settings implements SettingsRepository {
 }
 
 /// A provider of another kind of extension, for Home.
-class _OtherProvider extends SkyStreamProvider {
+class _OtherProvider extends FreeFlixProvider {
   @override
   String get packageName => 'other.provider';
   @override

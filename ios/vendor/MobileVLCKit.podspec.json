@@ -92,5 +92,5 @@
     "CLANG_CXX_LANGUAGE_STANDARD": "c++14",
     "CLANG_CXX_LIBRARY": "libc++"
   },
-  "description": "MobileVLCKit is an Objective-C wrapper for libvlc's external interface on iOS. VENDORED COPY -- do not edit by hand except to bump the version. Identical to the upstream MobileVLCKit 3.7.4 podspec (VLC 3.0.24, built 2026-09-22), source and digest included: it downloads from download.videolan.org, by choice (2026-10-02). If that host goes down again, as it did on 2026-09-20, restore a SkyStream-hosted copy as 3.7.3 had: upload the archive as a release asset under a `vlckit-3.7.4` tag and point `source.http` there; the sha256 stays VideoLAN's as long as the bytes are unchanged."
+  "description": "MobileVLCKit is an Objective-C wrapper for libvlc's external interface on iOS. VENDORED COPY -- do not edit by hand except to bump the version. Identical to the upstream MobileVLCKit 3.7.4 podspec (VLC 3.0.24, built 2026-09-22), source and digest included: it downloads from download.videolan.org, by choice (2026-10-02). If that host goes down again, as it did on 2026-09-20, restore a FreeFlix-hosted copy as 3.7.3 had: upload the archive as a release asset under a `vlckit-3.7.4` tag and point `source.http` there; the sha256 stays VideoLAN's as long as the bytes are unchanged."
 }

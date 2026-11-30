@@ -7,16 +7,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/storage/history_repository.dart';
-import 'package:skystream/features/player/domain/playback_recovery.dart'
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/storage/history_repository.dart';
+import 'package:freeflix/features/player/domain/playback_recovery.dart'
     show kFirstFrameDeadline;
-import 'package:skystream/features/player/presentation/vlc/player_startup_view.dart';
-import 'package:skystream/features/player/presentation/vlc/vlc_player_screen.dart';
-import 'package:skystream/features/player/presentation/widgets/player_control_components.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/features/player/presentation/vlc/player_startup_view.dart';
+import 'package:freeflix/features/player/presentation/vlc/vlc_player_screen.dart';
+import 'package:freeflix/features/player/presentation/widgets/player_control_components.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 import 'fake_vlc_engine.dart';
@@ -876,7 +876,7 @@ class _ResumeAtTenMinutes extends NoHistory {
 }
 
 /// A plugin whose `loadStreams` answers when the test says so.
-class _HeldPlugin extends SkyStreamProvider {
+class _HeldPlugin extends FreeFlixProvider {
   _HeldPlugin(this.streams);
 
   static const String package = 'held.plugin';
@@ -915,8 +915,8 @@ class _HeldPlugin extends SkyStreamProvider {
 class _OnePlugin extends ExtensionManager {
   _OnePlugin(this.plugin);
 
-  final SkyStreamProvider plugin;
+  final FreeFlixProvider plugin;
 
   @override
-  List<SkyStreamProvider> build() => <SkyStreamProvider>[plugin];
+  List<FreeFlixProvider> build() => <FreeFlixProvider>[plugin];
 }

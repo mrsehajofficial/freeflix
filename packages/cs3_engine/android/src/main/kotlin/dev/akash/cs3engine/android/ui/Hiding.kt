@@ -2,7 +2,7 @@ package dev.akash.cs3engine.android.ui
 
 import android.view.WindowManager.LayoutParams
 
-/** How an extension's window is kept out of sight while its views stay live: SkyStream's sheet shows them. */
+/** How an extension's window is kept out of sight while its views stay live: FreeFlix's sheet shows them. */
 internal object Hiding {
     fun hide(params: LayoutParams) {
         params.alpha = 0f

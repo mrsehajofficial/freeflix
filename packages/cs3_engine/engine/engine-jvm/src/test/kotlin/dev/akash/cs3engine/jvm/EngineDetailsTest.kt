@@ -15,7 +15,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The test extension's rich title through the engine's protocol: what SkyStream's details page reads (Part 1). */
+/** The test extension's rich title through the engine's protocol: what FreeFlix's details page reads (Part 1). */
 class EngineDetailsTest {
     private val mapper = jacksonObjectMapper()
     private var nextId = 0
@@ -37,17 +37,17 @@ class EngineDetailsTest {
     }
 
     @Test
-    fun `an extension's rich title comes through load with everything SkyStream shows`() {
+    fun `an extension's rich title comes through load with everything FreeFlix shows`() {
         val dataDir = createTempDirectory("engine-details").toFile()
         val engine = JvmEngine.create(dataDir, "test")
-        val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
-        val plugin = File(dataDir, "plugins/SkyStreamTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
+        val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
+        val plugin = File(dataDir, "plugins/FreeFlixTest.cs3").apply { parentFile.mkdirs(); fixture.copyTo(this) }
         engine.call("loadPlugin", "path" to plugin.path)
 
         val title = engine.call(
             "load",
-            "provider" to "SkyStream Test A",
-            "url" to "https://skystream.invalid/anime/rich",
+            "provider" to "FreeFlix Test A",
+            "url" to "https://freeflix.invalid/anime/rich",
             "plugin" to plugin.path,
         )
 

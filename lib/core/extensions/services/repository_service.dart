@@ -38,7 +38,7 @@ class RepositoryService {
       return _address(fixedUrl);
     }
 
-    // Custom scheme used by share links: skystream://host/path.
+    // Custom scheme used by share links: freeflix://host/path.
     final scheme = RegExp(
       r'^[a-zA-Z][a-zA-Z0-9+.-]*://(.+)$',
     ).firstMatch(fixedUrl);
@@ -52,9 +52,9 @@ class RepositoryService {
       return _address('https://$fixedUrl');
     }
 
-    // Shortcode: the SkyStream namespace first, then the bare code - each as
+    // Shortcode: the FreeFlix namespace first, then the bare code - each as
     // typed, then in lower case. Codes are case-sensitive, and a television
-    // keyboard or a phone's may capitalise the first letter; SkyStream's own
+    // keyboard or a phone's may capitalise the first letter; FreeFlix's own
     // code in lower case still comes before a bare one, which is anyone's
     // (cutt.ly/Universe is a stranger's form).
     if (RegExp(r'^[a-zA-Z0-9!_-]+$').hasMatch(fixedUrl)) {

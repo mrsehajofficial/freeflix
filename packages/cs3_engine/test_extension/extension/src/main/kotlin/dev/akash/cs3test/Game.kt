@@ -33,7 +33,7 @@ import java.io.File
  * Back once says "Press back again to save & exit"; twice within 2.5 s saves and closes the game 250 ms later. The
  * page's EXIT GAME button calls `closeGame`, which saves and closes it too.
  *
- * A stuck game's key listener swallows every Back, for SkyStream's escape. Who takes the page's dialogs is [Dialogs]'s:
+ * A stuck game's key listener swallows every Back, for FreeFlix's escape. Who takes the page's dialogs is [Dialogs]'s:
  * by default no chrome client (the page gets cancel). What happened is kept in [STATE], which Home's third page reads
  * ([state]).
  */
@@ -58,7 +58,7 @@ object Game {
     /**
      * Who takes the page's dialogs: no chrome client, so the page gets cancel ([NONE]); [Chrome], which takes them
      * ([TAKEN], the dialogs title); or a plain chrome client, which leaves them to the app ([LEFT], the app dialogs
-     * title): Android's WebView shows its own, SkyStream its own off Android.
+     * title): Android's WebView shows its own, FreeFlix its own off Android.
      */
     enum class Dialogs { NONE, TAKEN, LEFT }
 
@@ -206,7 +206,7 @@ object Game {
   <div id="status">checking</div>
   <button id="exit">EXIT GAME</button>
   <script>
-    // SkyStream's test game (Phase 7c): it draws frames, reads the file beside it, asks its interface, opens its
+    // FreeFlix's test game (Phase 7c): it draws frames, reads the file beside it, asks its interface, opens its
     // dialogs, and reports what it saw; its EXIT GAME button calls the extension's closeGame.
     var frames = 0;
     (function tick() { frames++; document.getElementById('frames').textContent = String(frames); requestAnimationFrame(tick); })();

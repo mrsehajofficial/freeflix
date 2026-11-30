@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/nuvio/models/nuvio_models.dart';
-import 'package:skystream/features/sources/presentation/plugin_sources_sheet.dart';
+import 'package:freeflix/core/nuvio/models/nuvio_models.dart';
+import 'package:freeflix/features/sources/presentation/plugin_sources_sheet.dart';
 
 void main() {
   NuvioStreamResult row(String scraper, String title) =>

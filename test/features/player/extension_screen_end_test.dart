@@ -7,16 +7,16 @@ import 'dart:async';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/features/player/presentation/vlc/vlc_player_screen.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/features/player/presentation/vlc/vlc_player_screen.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import 'vlc_screen_harness.dart';
 
 /// A game's provider: its links come once its own screen has gone, and there are none.
-class _Game implements SkyStreamProvider {
+class _Game implements FreeFlixProvider {
   final links = Completer<List<StreamResult>>();
 
   @override

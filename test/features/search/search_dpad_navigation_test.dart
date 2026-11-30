@@ -6,25 +6,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/features/explore/presentation/delegates/explore_search_delegate.dart';
-import 'package:skystream/features/home/presentation/delegates/home_search_delegate.dart';
-import 'package:skystream/features/search/data/search_history_store.dart';
-import 'package:skystream/features/search/presentation/search_history_provider.dart';
-import 'package:skystream/features/search/presentation/search_provider.dart';
-import 'package:skystream/features/search/presentation/search_screen.dart';
-import 'package:skystream/features/search/presentation/widgets/search_suggestion_row.dart';
-import 'package:skystream/features/settings/presentation/general_settings_provider.dart';
-import 'package:skystream/shared/widgets/cards_wrapper.dart';
-import 'package:skystream/shared/widgets/multimedia_card.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_checks.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/features/explore/presentation/delegates/explore_search_delegate.dart';
+import 'package:freeflix/features/home/presentation/delegates/home_search_delegate.dart';
+import 'package:freeflix/features/search/data/search_history_store.dart';
+import 'package:freeflix/features/search/presentation/search_history_provider.dart';
+import 'package:freeflix/features/search/presentation/search_provider.dart';
+import 'package:freeflix/features/search/presentation/search_screen.dart';
+import 'package:freeflix/features/search/presentation/widgets/search_suggestion_row.dart';
+import 'package:freeflix/features/settings/presentation/general_settings_provider.dart';
+import 'package:freeflix/shared/widgets/cards_wrapper.dart';
+import 'package:freeflix/shared/widgets/multimedia_card.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 class _FakeStore implements SearchHistoryStore {
   List<String> queries;
@@ -41,7 +41,7 @@ class _FakeStore implements SearchHistoryStore {
 }
 
 /// A plugin whose requests are tagged `js:a` when they meet a bot check.
-class _Plugin extends SkyStreamProvider {
+class _Plugin extends FreeFlixProvider {
   @override
   String get name => 'A';
   @override
@@ -72,10 +72,10 @@ class _Plugin extends SkyStreamProvider {
 class _Manager extends ExtensionManager {
   _Manager(this.plugins);
 
-  final List<SkyStreamProvider> plugins;
+  final List<FreeFlixProvider> plugins;
 
   @override
-  List<SkyStreamProvider> build() => plugins;
+  List<FreeFlixProvider> build() => plugins;
 }
 
 /// Suggestions that stay on their way until [deliver] brings them.
@@ -132,7 +132,7 @@ void main() {
       required List<String> history,
       required Size size,
       Stream<SearchAggregateState>? results,
-      List<SkyStreamProvider>? plugins,
+      List<FreeFlixProvider>? plugins,
       SearchSuggestionController Function()? suggestions,
       bool settle = true,
     }) async {

@@ -36,6 +36,7 @@ import '../../../core/network/probe_answer.dart';
 import '../../../core/utils/app_utils.dart';
 import '../../../core/utils/stream_quality_sorter.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../extensions/providers/extensions_controller.dart';
 import '../../library/presentation/history_provider.dart';
 import 'source_check.dart';
 import '../../settings/presentation/player_settings_provider.dart';
@@ -324,7 +325,13 @@ Future<ResolvedPlayback> resolvePlayback({
     raw = await _addonStreams(read, addon, item, videoUrl);
   } else {
     try {
-      raw = await provider!.loadStreams(videoUrl);
+      raw = await loadStreamsWithFallback(
+        read: read,
+        primaryProvider: provider!,
+        item: item,
+        videoUrl: videoUrl,
+        isCancelled: isCancelled,
+      );
     } on ExtensionScreenEnded {
       throw const StreamResolutionException(StreamResolutionFailure.extensionScreen);
     } catch (e) {
@@ -401,7 +408,7 @@ StreamResult? _directStream(MultimediaItem item, String videoUrl) {
 /// For saying who is being waited on. Resolution itself does not go through
 /// this, but it answers from the same two functions, so the two cannot name
 /// different plugins.
-SkyStreamProvider? pluginFor(
+FreeFlixProvider? pluginFor(
   ProviderReader read,
   MultimediaItem item,
   String videoUrl,
@@ -410,7 +417,7 @@ SkyStreamProvider? pluginFor(
   return _resolveProvider(read, item);
 }
 
-SkyStreamProvider? _resolveProvider(ProviderReader read, MultimediaItem item) {
+FreeFlixProvider? _resolveProvider(ProviderReader read, MultimediaItem item) {
   // A Stremio item has no plugin behind it, and the active one knows nothing
   // of its ids: asked anyway, it answered with another title's links.
   if (item.source == kAddonItemSource) return null;
@@ -423,6 +430,96 @@ SkyStreamProvider? _resolveProvider(ProviderReader read, MultimediaItem item) {
     if (match != null) return match;
   }
   return active;
+}
+
+/// Attempts [primaryProvider.loadStreams] first, and if it fails or yields no
+/// streams, searches other installed providers in priority order for the same
+/// title/episode and returns the first non-empty stream list.
+Future<List<StreamResult>> loadStreamsWithFallback({
+  required ProviderReader read,
+  required FreeFlixProvider primaryProvider,
+  required MultimediaItem item,
+  required String videoUrl,
+  bool Function()? isCancelled,
+}) async {
+  Object? primaryError;
+  try {
+    final primaryStreams = await primaryProvider.loadStreams(videoUrl);
+    if (primaryStreams.isNotEmpty) return primaryStreams;
+  } on ExtensionScreenEnded {
+    rethrow;
+  } catch (e) {
+    primaryError = e;
+  }
+
+  if (isCancelled?.call() ?? false) return const <StreamResult>[];
+
+  final query = item.title.trim();
+  if (query.isEmpty) {
+    if (primaryError != null) throw primaryError;
+    return const <StreamResult>[];
+  }
+
+  final allProviders = read(extensionManagerProvider.notifier).getAllProviders();
+  final candidates = allProviders
+      .where((p) => p.packageName != primaryProvider.packageName && p.hasSearch)
+      .toList();
+
+  candidates.sort((a, b) {
+    final ia = ExtensionsController.defaultUniversePackages.indexOf(a.packageName);
+    final ib = ExtensionsController.defaultUniversePackages.indexOf(b.packageName);
+    final ra = ia == -1 ? 9999 : ia;
+    final rb = ib == -1 ? 9999 : ib;
+    return ra.compareTo(rb);
+  });
+
+  final targetEpisode = item.episodes?.firstWhereOrNull((e) => e.url == videoUrl);
+  final normalizedTitle = query.toLowerCase();
+
+  for (final candidate in candidates) {
+    if (isCancelled?.call() ?? false) return const <StreamResult>[];
+    try {
+      final results = await candidate
+          .search(query)
+          .timeout(const Duration(seconds: 10));
+      if (results.isEmpty) continue;
+
+      final match = results.firstWhereOrNull(
+            (r) => r.title.trim().toLowerCase() == normalizedTitle,
+          ) ??
+          results.first;
+
+      final details = await candidate
+          .getDetails(match.url)
+          .timeout(const Duration(seconds: 12));
+
+      String? targetUrl;
+      if (targetEpisode != null) {
+        final eps = details.episodes;
+        if (eps == null || eps.isEmpty) continue;
+        final matchedEp = eps.firstWhereOrNull(
+              (e) =>
+                  e.season == targetEpisode.season &&
+                  e.episode == targetEpisode.episode,
+            ) ??
+            eps.firstWhereOrNull((e) => e.episode == targetEpisode.episode);
+        targetUrl = matchedEp?.url;
+      } else {
+        targetUrl = details.episodes?.firstOrNull?.url ?? details.url;
+      }
+
+      if (targetUrl == null || targetUrl.isEmpty) continue;
+      final streams = await candidate
+          .loadStreams(targetUrl)
+          .timeout(const Duration(seconds: 15));
+      if (streams.isNotEmpty) return streams;
+    } catch (_) {
+      continue;
+    }
+  }
+
+  if (primaryError != null) throw primaryError;
+  return const <StreamResult>[];
 }
 
 /// The install a Stremio item's links come from - the one whose link is

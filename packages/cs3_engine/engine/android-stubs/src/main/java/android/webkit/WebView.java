@@ -93,16 +93,16 @@ public class WebView extends ViewGroup {
     public static void setWebContentsDebuggingEnabled(boolean enabled) {}
     @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {}
 
-    /** SkyStream's own: the headers its last load asked for. */
+    /** FreeFlix's own: the headers its last load asked for. */
     public Map<String, String> cs3Headers() { return headers; }
 
-    /** SkyStream's own: its JavaScript interfaces, by name. */
+    /** FreeFlix's own: its JavaScript interfaces, by name. */
     public Map<String, Object> cs3Interfaces() { return Collections.unmodifiableMap(interfaces); }
 
-    /** SkyStream's own: whether it was destroyed. */
+    /** FreeFlix's own: whether it was destroyed. */
     public boolean cs3Destroyed() { return destroyed; }
 
-    /** SkyStream's own: its page's address, progress and title (null: unchanged), as the page reports them. */
+    /** FreeFlix's own: its page's address, progress and title (null: unchanged), as the page reports them. */
     public void cs3Page(String url, int progress, String title) {
         if (url != null) this.url = url;
         this.progress = progress;

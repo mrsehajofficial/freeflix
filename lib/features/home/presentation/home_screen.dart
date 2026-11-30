@@ -8,12 +8,12 @@ import 'home_provider.dart';
 import 'home_state.dart';
 import 'widgets/home_check_card.dart';
 
-import 'package:skystream/features/home/presentation/widgets/continue_watching_section.dart';
-import 'package:skystream/features/search/presentation/search_provider.dart';
-import 'package:skystream/features/tracking/data/sync_manager.dart';
-import 'package:skystream/features/tracking/domain/sync_progress_item.dart';
-import 'package:skystream/features/home/presentation/widgets/synced_progress_section.dart';
-import 'package:skystream/features/library/presentation/history_provider.dart';
+import 'package:freeflix/features/home/presentation/widgets/continue_watching_section.dart';
+import 'package:freeflix/features/search/presentation/search_provider.dart';
+import 'package:freeflix/features/tracking/data/sync_manager.dart';
+import 'package:freeflix/features/tracking/domain/sync_progress_item.dart';
+import 'package:freeflix/features/home/presentation/widgets/synced_progress_section.dart';
+import 'package:freeflix/features/library/presentation/history_provider.dart';
 
 import '../../settings/presentation/general_settings_provider.dart';
 import '../../explore/presentation/widgets/explore_carousel.dart';
@@ -27,12 +27,13 @@ import '../../../core/extensions/models/extension_plugin.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/router/app_router.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/router/app_router.dart';
 
 import 'delegates/home_search_delegate.dart';
 import '../../../shared/widgets/cards_wrapper.dart';
+import '../../../shared/widgets/app_cinematic_logo.dart';
 import '../../../shared/widgets/custom_widgets.dart';
 import '../../../shared/widgets/shimmer_placeholder.dart';
 import '../../../../core/utils/layout_constants.dart';
@@ -40,6 +41,9 @@ import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../core/providers/device_info_provider.dart';
 
 import 'dart:async';
+
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/services/download_service.dart';
 
 import 'widgets/dashboard_header_bar.dart';
 
@@ -64,10 +68,53 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   bool get wantKeepAlive => true;
 
+  static const String _firstLaunchDownloadSetupKey =
+      'first_launch_download_setup_v1';
+
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_runFirstLaunchDownloadSetup());
+    });
+  }
+
+  Future<void> _runFirstLaunchDownloadSetup() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(_firstLaunchDownloadSetupKey) == true) return;
+      await prefs.setBool(_firstLaunchDownloadSetupKey, true);
+      if (!mounted) return;
+
+      final chooseCustom = await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Storage & Downloads Setup'),
+          content: const Text(
+            'FreeFlix needs storage permission to save downloaded movies and '
+            'episodes. Would you like to choose a download folder now?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Use Default'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: const Text('Allow & Choose Folder'),
+            ),
+          ],
+        ),
+      );
+
+      final downloadService = ref.read(downloadServiceProvider);
+      await downloadService.requestStoragePermission();
+      if (chooseCustom == true) {
+        await downloadService.pickDownloadDirectory();
+      }
+    } catch (_) {}
   }
 
   bool _isWidescreenForScroll() {
@@ -189,7 +236,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 .withValues(alpha: opacity),
           ),
         ),
-        title: Text(l10n.appTitle),
+        title: const AppCinematicLogo(size: 26, showWordmark: true),
         actions: [
           // 1. Search Action Button
           Padding(
@@ -306,11 +353,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   }) {
     final l10n = AppLocalizations.of(context)!;
     final isResolving = ref.watch(providerResolutionLoadingProvider);
+    final bootstrapStatus = ref.watch(extensionBootstrapStatusProvider);
 
-    if (isResolving) {
+    if (isResolving || bootstrapStatus != null) {
       return Center(
-        child: AppLoadingIndicator(
-          color: Theme.of(context).colorScheme.primary,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppLoadingIndicator(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            if (bootstrapStatus != null) ...[
+              const SizedBox(height: 16),
+              Text(
+                bootstrapStatus,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'This only happens once on first launch',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurfaceVariant
+                      .withValues(alpha: 0.7),
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ],
         ),
       );
     }
@@ -616,7 +690,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final l10n = AppLocalizations.of(context)!;
     final extManager = ref.read(extensionManagerProvider.notifier);
     final activeProvider = ref.read(activeProviderProvider);
-    final providers = List<SkyStreamProvider>.from(extManager.getAllProviders())
+    final providers = List<FreeFlixProvider>.from(extManager.getAllProviders())
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
     if (providers.isEmpty) {
@@ -769,8 +843,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 @visibleForTesting
 Future<void> showProviderSelectorDialog(
   BuildContext context, {
-  required List<SkyStreamProvider> providers,
-  required SkyStreamProvider? activeProvider,
+  required List<FreeFlixProvider> providers,
+  required FreeFlixProvider? activeProvider,
 }) {
   return showDialog<void>(
     context: context,
@@ -787,8 +861,8 @@ Future<void> showProviderSelectorDialog(
 /// dead controllers - the same lifetime bug that took down the text-input
 /// dialogs, and DesktopScrollWrapper listens on the chip controller.
 class _ProviderSelectorDialog extends StatefulWidget {
-  final List<SkyStreamProvider> providers;
-  final SkyStreamProvider? activeProvider;
+  final List<FreeFlixProvider> providers;
+  final FreeFlixProvider? activeProvider;
 
   const _ProviderSelectorDialog({
     required this.providers,

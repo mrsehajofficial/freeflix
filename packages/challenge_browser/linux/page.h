@@ -38,7 +38,7 @@ class Page {
   void Load(const gchar* url, FlValue* headers);
   void Evaluate(const gchar* script, ChallengeBrowserPageHostApiResponseHandle* response);
 
-  // [script] in a script world of SkyStream's: the page's DOM, out of sight of its own scripts.
+  // [script] in a script world of FreeFlix's: the page's DOM, out of sight of its own scripts.
   void EvaluateIsolated(const gchar* script, ChallengeBrowserPageHostApiResponseHandle* response);
 
   // A click at [x], [y] CSS pixels, as the pointer's own events sent straight to the web view: a short

@@ -1,4 +1,4 @@
-package dev.akash.skystream
+package dev.sehaj.freeflix
 
 import android.app.Activity
 import android.content.Context

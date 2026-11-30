@@ -10,6 +10,7 @@ import '../../../../core/utils/layout_constants.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../shared/widgets/multimedia_card.dart';
 import '../library_provider.dart';
+import '../../../social/presentation/social_provider.dart';
 
 import '../library_state.dart';
 import '../../../../shared/widgets/loading_indicator.dart';
@@ -112,6 +113,9 @@ class _BookmarksTabState extends ConsumerState<BookmarksTab>
   @override
   bool get wantKeepAlive => true;
 
+  /// 0 = Standard Bookmarks, 1 = My Private Bookmarks, 2 = Mutual Close Friends
+  int _section = 0;
+
   late final GridFocusReturn _focusReturn = GridFocusReturn(
     onTargetChanged: () {
       if (mounted) setState(() {});
@@ -162,46 +166,256 @@ class _BookmarksTabState extends ConsumerState<BookmarksTab>
   Widget build(BuildContext context) {
     super.build(context);
     final libraryState = ref.watch(libraryProvider);
+    final social = ref.watch(socialProvider);
     final isLarge = context.isTabletOrLarger;
     final double totalHeight = isLarge ? 180.0 : 150.0;
 
-    return switch (libraryState) {
-      LibraryLoading() => const Center(child: AppLoadingIndicator()),
-      LibraryError(message: final msg) => Center(child: Text(msg)),
-      LibraryEmpty() => _buildEmpty(context),
-      LibrarySuccess(items: final items) => GridView.builder(
-        padding: const EdgeInsets.fromLTRB(
-          LayoutConstants.spacingMd,
-          LayoutConstants.spacingMd,
-          LayoutConstants.spacingMd,
-          0,
-        ).copyWith(
-          bottom: LayoutConstants.shellBottomContentPadding(context),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            LayoutConstants.spacingMd,
+            LayoutConstants.spacingSm,
+            LayoutConstants.spacingMd,
+            0,
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                FilterChip(
+                  label: Text(AppLocalizations.of(context)!.bookmarks),
+                  selected: _section == 0,
+                  onSelected: (_) => setState(() => _section = 0),
+                ),
+                const SizedBox(width: 8),
+                FilterChip(
+                  avatar: const Icon(Icons.lock_outline_rounded, size: 16),
+                  label: Text(
+                    'Private (${social.ownedPrivateBookmarks.length})',
+                  ),
+                  selected: _section == 1,
+                  onSelected: (_) => setState(() => _section = 1),
+                ),
+                const SizedBox(width: 8),
+                FilterChip(
+                  avatar: const Icon(Icons.favorite_outline_rounded, size: 16),
+                  label: Text(
+                    'Close Friends (${social.sharedPrivateBookmarks.length})',
+                  ),
+                  selected: _section == 2,
+                  onSelected: (_) => setState(() => _section = 2),
+                ),
+              ],
+            ),
+          ),
         ),
-        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: totalHeight,
-          childAspectRatio: 2 / 3.4,
-          crossAxisSpacing: LayoutConstants.spacingMd,
-          mainAxisSpacing: LayoutConstants.spacingMd,
+        Expanded(
+          child: switch (_section) {
+            1 => _buildPrivateGrid(
+              context,
+              items: social.ownedPrivateBookmarks
+                  .map(
+                    (b) => (
+                      item: b.toMultimediaItem(),
+                      badge: 'Private',
+                    ),
+                  )
+                  .toList(),
+              emptyMessage:
+                  'No private bookmarks yet. Tap the lock icon on any title to save it privately.',
+              totalHeight: totalHeight,
+            ),
+            2 => _buildPrivateGrid(
+              context,
+              items: social.sharedPrivateBookmarks
+                  .map(
+                    (b) => (
+                      item: b.toMultimediaItem(),
+                      badge: '@${b.ownerUsername}',
+                    ),
+                  )
+                  .toList(),
+              emptyMessage:
+                  'Private bookmarks from mutual Close Friends will appear here once both of you add each other as Close Friends.',
+              totalHeight: totalHeight,
+            ),
+            _ => switch (libraryState) {
+              LibraryLoading() => const Center(child: AppLoadingIndicator()),
+              LibraryError(message: final msg) => Center(child: Text(msg)),
+              LibraryEmpty() => _buildEmpty(context),
+              LibrarySuccess(items: final items) => GridView.builder(
+                padding: const EdgeInsets.fromLTRB(
+                  LayoutConstants.spacingMd,
+                  LayoutConstants.spacingMd,
+                  LayoutConstants.spacingMd,
+                  0,
+                ).copyWith(
+                  bottom: LayoutConstants.shellBottomContentPadding(context),
+                ),
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: totalHeight,
+                  childAspectRatio: 2 / 3.4,
+                  crossAxisSpacing: LayoutConstants.spacingMd,
+                  mainAxisSpacing: LayoutConstants.spacingMd,
+                ),
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return MultimediaCard(
+                    key: ValueKey(item.url),
+                    // Keyed by URL, not by index: the index is what moves when a
+                    // bookmark is added or removed while the viewer is away.
+                    focusNode: _focusReturn.nodeFor(item.url),
+                    imageUrl:
+                        AppImageFallbacks.poster(
+                          item.posterUrl,
+                          label: item.title,
+                        ) ??
+                        '',
+                    title: item.title,
+                    heroTag: 'lib_bookmark_${item.url}_$index',
+                    onTap: () => _openDetails(item),
+                  );
+                },
+              ),
+            },
+          },
         ),
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          final item = items[index];
-          return MultimediaCard(
-            key: ValueKey(item.url),
-            // Keyed by URL, not by index: the index is what moves when a
-            // bookmark is added or removed while the viewer is away.
-            focusNode: _focusReturn.nodeFor(item.url),
-            imageUrl:
-                AppImageFallbacks.poster(item.posterUrl, label: item.title) ??
-                '',
-            title: item.title,
-            heroTag: 'lib_bookmark_${item.url}_$index',
-            onTap: () => _openDetails(item),
-          );
-        },
+      ],
+    );
+  }
+
+  Widget _buildPrivateGrid(
+    BuildContext context, {
+    required List<({MultimediaItem item, String badge})> items,
+    required String emptyMessage,
+    required double totalHeight,
+  }) {
+    if (items.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.lock_outline_rounded,
+                size: 56,
+                color: Theme.of(context).dividerColor,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                emptyMessage,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(
+        LayoutConstants.spacingMd,
+        LayoutConstants.spacingMd,
+        LayoutConstants.spacingMd,
+        0,
+      ).copyWith(
+        bottom: LayoutConstants.shellBottomContentPadding(context),
       ),
-    };
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: totalHeight,
+        childAspectRatio: 2 / 3.4,
+        crossAxisSpacing: LayoutConstants.spacingMd,
+        mainAxisSpacing: LayoutConstants.spacingMd,
+      ),
+      itemCount: items.length,
+      itemBuilder: (context, index) {
+        final entry = items[index];
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            color: _section == 2
+                ? Theme.of(
+                    context,
+                  ).colorScheme.secondaryContainer.withValues(alpha: 0.25)
+                : Theme.of(
+                    context,
+                  ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.25),
+            border: Border.all(
+              color: _section == 2
+                  ? Theme.of(
+                      context,
+                    ).colorScheme.secondary.withValues(alpha: 0.55)
+                  : Theme.of(
+                      context,
+                    ).colorScheme.outlineVariant.withValues(alpha: 0.45),
+              width: _section == 2 ? 1.5 : 1,
+            ),
+          ),
+          padding: const EdgeInsets.all(4),
+          child: Stack(
+            children: [
+              MultimediaCard(
+                key: ValueKey('priv_${_section}_${entry.item.url}_$index'),
+                imageUrl:
+                    AppImageFallbacks.poster(
+                      entry.item.posterUrl,
+                      label: entry.item.title,
+                    ) ??
+                    '',
+                title: entry.item.title,
+                heroTag: 'lib_priv_${_section}_${entry.item.url}_$index',
+                onTap: () => _openDetails(entry.item),
+              ),
+              Positioned(
+                top: 6,
+                left: 6,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _section == 2
+                        ? Theme.of(context).colorScheme.secondary
+                        : Colors.black.withValues(alpha: 0.78),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _section == 2
+                            ? Icons.favorite_rounded
+                            : Icons.lock_rounded,
+                        size: 11,
+                        color: _section == 2
+                            ? Theme.of(context).colorScheme.onSecondary
+                            : Colors.white,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        entry.badge,
+                        style: TextStyle(
+                          color: _section == 2
+                              ? Theme.of(context).colorScheme.onSecondary
+                              : Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Widget _buildEmpty(BuildContext context) {

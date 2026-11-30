@@ -94,7 +94,7 @@ void main() {
 
   /// The app's strings: five buttons, and help under the note.
   const appStrings = ChallengeSheetStrings(
-    note: '127.0.0.1 checks that you are a person. Finish the check below; SkyStream remembers it for a while.',
+    note: '127.0.0.1 checks that you are a person. Finish the check below; FreeFlix remembers it for a while.',
     retry: 'Retry',
     fullScreen: 'Full screen',
     exitFullScreen: 'Exit full screen',

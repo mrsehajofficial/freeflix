@@ -4,8 +4,9 @@ import 'dart:io';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:skystream/core/utils/image_fallbacks.dart';
+import 'package:freeflix/core/utils/image_fallbacks.dart';
 
 import '../../../../core/domain/entity/multimedia_item.dart';
 import '../../../../core/services/download_service.dart';
@@ -228,6 +229,12 @@ class _GroupedDownloadTile extends ConsumerWidget {
                 width: 80,
                 height: 120,
                 fit: BoxFit.cover,
+                memCacheWidth: ImageUtils.coverDecodeWidth(
+                  context,
+                  width: 80,
+                  height: 120,
+                  sourceAspectRatio: ImageUtils.posterAspectRatio,
+                ),
                 errorWidget: (context, url, error) => Container(
                   width: 80,
                   height: 120,
@@ -411,6 +418,12 @@ class _DownloadItemTile extends ConsumerWidget {
             width: 80,
             height: 120,
             fit: BoxFit.cover,
+            memCacheWidth: ImageUtils.coverDecodeWidth(
+              context,
+              width: 80,
+              height: 120,
+              sourceAspectRatio: ImageUtils.posterAspectRatio,
+            ),
             errorWidget: (context, url, error) => Container(
               width: 80,
               height: 120,

@@ -9,13 +9,13 @@ import 'package:cs3_engine/cs3_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/cloudstream/extension_ui/extension_pages.dart';
-import 'package:skystream/core/cloudstream/extension_ui/extension_ui_session.dart';
-import 'package:skystream/core/cloudstream/extension_ui/ui_tree.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_full_screen.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_settings_flow.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/cloudstream/extension_ui/extension_pages.dart';
+import 'package:freeflix/core/cloudstream/extension_ui/extension_ui_session.dart';
+import 'package:freeflix/core/cloudstream/extension_ui/ui_tree.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_full_screen.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_settings_flow.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 import '../../../core/cloudstream/extension_ui/fake_page_browser.dart';
 

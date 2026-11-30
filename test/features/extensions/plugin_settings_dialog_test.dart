@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/models/extension_plugin.dart';
-import 'package:skystream/core/storage/extension_repository.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/core/theme/app_theme.dart';
-import 'package:skystream/features/extensions/screens/plugin_settings_dialog.dart';
-import 'package:skystream/features/settings/presentation/widgets/settings_widgets.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/extensions/base_provider.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/extensions/models/extension_plugin.dart';
+import 'package:freeflix/core/storage/extension_repository.dart';
+import 'package:freeflix/core/storage/settings_repository.dart';
+import 'package:freeflix/core/theme/app_theme.dart';
+import 'package:freeflix/features/extensions/screens/plugin_settings_dialog.dart';
+import 'package:freeflix/features/settings/presentation/widgets/settings_widgets.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 /// Plugin settings used to be a pushed page. On a television that meant losing
 /// the extensions list - and the gear the focus was on - to read three
@@ -32,7 +32,7 @@ class _QuietExtensions implements ExtensionRepository {
 
 class _FakeManager extends ExtensionManager {
   @override
-  List<SkyStreamProvider> build() => const [];
+  List<FreeFlixProvider> build() => const [];
 
   @override
   Future<List<PluginSettingDefinition>> getSettingsForPlugin(

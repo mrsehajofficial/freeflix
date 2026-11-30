@@ -75,7 +75,7 @@
 
 ## 0.3.0
 
-- Part of SkyStream's repository (`packages/cs3_engine`): the engine's sources (`engine/`),
+- Part of FreeFlix's repository (`packages/cs3_engine`): the engine's sources (`engine/`),
   CloudStream's library (`m2/`) and the build tools (`tool/`) came along, so the app builds on its
   own. The Android plugin adds its repositories to the build itself.
 - Desktop builds carry a trimmed Java runtime (`tool/build_runtime.dart`), unpacked on first use;

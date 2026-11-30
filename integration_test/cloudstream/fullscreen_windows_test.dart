@@ -17,10 +17,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_full_screen.dart';
-import 'package:skystream/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_full_screen.dart';
+import 'package:freeflix/features/cloudstream/presentation/extension_ui/extension_sheet.dart';
 
 import 'support.dart';
 

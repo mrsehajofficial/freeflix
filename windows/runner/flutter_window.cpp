@@ -35,7 +35,7 @@ bool FlutterWindow::OnCreate() {
   // The engine's messenger keeps the handler after this channel object goes.
   flutter::MethodChannel<> memory_channel(
       flutter_controller_->engine()->messenger(),
-      "dev.akash.skystream/device_memory",
+      "dev.sehaj.freeflix/device_memory",
       &flutter::StandardMethodCodec::GetInstance());
   memory_channel.SetMethodCallHandler(
       [](const flutter::MethodCall<>& call,

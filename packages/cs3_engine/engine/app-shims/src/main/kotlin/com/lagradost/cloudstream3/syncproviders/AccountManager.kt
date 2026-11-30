@@ -8,7 +8,7 @@ import com.lagradost.cloudstream3.syncproviders.providers.AniListApi
 import com.lagradost.cloudstream3.syncproviders.providers.SimklApi
 
 /**
- * CloudStream's accounts. SkyStream signs nobody in to CloudStream's services (see [AuthRepo]),
+ * CloudStream's accounts. FreeFlix signs nobody in to CloudStream's services (see [AuthRepo]),
  * so plugins that show a signed-in person's lists show none.
  *
  * Plugins built before CloudStream's 2025 account rework extend this through

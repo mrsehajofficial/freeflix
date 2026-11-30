@@ -3,15 +3,16 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:background_downloader/background_downloader.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/storage/history_repository.dart';
-import 'package:skystream/core/storage/episode_watch_repository.dart';
-import 'package:skystream/core/services/download_service.dart';
-import 'package:skystream/core/utils/layout_constants.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/storage/history_repository.dart';
+import 'package:freeflix/core/storage/episode_watch_repository.dart';
+import 'package:freeflix/core/services/download_service.dart';
+import 'package:freeflix/core/utils/layout_constants.dart';
 
 import '../../../../shared/widgets/thumbnail_error_placeholder.dart';
 import '../../../library/presentation/history_provider.dart';
@@ -600,6 +601,11 @@ class EpisodeCard extends HookConsumerWidget {
                 // A CloudStream extension's artwork can need its headers.
                 httpHeaders: artworkHeaders(parentItem),
                 fit: BoxFit.cover,
+                memCacheWidth: ImageUtils.coverDecodeWidth(
+                  context,
+                  width: 140,
+                  sourceAspectRatio: ImageUtils.backdropAspectRatio,
+                ),
                 errorWidget: (context, url, error) =>
                     const ThumbnailErrorPlaceholder(),
                 placeholder: (context, url) => Container(

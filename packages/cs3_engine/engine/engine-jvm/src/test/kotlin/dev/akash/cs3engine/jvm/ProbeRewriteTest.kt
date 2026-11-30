@@ -23,9 +23,9 @@ import kotlin.test.assertSame
  * from Nuvio) gets Android's answer, though the engine makes placeholders for the app classes it lacks.
  */
 class ProbeRewriteTest {
-    private val fixture = File(javaClass.getResource("/SkyStreamTest.cs3")!!.toURI())
+    private val fixture = File(javaClass.getResource("/FreeFlixTest.cs3")!!.toURI())
     private val probes = "dev/akash/cs3engine/stubs/ClassProbes"
-    private val missing = "com/lagradost/cloudstream3/ui/player/SkyStreamLacks"
+    private val missing = "com/lagradost/cloudstream3/ui/player/FreeFlixLacks"
 
     /** The probes' jar, as the previous cache version kept it, carried over by a conversion. */
     private fun carried(): File {
@@ -63,7 +63,7 @@ class ProbeRewriteTest {
     }
 
     @Test
-    fun `a probe for an app class SkyStream lacks fails as on Android, while code that uses it still runs`() {
+    fun `a probe for an app class FreeFlix lacks fails as on Android, while code that uses it still runs`() {
         PluginClassLoader(carried(), fixture, javaClass.classLoader, emptySet()).use { loader ->
             val probe = loader.loadClass("test.Probe")
             fun call(method: String, vararg args: Any?): Any? = try {
@@ -84,7 +84,7 @@ class ProbeRewriteTest {
 
     /**
      * `class test.Probe { static Class one(String n) { return Class.forName(n); } static Class three(String n)
-     * { return Class.forName(n, false, Probe.class.getClassLoader()); } static Object use() { return new SkyStreamLacks(); } }`
+     * { return Class.forName(n, false, Probe.class.getClassLoader()); } static Object use() { return new FreeFlixLacks(); } }`
      */
     private fun probe(): ByteArray {
         val writer = ClassWriter(ClassWriter.COMPUTE_FRAMES or ClassWriter.COMPUTE_MAXS)

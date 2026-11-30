@@ -81,7 +81,7 @@ class AndroidUiHostTest {
     private fun titles() = events.last { it.first == "popups" }.second["titles"] as List<String>
 
     /**
-     * Android 16's predictive back, on as it is for SkyStream (targetSdk 37, no opt-out): a Back key no
+     * Android 16's predictive back, on as it is for FreeFlix (targetSdk 37, no opt-out): a Back key no
      * longer reaches a dialog's onBackPressed.
      */
     private fun predictiveBack() {
@@ -649,11 +649,11 @@ class AndroidUiHostTest {
 
     @Test
     fun `with the rules on, a window no extension's code added is left alone, on the main thread or off it`() {
-        // Review Focus 5: SkyStream's own windows (a page's dropdown in the check sheet) while extensions are loaded.
+        // Review Focus 5: FreeFlix's own windows (a page's dropdown in the check sheet) while extensions are loaded.
         val host = AndroidUiHost(WindowOwners(pluginIn = { null }, pluginOf = { null }, activity = { activity }))
         rules(host)
         val params = WindowManager.LayoutParams()
-        host.adding(window(TextView(activity).apply { text = "SkyStream's own" }), params)
+        host.adding(window(TextView(activity).apply { text = "FreeFlix's own" }), params)
         val other = window(TextView(activity))
         val elsewhere = WindowManager.LayoutParams()
         thread { host.adding(other, elsewhere) }.join()
@@ -693,7 +693,7 @@ class AndroidUiHostTest {
 
     @Test
     fun `Back reaches a dialog's own key listener first - one that takes it keeps its window, and stays cancelable`() = runBlocking {
-        // Phase 7c's §3 and Review Focus 5, under Android 16's predictive back as SkyStream runs.
+        // Phase 7c's §3 and Review Focus 5, under Android 16's predictive back as FreeFlix runs.
         predictiveBack()
         host.open(session, plugin) {}
         val zelda = Dialog(activity).apply {

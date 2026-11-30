@@ -1,6 +1,6 @@
 /// CloudStream extensions that load a page to find their video: CloudStream's `WebViewResolver`,
 /// or a library extractor built on it ([resolverGroup], from the survey of 2026-09-30).
-/// On every platform the page loads hidden in SkyStream's own browser, and the engine matches the
+/// On every platform the page loads hidden in FreeFlix's own browser, and the engine matches the
 /// requests it makes (on Android since 2026-10-02, in place of CloudStream's own WebView).
 ///
 /// For each extension, as the survey did: its search results for the survey's words, then its
@@ -27,12 +27,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/http_defaults.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_provider.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/core/domain/entity/multimedia_item.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/http_defaults.dart';
 
 import 'resolver_group.dart';
 import 'support.dart';

@@ -1,4 +1,4 @@
-/// Bot checks on live sites, through SkyStream's own clearance layer: the
+/// Bot checks on live sites, through FreeFlix's own clearance layer: the
 /// app's shared Dio with its clearance interceptor, requests sent the way JS
 /// extensions send them, and the solver's hidden pages.
 ///
@@ -35,16 +35,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/extensions/engine/js_engine.dart';
-import 'package:skystream/core/network/clearance/challenge_triage.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_interceptor.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/core/network/clearance/widget_tap.dart';
-import 'package:skystream/core/network/dio_client_provider.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
+import 'package:freeflix/core/extensions/engine/js_engine.dart';
+import 'package:freeflix/core/network/clearance/challenge_triage.dart';
+import 'package:freeflix/core/network/clearance/clearance.dart';
+import 'package:freeflix/core/network/clearance/clearance_interceptor.dart';
+import 'package:freeflix/core/network/clearance/clearance_solver.dart';
+import 'package:freeflix/core/network/clearance/clearance_store.dart';
+import 'package:freeflix/core/network/clearance/site_keys.dart';
+import 'package:freeflix/core/network/clearance/widget_tap.dart';
+import 'package:freeflix/core/network/dio_client_provider.dart';
+import 'package:freeflix/core/providers/device_info_provider.dart';
 
 import '../cloudstream/support.dart' show whilePumping;
 

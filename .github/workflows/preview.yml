@@ -188,13 +188,13 @@ jobs:
           flutter build ios --release --no-codesign --dart-define-from-file=dart-defines.json
           mkdir -p Payload
           mv build/ios/iphoneos/Runner.app Payload/
-          zip -r skystream-ios-unsigned.ipa Payload
+          zip -r freeflix-ios-unsigned.ipa Payload
           
       - name: Upload IPA
         uses: actions/upload-artifact@v7
         with:
           name: ios-ipa
-          path: skystream-ios-unsigned.ipa
+          path: freeflix-ios-unsigned.ipa
           retention-days: 7
 
   macos:
@@ -296,7 +296,7 @@ jobs:
       # arm64 macOS refuses to load an unsigned framework.
       - name: Re-sign Frameworks
         run: |
-          APP_PATH="build/macos/Build/Products/Release/skystream.app"
+          APP_PATH="build/macos/Build/Products/Release/freeflix.app"
           FRAMEWORKS_PATH="$APP_PATH/Contents/Frameworks"
           
           echo "Re-signing frameworks..."
@@ -320,20 +320,20 @@ jobs:
           
           # Create DMG
           mkdir -p dmg_temp
-          cp -R skystream.app dmg_temp/
+          cp -R freeflix.app dmg_temp/
           ln -s /Applications dmg_temp/Applications
-          hdiutil create -volname "SkyStream" -srcfolder dmg_temp -ov -format UDZO "../../../../../skystream-macos-${{ matrix.arch }}-preview.dmg"
+          hdiutil create -volname "FreeFlix" -srcfolder dmg_temp -ov -format UDZO "../../../../../freeflix-macos-${{ matrix.arch }}-preview.dmg"
           
           # Fallback ZIP
-          zip -ry "../../../../../skystream-macos-${{ matrix.arch }}-preview.zip" skystream.app
+          zip -ry "../../../../../freeflix-macos-${{ matrix.arch }}-preview.zip" freeflix.app
 
       - name: Upload macOS Build
         uses: actions/upload-artifact@v7
         with:
           name: macos-${{ matrix.arch }}
           path: |
-            skystream-macos-${{ matrix.arch }}-preview.dmg
-            skystream-macos-${{ matrix.arch }}-preview.zip
+            freeflix-macos-${{ matrix.arch }}-preview.dmg
+            freeflix-macos-${{ matrix.arch }}-preview.zip
           retention-days: 7
 
   windows:
@@ -484,7 +484,7 @@ jobs:
       - name: Compress Release
         shell: pwsh
         run: |
-          Compress-Archive -Path build\windows\${{ matrix.arch }}\runner\Release\* -DestinationPath "skystream-windows-${{ matrix.arch }}-preview.zip"
+          Compress-Archive -Path build\windows\${{ matrix.arch }}\runner\Release\* -DestinationPath "freeflix-windows-${{ matrix.arch }}-preview.zip"
 
       - name: Upload Windows Build
         uses: actions/upload-artifact@v7
@@ -492,7 +492,7 @@ jobs:
           name: windows-${{ matrix.arch }}
           path: |
             windows/packaging/exe/Output/*.exe
-            skystream-windows-${{ matrix.arch }}-preview.zip
+            freeflix-windows-${{ matrix.arch }}-preview.zip
           retention-days: 7
 
   linux:
@@ -621,17 +621,17 @@ jobs:
           fastforge package --platform linux --targets deb --flutter-build-args=dart-define-from-file=dart-defines.json
 
           # Rename .deb file to match tar.gz convention
-          mv dist/*/*.deb "skystream-linux-${{ matrix.arch }}-preview.deb"
+          mv dist/*/*.deb "freeflix-linux-${{ matrix.arch }}-preview.deb"
 
           # Generate the standard .tar.gz bundle as well
           flutter build linux --release --dart-define-from-file=dart-defines.json
-          (cd build/linux/${{ matrix.arch }}/release/bundle && tar -czvf "../../../../../skystream-linux-${{ matrix.arch }}-preview.tar.gz" .)
+          (cd build/linux/${{ matrix.arch }}/release/bundle && tar -czvf "../../../../../freeflix-linux-${{ matrix.arch }}-preview.tar.gz" .)
 
       # The AppImage is packed from the tarball's bundle. A failure here fails
       # the job, but the step below still uploads the .deb and the tarball.
       - name: Build Linux AppImage
         run: |
-          APPIMAGE="skystream-linux-${{ matrix.arch }}-preview.AppImage"
+          APPIMAGE="freeflix-linux-${{ matrix.arch }}-preview.AppImage"
           ./scripts/build_appimage.sh "${{ matrix.arch }}" "build/linux/${{ matrix.arch }}/release/bundle" "$APPIMAGE"
 
           # Smoke run: the app itself must be up 20 seconds in, so AppRun found
@@ -640,11 +640,11 @@ jobs:
           apt-get install -y --no-install-recommends xvfb xauth procps
           APPIMAGE_EXTRACT_AND_RUN=1 timeout 60 xvfb-run -a "./$APPIMAGE" > appimage-smoke.log 2>&1 &
           sleep 20
-          if ! pgrep -x skystream > /dev/null; then
+          if ! pgrep -x freeflix > /dev/null; then
             cat appimage-smoke.log
             exit 1
           fi
-          pkill -x skystream || true
+          pkill -x freeflix || true
 
       - name: Upload Linux Build
         if: ${{ !cancelled() && steps.packages.outcome == 'success' }}
@@ -652,7 +652,7 @@ jobs:
         with:
           name: linux-${{ matrix.arch }}
           path: |
-            skystream-linux-${{ matrix.arch }}-preview.tar.gz
-            skystream-linux-${{ matrix.arch }}-preview.deb
-            skystream-linux-${{ matrix.arch }}-preview.AppImage
+            freeflix-linux-${{ matrix.arch }}-preview.tar.gz
+            freeflix-linux-${{ matrix.arch }}-preview.deb
+            freeflix-linux-${{ matrix.arch }}-preview.AppImage
           retention-days: 7

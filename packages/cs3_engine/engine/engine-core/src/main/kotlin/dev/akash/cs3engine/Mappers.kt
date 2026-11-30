@@ -176,7 +176,7 @@ internal object Mappers {
     )
 
     /**
-     * The title's ids elsewhere, under the keys SkyStream's trackers read. CloudStream keeps IMDb, TMDb and Simkl ids
+     * The title's ids elsewhere, under the keys FreeFlix's trackers read. CloudStream keeps IMDb, TMDb and Simkl ids
      * (and copies of MAL and AniList) as one JSON text under its Simkl key, which the library's getters read. A
      * missing id can arrive as the text "null".
      */

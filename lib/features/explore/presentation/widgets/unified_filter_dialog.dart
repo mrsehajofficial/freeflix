@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/providers/device_info_provider.dart';
 import '../../../../core/utils/layout_constants.dart';
 import '../../data/explore_filter_provider.dart';
 import '../../data/explore_language_provider.dart';
@@ -38,9 +39,7 @@ class _UnifiedFilterDialogState extends ConsumerState<UnifiedFilterDialog>
   Widget build(BuildContext context) {
     final isAnime = ref.watch(exploreModeProvider) == ExploreModeType.anime;
 
-    return BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-      child: Dialog(
+    final dialog = Dialog(
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.all(20),
         child: Container(
@@ -279,11 +278,15 @@ class _UnifiedFilterDialogState extends ConsumerState<UnifiedFilterDialog>
                     ),
                   ),
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       ),
+    );
+    if (DeviceCapabilities.isLowEnd) return dialog;
+    return BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+      child: dialog,
     );
   }
 }

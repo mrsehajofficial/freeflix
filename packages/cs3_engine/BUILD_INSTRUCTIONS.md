@@ -1,13 +1,13 @@
 # Building cs3_engine's artifacts
 
-The app builds with what is committed here: nothing below is needed to run SkyStream, except the
+The app builds with what is committed here: nothing below is needed to run FreeFlix, except the
 desktop Java runtime, which desktop builds should carry. Rebuild an artifact when its source
 changes, and commit what the script writes.
 
 | Artifact | Rebuild when | Command | Needs |
 |---|---|---|---|
 | `assets/engine/*.jar` | anything under `engine/` changes | `tool/build_engine.sh` | JDK 17+, and the Android SDK's API 36 platform (`platforms/android-36/android.jar`, through `ANDROID_HOME`, `ANDROID_SDK_ROOT` or `~/Library/Android/sdk`), which `framework-gen` reads; the pinned AndroidX and Material artifacts download from Google's Maven |
-| `engine/test-fixtures/` and `test_extension/build/SkyStreamTest.cs3` | `test_extension/` changes | `tool/build_test_extension.sh` | JDK 17+, the Android SDK (platform 36; build-tools' `d8` and `aapt2`) |
+| `engine/test-fixtures/` and `test_extension/build/FreeFlixTest.cs3` | `test_extension/` changes | `tool/build_test_extension.sh` | JDK 17+, the Android SDK (platform 36; build-tools' `d8` and `aapt2`) |
 | `m2/` (CloudStream's library) | moving to a newer CloudStream, or a patch in `tool/patches/` changes | `tool/build_cloudstream_library.sh` | JDK 21, Android SDK |
 | `ios/Frameworks/OpenJDKRuntime.xcframework` | the VM or its patches change | `tool/ios/build_openjdk.sh sim`, `tool/ios/build_openjdk.sh device`, then `tool/ios/package_openjdk.sh` | macOS, Xcode, JDK 21, `brew install autoconf make` |
 | `assets/runtime/runtime-<os>-<arch>.tar.gz` | every desktop build (not committed) | `dart run packages/cs3_engine/tool/build_runtime.dart` | a JDK 17+ of the platform and architecture being built, with `jmods` |
@@ -44,7 +44,7 @@ architecture. A build without it still works where Java 17+ is installed.
   one is a `TODO()`; Android's own WebView stays as the fallback when none is set. Moving to a newer
   commit means checking that it still applies.
 - **The framework's pins** are `engine/engine-jvm/build.gradle.kts`'s `framework(...)` lines: the
-  versions SkyStream's Android app resolves.
+  versions FreeFlix's Android app resolves.
   - **Moving one:** rebuild the jars, run the engine's tests, and run the 79-screen corpus on a
     desktop (`integration_test/cloudstream/settings_corpus_test.dart`), compared with Android's by
     `tool/compare_trees.dart`.

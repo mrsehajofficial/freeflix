@@ -6,7 +6,7 @@ import android.content.Intent
 
 /**
  * How most extensions restart the app (37 of the 51 restart methods surveyed): the launch intent as a
- * new task, through the application context, then exit. SkyStream must stop it before the exit.
+ * new task, through the application context, then exit. FreeFlix must stop it before the exit.
  */
 fun restartThroughAppContext(context: Context) {
     val app = context.applicationContext

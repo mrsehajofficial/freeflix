@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds SkyStream's own test extension (packages/cs3_engine/test_extension) into
-# test_extension/build/SkyStreamTest.cs3: its code (Kotlin via Gradle, then d8), its compiled resources
+# Builds FreeFlix's own test extension (packages/cs3_engine/test_extension) into
+# test_extension/build/FreeFlixTest.cs3: its code (Kotlin via Gradle, then d8), its compiled resources
 # (aapt2) and CloudStream's manifest.json, as a CloudStream extension is laid out.
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,8 +22,8 @@ unzip -q -o "$ext/extension/build/outputs/aar/extension-debug.aar" classes.jar -
   -o "$work/res.apk" "$work/res.zip"
 (cd "$work/pkg" && unzip -q -o ../res.apk resources.arsc 'res/*')
 cp "$ext/cs3/manifest.json" "$work/pkg/"
-rm -f "$ext/build/SkyStreamTest.cs3"
-(cd "$work/pkg" && zip -q -r ../../SkyStreamTest.cs3 .)
+rm -f "$ext/build/FreeFlixTest.cs3"
+(cd "$work/pkg" && zip -q -r ../../FreeFlixTest.cs3 .)
 # Its pages (sign-in, promotion, check), served beside it by the tests' server.
 cp -R "$ext/site/." "$ext/build/"
 # The engine's tests read copies: the extension itself, and its resources as newer extensions ship them
@@ -32,6 +32,6 @@ cp -R "$ext/site/." "$ext/build/"
   --enable-sparse-encoding --enable-compact-entries -o "$work/res-compact.apk" "$work/res.zip"
 fixtures="$here/engine/test-fixtures"
 mkdir -p "$fixtures"
-cp "$ext/build/SkyStreamTest.cs3" "$fixtures/"
+cp "$ext/build/FreeFlixTest.cs3" "$fixtures/"
 unzip -p "$work/res-compact.apk" resources.arsc > "$fixtures/compact.arsc"
-echo "$ext/build/SkyStreamTest.cs3"
+echo "$ext/build/FreeFlixTest.cs3"

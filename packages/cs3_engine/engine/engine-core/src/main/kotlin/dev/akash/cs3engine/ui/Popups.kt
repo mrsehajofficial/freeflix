@@ -34,7 +34,7 @@ sealed interface Sorting {
     /** The person waits on the extension: the window shows in [session], which the app opens (`uiOpened`). */
     class Show(val session: UiSession) : Sorting
 
-    /** A page a call of its extension waits on: dismissed as if closed (`popupDropped`). SkyStream's own bot checks cover the site. */
+    /** A page a call of its extension waits on: dismissed as if closed (`popupDropped`). FreeFlix's own bot checks cover the site. */
     data object Drop : Sorting
 
     /** Anything else (support, donate, a promo, a notice): kept out of sight for the Support button (`popupKept`). */

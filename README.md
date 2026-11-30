@@ -1,23 +1,23 @@
-# SkyStream
+# FreeFlix
 
 <div align="center">
-  <a href="https://github.com/akashdh11/skystream/releases">
-    <img src="https://img.shields.io/github/downloads/akashdh11/skystream/total?style=for-the-badge&color=1f6feb" />
+  <a href="https://github.com/mrsehajofficial/freeflix/releases">
+    <img src="https://img.shields.io/github/downloads/mrsehajofficial/freeflix/total?style=for-the-badge&color=1f6feb" />
   </a>
-  <a href="https://github.com/akashdh11/skystream/stargazers">
-    <img src="https://img.shields.io/github/stars/akashdh11/skystream?style=for-the-badge&color=f1c40f" />
+  <a href="https://github.com/mrsehajofficial/freeflix/stargazers">
+    <img src="https://img.shields.io/github/stars/mrsehajofficial/freeflix?style=for-the-badge&color=f1c40f" />
   </a>
-  <a href="https://github.com/akashdh11/skystream/releases">
-    <img src="https://img.shields.io/github/v/release/akashdh11/skystream?style=for-the-badge&color=f39c12" />
+  <a href="https://github.com/mrsehajofficial/freeflix/releases">
+    <img src="https://img.shields.io/github/v/release/mrsehajofficial/freeflix?style=for-the-badge&color=f39c12" />
   </a>
-  <a href="https://github.com/akashdh11/skystream/issues">
-    <img src="https://img.shields.io/github/issues/akashdh11/skystream?style=for-the-badge&color=e74c3c" />
+  <a href="https://github.com/mrsehajofficial/freeflix/issues">
+    <img src="https://img.shields.io/github/issues/mrsehajofficial/freeflix?style=for-the-badge&color=e74c3c" />
   </a>
-  <a href="https://github.com/akashdh11/skystream/issues?q=is%3Aissue+is%3Aclosed">
-    <img src="https://img.shields.io/github/issues-search/akashdh11/skystream?query=is%3Aissue+is%3Aclosed&style=for-the-badge&color=2ecc71" />
+  <a href="https://github.com/mrsehajofficial/freeflix/issues?q=is%3Aissue+is%3Aclosed">
+    <img src="https://img.shields.io/github/issues-search/mrsehajofficial/freeflix?query=is%3Aissue+is%3Aclosed&style=for-the-badge&color=2ecc71" />
   </a>
-  <a href="https://github.com/akashdh11/skystream/commits/main">
-    <img src="https://img.shields.io/github/last-commit/akashdh11/skystream?style=for-the-badge&color=17a2b8" />
+  <a href="https://github.com/mrsehajofficial/freeflix/commits/main">
+    <img src="https://img.shields.io/github/last-commit/mrsehajofficial/freeflix?style=for-the-badge&color=17a2b8" />
   </a>
 </div>
 
@@ -49,7 +49,7 @@ Join the discussion, get help, or find new extensions on our Telegram channel or
 
 ## Overview
 
-SkyStream is a modern, media streaming client. It draws inspiration from the versatile architecture of CloudStream but implements a custom, cross-platform JavaScript engine for extensions, enabling support for Android, iOS, and Desktop from a single codebase.
+FreeFlix is a modern, media streaming client. It draws inspiration from the versatile architecture of CloudStream but implements a custom, cross-platform JavaScript engine for extensions, enabling support for Android, iOS, and Desktop from a single codebase.
 
 ### Built With
 
@@ -86,7 +86,7 @@ SkyStream is a modern, media streaming client. It draws inspiration from the ver
 
 ## ✨ Features
 
-💡 **SkyStream** is designed as a **scalable, plugin-driven, cross-platform streaming platform**—delivering flexibility, performance, and a seamless viewing experience across all devices.
+💡 **FreeFlix** is designed as a **scalable, plugin-driven, cross-platform streaming platform**—delivering flexibility, performance, and a seamless viewing experience across all devices.
 
 ### 🔎 Powerful Search & Discovery
 - 🔍 **Plugin-wise Search** – Search within specific providers for more accurate results  
@@ -107,13 +107,13 @@ SkyStream is a modern, media streaming client. It draws inspiration from the ver
 - 🔄 **Multi-Tracker Sync** – Keep your watch list and progress synchronized across **Trakt**, **Simkl**, **MyAnimeList (MAL)**, and **AniList**
 - ⏭️ **Smart Skip (Intro/Outro)** – Seamlessly skip intro and outro sequences using **IntroDB** and **Anime Skip** integration
 
-### 🧩 Extensions: SkyStream, CloudStream, Nuvio & Stremio
-SkyStream plays from four kinds of extensions, side by side. Install and manage each of them in **Settings → Extensions**.
-- 🔌 **SkyStream plugins** – SkyStream's own JavaScript providers. One plugin can carry several providers, follow a site to its new domain, and log what it does in the app's developer tools
+### 🧩 Extensions: FreeFlix, CloudStream, Nuvio & Stremio
+FreeFlix plays from four kinds of extensions, side by side. Install and manage each of them in **Settings → Extensions**.
+- 🔌 **FreeFlix plugins** – FreeFlix's own JavaScript providers. One plugin can carry several providers, follow a site to its new domain, and log what it does in the app's developer tools
 - ☁️ **CloudStream extensions** – Run CloudStream `.cs3` extensions on Android, iOS, macOS, Windows and Linux. Add a repository by its URL, a `cloudstreamrepo://` link or a shortcode
 - 🕸️ **Nuvio plugins** – Nuvio's scrapers find streams for the movies and shows you open from TMDB, listed together so you pick one
 - 🧱 **Stremio add-ons** – Install any add-on by its manifest URL or from the community directory
-- 🔎 **One search for all of them** – A single search bar covers SkyStream, CloudStream, Stremio and Nuvio, with a section per source and every result tagged with where it came from
+- 🔎 **One search for all of them** – A single search bar covers FreeFlix, CloudStream, Stremio and Nuvio, with a section per source and every result tagged with where it came from
 
 ### 💬 Subtitles & Content Flexibility
 - 🌍 **External Subtitles Support** – Integrated with:
@@ -150,16 +150,16 @@ SkyStream plays from four kinds of extensions, side by side. Install and manage 
 
 ## 📥 Installation
 
-Download the latest version from the **[Releases Page](https://github.com/akashdh11/skystream/releases/latest)**.
+Download the latest version from the **[Releases Page](https://github.com/mrsehajofficial/freeflix/releases/latest)**.
 
 ### 🤖 Android / Android TV
-1. Download the `skystream-android-arm64-v8a-vX.Y.Z.apk` (recommended for most modern phones) or `skystream-android-armeabi-v7a-vX.Y.Z.apk` (for TV) from Releases.
+1. Download the `freeflix-android-arm64-v8a-vX.Y.Z.apk` (recommended for most modern phones) or `freeflix-android-armeabi-v7a-vX.Y.Z.apk` (for TV) from Releases.
 2. Open the file and tap **Install**.
    - *Note: You may need to allow "Install from Unknown Sources" in your browser settings.*
-3. Open SkyStream and install extensions via **Settings > Extensions**.
+3. Open FreeFlix and install extensions via **Settings > Extensions**.
 
 ### 🍏 iOS (Sideloading)
-SkyStream is not on the App Store. You must **sideload** it using a computer.
+FreeFlix is not on the App Store. You must **sideload** it using a computer.
 
 **Requirements:**
 - A Computer (Windows or macOS)
@@ -171,7 +171,7 @@ SkyStream is not on the App Store. You must **sideload** it using a computer.
 - [Sideloadly Video Guide](https://www.youtube.com/watch?v=vqTsavQc3lQ)
 
 **Steps:**
-1. Download `skystream-ios-unsigned-vX.Y.Z.ipa` from the [Releases Page](https://github.com/akashdh11/skystream/releases/latest).
+1. Download `freeflix-ios-unsigned-vX.Y.Z.ipa` from the [Releases Page](https://github.com/mrsehajofficial/freeflix/releases/latest).
 2. Open **Impactor** or **Sideloadly** on your computer.
 3. Connect your iPhone/iPad via USB.
 4. Drag the `.ipa` file into the Sideloadly window.
@@ -183,38 +183,38 @@ SkyStream is not on the App Store. You must **sideload** it using a computer.
 
 ### 💻 Windows / macOS
 1. Download the file for your system from Releases:
-   - **Windows (x64):** the `SkyStream-Windows-x64-Setup` installer (`.exe`), or `skystream-windows-x64-vX.Y.Z.zip` to run without installing.
-   - **macOS:** `skystream-macos-arm64-vX.Y.Z.dmg` for Apple silicon, `skystream-macos-x64-vX.Y.Z.dmg` for Intel (a `.zip` of each is there too).
+   - **Windows (x64):** the `FreeFlix-Windows-x64-Setup` installer (`.exe`), or `freeflix-windows-x64-vX.Y.Z.zip` to run without installing.
+   - **macOS:** `freeflix-macos-arm64-vX.Y.Z.dmg` for Apple silicon, `freeflix-macos-x64-vX.Y.Z.dmg` for Intel (a `.zip` of each is there too).
 2. Install the app.
 3. Run it from your app launcher.
    - *macOS Note: If you see an “Unidentified Developer” warning, go to Settings → Privacy & Security and click Open Anyway to allow the app (one-time step).*
 
 ### 🐧 Linux
-Each release has three Linux downloads, for **x64** and **arm64** (`skystream-linux-x64-…`, `skystream-linux-arm64-…`). They need glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 or later.
+Each release has three Linux downloads, for **x64** and **arm64** (`freeflix-linux-x64-…`, `freeflix-linux-arm64-…`). They need glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 or later.
 
 | File | For |
 |:-----|:----|
-| `skystream-linux-<arch>-vX.Y.Z.deb` | Debian, Ubuntu and their derivatives. Installs everything SkyStream needs. |
-| `skystream-linux-<arch>-vX.Y.Z.AppImage` | Any distribution. Runs without installing. |
-| `skystream-linux-<arch>-vX.Y.Z.tar.gz` | Any distribution, unpacked wherever you like. |
+| `freeflix-linux-<arch>-vX.Y.Z.deb` | Debian, Ubuntu and their derivatives. Installs everything FreeFlix needs. |
+| `freeflix-linux-<arch>-vX.Y.Z.AppImage` | Any distribution. Runs without installing. |
+| `freeflix-linux-<arch>-vX.Y.Z.tar.gz` | Any distribution, unpacked wherever you like. |
 
-**`.deb`** – apt installs SkyStream with VLC, WebKitGTK and the other libraries it needs:
+**`.deb`** – apt installs FreeFlix with VLC, WebKitGTK and the other libraries it needs:
 ```bash
-sudo apt install ./skystream-linux-x64-vX.Y.Z.deb
+sudo apt install ./freeflix-linux-x64-vX.Y.Z.deb
 ```
 
 **AppImage** – make it executable, then run it:
 ```bash
-chmod +x skystream-linux-x64-vX.Y.Z.AppImage
-./skystream-linux-x64-vX.Y.Z.AppImage
+chmod +x freeflix-linux-x64-vX.Y.Z.AppImage
+./freeflix-linux-x64-vX.Y.Z.AppImage
 ```
 *On a system without FUSE (some containers), run it with `--appimage-extract-and-run`.*
 
-**`.tar.gz`** – unpack it and run `skystream` from the folder:
+**`.tar.gz`** – unpack it and run `freeflix` from the folder:
 ```bash
-mkdir -p ~/skystream
-tar -xzf skystream-linux-x64-vX.Y.Z.tar.gz -C ~/skystream
-~/skystream/skystream
+mkdir -p ~/freeflix
+tar -xzf freeflix-linux-x64-vX.Y.Z.tar.gz -C ~/freeflix
+~/freeflix/freeflix
 ```
 
 The AppImage and the `.tar.gz` use VLC, WebKitGTK 4.1, GTK 3 and libsecret from your system, and the AppImage tells you if one is missing. On Debian or Ubuntu:
@@ -230,8 +230,8 @@ To set up the development environment, clone the repository and run the setup co
 
 ### Quick Start
 ```bash
-git clone https://github.com/akashdh11/skystream.git
-cd skystream
+git clone https://github.com/mrsehajofficial/freeflix.git
+cd freeflix
 flutter pub get
 flutter gen-l10n
 dart run build_runner build --delete-conflicting-outputs
@@ -250,9 +250,9 @@ dart run pigeon --input pigeons/messages.dart
 
 We welcome contributions of all kinds! Whether you are fixing a bug, adding a feature, or helping with translations, your help is appreciated.
 
-- **Found a bug?** Report it on our **[GitHub Issues](https://github.com/akashdh11/skystream/issues)** page.
+- **Found a bug?** Report it on our **[GitHub Issues](https://github.com/mrsehajofficial/freeflix/issues)** page.
 - **Want to translate?** See our **[Translation Guide](docs/CONTRIBUTING_TRANSLATIONS.md)**.
-- **Want to build a plugin?** Check the **[Extension Guide](https://github.com/akashdh11/skystream-tools/blob/main/DEVELOPER.md)**.
+- **Want to build a plugin?** Check the **[Extension Guide](https://github.com/mrsehajofficial/freeflix-tools/blob/main/DEVELOPER.md)**.
 - **Need help?** Join the community on **[Discord](https://discord.gg/73XGA8Mxn9)** or **[Telegram](https://t.me/+Ez5Vsv2pUUFjZmNl)**.
 
 ---
@@ -261,12 +261,12 @@ We welcome contributions of all kinds! Whether you are fixing a bug, adding a fe
 
 <details>
 <summary><b>How do I install extensions?</b></summary>
-SkyStream uses `.sky` or `.js` extension files. You can install them by navigating to <b>Settings > Extensions > Add Repository</b> and entering a repository URL (e.g., using a shortcode).
+FreeFlix uses `.sky` or `.js` extension files. You can install them by navigating to <b>Settings > Extensions > Add Repository</b> and entering a repository URL (e.g., using a shortcode).
 </details>
 
 <details>
 <summary><b>Where is the media stored?</b></summary>
-SkyStream is a streaming client and does not host any content. All media is streamed directly from the third-party extensions you install.
+FreeFlix is a streaming client and does not host any content. All media is streamed directly from the third-party extensions you install.
 </details>
 
 
@@ -274,21 +274,21 @@ SkyStream is a streaming client and does not host any content. All media is stre
 
 ## Star History
 
-<a href="https://star-history.dera.page/#akashdh11/skystream&Date">
+<a href="https://star-history.dera.page/#mrsehajofficial/freeflix&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=akashdh11/skystream&type=date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=akashdh11/skystream&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=akashdh11/skystream&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=mrsehajofficial/freeflix&type=date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=mrsehajofficial/freeflix&type=Date" />
+   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=mrsehajofficial/freeflix&type=Date" />
  </picture>
 </a>
 
 
 ## Contributors
 
-<a href="https://github.com/akashdh11/skystream/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=akashdh11/skystream" />
+<a href="https://github.com/mrsehajofficial/freeflix/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=mrsehajofficial/freeflix" />
 </a>
 
 ## License
 
-SkyStream is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only). 
+FreeFlix is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only). 

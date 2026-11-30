@@ -1,4 +1,4 @@
-/// Tracker sign-in in SkyStream's own browser on this platform's real engine,
+/// Tracker sign-in in FreeFlix's own browser on this platform's real engine,
 /// against a local stand-in for the provider: the sign-in page, its form post
 /// and the redirect with the answer, in the query (MyAnimeList's code) or the
 /// fragment (AniList's token). Then the real MyAnimeList and AniList sign-in
@@ -23,9 +23,9 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/config/sync_config.dart';
-import 'package:skystream/features/tracking/sign_in/sign_in_runner.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:freeflix/core/config/sync_config.dart';
+import 'package:freeflix/features/tracking/sign_in/sign_in_runner.dart';
+import 'package:freeflix/l10n/generated/app_localizations.dart';
 
 const _live = bool.fromEnvironment('SIGN_IN_E2E');
 
@@ -114,10 +114,10 @@ void main() {
       const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: Center(child: Text('SkyStream'))),
+        home: Scaffold(body: Center(child: Text('FreeFlix'))),
       ),
     );
-    return tester.element(find.text('SkyStream'));
+    return tester.element(find.text('FreeFlix'));
   }
 
   /// Runs [method] to [authorize], pumping frames for its sheet or dialog,

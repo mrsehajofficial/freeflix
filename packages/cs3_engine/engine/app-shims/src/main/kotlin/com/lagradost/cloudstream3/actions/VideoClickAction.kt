@@ -2,7 +2,7 @@
 package com.lagradost.cloudstream3.actions
 
 /**
- * Something the app offers to do with a video's links, like opening them in another app. SkyStream
+ * Something the app offers to do with a video's links, like opening them in another app. FreeFlix
  * shows none of these, so plugins can register them and nothing runs them.
  */
 abstract class VideoClickAction {

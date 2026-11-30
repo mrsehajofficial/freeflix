@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dpad/dpad.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freeflix/core/utils/image_utils.dart';
 
 import '../../../../core/domain/entity/multimedia_item.dart';
 import '../../../../core/utils/image_fallbacks.dart';
@@ -208,7 +209,7 @@ class EpisodePickerSheet extends ConsumerWidget {
 }
 
 /// Episode Card with smooth mouse hover expansion and D-Pad focus highlight,
-/// matching the CardsWrapper interaction in SkyStream's details screen.
+/// matching the CardsWrapper interaction in FreeFlix's details screen.
 class _EpisodeItemCard extends StatefulWidget {
   final int number;
   final String title;
@@ -280,6 +281,13 @@ class _EpisodeItemCardState extends State<_EpisodeItemCard> {
                           ? CachedNetworkImage(
                               imageUrl: widget.imageUrl!,
                               fit: BoxFit.cover,
+                              memCacheWidth: ImageUtils.coverDecodeWidth(
+                                context,
+                                width: 120,
+                                height: 68,
+                                sourceAspectRatio:
+                                    ImageUtils.backdropAspectRatio,
+                              ),
                               placeholder: (_, _) =>
                                   ColoredBox(color: glass.imageFill),
                               errorWidget: (_, _, _) => ColoredBox(

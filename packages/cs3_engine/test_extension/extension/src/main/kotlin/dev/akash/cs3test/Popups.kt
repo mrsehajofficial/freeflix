@@ -41,7 +41,7 @@ object Popups {
                 addView(message)
                 addView(buttons)
             }
-            dialog = AlertDialog.Builder(activity).setTitle("Support SkyStream Test").setView(body).create()
+            dialog = AlertDialog.Builder(activity).setTitle("Support FreeFlix Test").setView(body).create()
             dialog.show()
         }
     }

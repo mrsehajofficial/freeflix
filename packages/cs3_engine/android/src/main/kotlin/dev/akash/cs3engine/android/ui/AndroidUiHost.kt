@@ -30,7 +30,7 @@ import kotlin.coroutines.resume
 
 /**
  * Extension screens on Android. The windows an open screen's extension adds are kept invisible and
- * untouchable while their views stay live; they're read into trees for SkyStream's sheet and acted on
+ * untouchable while their views stay live; they're read into trees for FreeFlix's sheet and acted on
  * as a person would. Once the engine attaches its pop-up rules ([Popups]), a window of an extension with no
  * screen open is hidden as it's added too, then sorted on the main thread: shown in a screen of its own
  * while the person waits on the extension, else kept for the extension's Support button ([KeptWindows]), which
@@ -216,10 +216,10 @@ internal class AndroidUiHost(
 
     override fun adding(root: View, params: WindowManager.LayoutParams) {
         // No pop-up rules yet (no engine) and no screen open: nothing to take in, and no owner lookup (a walk
-        // of the stack) for the app's windows. With the rules on, each window added is looked up: SkyStream
+        // of the stack) for the app's windows. With the rules on, each window added is looked up: FreeFlix
         // itself adds few (its UI is Flutter's), and the walk skips the framework's and the app's frames.
         if (popups == null && screens.isEmpty()) return
-        // The screens and the rules are the main thread's. Only an extension's window is told of: SkyStream's
+        // The screens and the rules are the main thread's. Only an extension's window is told of: FreeFlix's
         // own aren't the rules' to hold.
         if (Looper.myLooper() !== Looper.getMainLooper()) {
             val plugin = owners.onStack() ?: return
@@ -368,7 +368,7 @@ internal class AndroidUiHost(
 
     override fun updating(root: View, params: WindowManager.LayoutParams) {
         // An extension making its window visible or focusable again (for a field, say) would show it, or take
-        // SkyStream's keyboard: hidden again, whether it's a screen's, waiting to be sorted, or kept.
+        // FreeFlix's keyboard: hidden again, whether it's a screen's, waiting to be sorted, or kept.
         captured.firstOrNull { it.root === root }?.let { window ->
             Hiding.hide(params)
             window.params = params

@@ -24,7 +24,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
-/** The CloudStream activity SkyStream's extends, themed. */
+/** The CloudStream activity FreeFlix's extends, themed. */
 class GuardedActivity : MainActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(com.google.android.material.R.style.Theme_MaterialComponents_DayNight_NoActionBar)
@@ -38,7 +38,7 @@ class RestartGuardTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
     private fun restart(context: Context) =
-        Intent.makeRestartActivityTask(ComponentName(context.packageName, "dev.akash.skystream.MainActivity"))
+        Intent.makeRestartActivityTask(ComponentName(context.packageName, "dev.sehaj.freeflix.MainActivity"))
 
     @After
     fun reset() = RestartGuard.reset()

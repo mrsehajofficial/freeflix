@@ -18,9 +18,9 @@ import '../../details/presentation/widgets/episode_picker_sheet.dart';
 import '../../sources/presentation/plugin_sources_sheet.dart';
 
 /// The system a search section comes from, which its tag names.
-enum SearchSourceKind { skystream, cloudstream, stremio, nuvio }
+enum SearchSourceKind { freeflix, cloudstream, stremio, nuvio }
 
-/// A searcher whose results open in its own system's pages, not SkyStream's
+/// A searcher whose results open in its own system's pages, not FreeFlix's
 /// details page.
 abstract interface class SearchSource {
   SearchSourceKind get kind;
@@ -32,7 +32,7 @@ abstract interface class SearchSource {
 /// The searchers a search adds to the extensions: a Stremio add-on's for each
 /// one that can search, else Cinemeta's for stream add-ons that can't (as
 /// Explore's Stremio search does), and Nuvio's while it has scrapers to run.
-List<SkyStreamProvider> searchSources({
+List<FreeFlixProvider> searchSources({
   required List<ManagedAddon> addons,
   required AddonClient client,
   required bool nuvioActive,
@@ -54,7 +54,7 @@ List<SkyStreamProvider> searchSources({
 
 /// A Stremio add-on searching its catalogs that take a search; its results
 /// open on Stremio's details page, asked of the add-on first.
-class StremioSearcher extends SkyStreamProvider implements SearchSource {
+class StremioSearcher extends FreeFlixProvider implements SearchSource {
   StremioSearcher(this.addon, this._client);
 
   final ManagedAddon addon;
@@ -179,7 +179,7 @@ class StremioSearcher extends SkyStreamProvider implements SearchSource {
 /// Nuvio's scrapers can't search: they take a TMDB id. Nuvio's section is
 /// TMDB's films and series, each opening Nuvio's sources dialog (a series
 /// asks for its episode first), where the scrapers run.
-class NuvioSearcher extends SkyStreamProvider implements SearchSource {
+class NuvioSearcher extends FreeFlixProvider implements SearchSource {
   NuvioSearcher(this._tmdb);
 
   final TmdbService _tmdb;

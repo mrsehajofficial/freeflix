@@ -2,27 +2,27 @@
 <!-- The AppImage's AppStream entry. scripts/build_appimage.sh fills in
      @VERSION@ and @DATE@. -->
 <component type="desktop-application">
-  <id>dev.akash.skystream</id>
+  <id>dev.sehaj.freeflix</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  <name>SkyStream</name>
+  <name>FreeFlix</name>
   <summary>Cross-platform media streaming client</summary>
   <description>
     <p>
-      SkyStream is a media streaming application inspired by CloudStream.
+      FreeFlix is a media streaming application inspired by CloudStream.
       It provides no video sources by itself: install extensions to add them.
     </p>
     <p>
-      It runs SkyStream plugins, CloudStream extensions, Stremio add-ons and
+      It runs FreeFlix plugins, CloudStream extensions, Stremio add-ons and
       Nuvio scrapers, with one search across all of them and its own player.
     </p>
   </description>
-  <launchable type="desktop-id">dev.akash.skystream.desktop</launchable>
-  <developer id="dev.akash">
-    <name>Akash</name>
+  <launchable type="desktop-id">dev.sehaj.freeflix.desktop</launchable>
+  <developer id="dev.sehaj">
+    <name>Sehaj Varma</name>
   </developer>
-  <url type="homepage">https://github.com/akashdh11/skystream</url>
-  <url type="bugtracker">https://github.com/akashdh11/skystream/issues</url>
+  <url type="homepage">https://github.com/mrsehajofficial/freeflix</url>
+  <url type="bugtracker">https://github.com/mrsehajofficial/freeflix/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="@VERSION@" date="@DATE@"/>

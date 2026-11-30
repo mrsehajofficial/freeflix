@@ -664,7 +664,7 @@ class PageHostApi {
     return pigeonVar_replyValue! as String;
   }
 
-  /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): SkyStream's clearances keep the
+  /// Sets the page's user agent. Only an extension's own pages (Phase 7 part 5): FreeFlix's clearances keep the
   /// engine's own, which earned them.
   Future<void> setUserAgent(int pageId, String userAgent) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.challenge_browser.PageHostApi.setUserAgent$pigeonVar_messageChannelSuffix';

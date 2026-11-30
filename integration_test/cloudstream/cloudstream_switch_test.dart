@@ -9,7 +9,7 @@
 /// packages/cs3_engine/tool/build_test_extension.sh
 /// python3 -m http.server 8765 --directory packages/cs3_engine/test_extension/build &
 /// flutter test integration_test/cloudstream/cloudstream_switch_test.dart -d DEVICE \
-///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/SkyStreamTest.cs3 \
+///   --dart-define=CS3_E2E=true --dart-define=CS3_TEST_EXTENSION=http://10.0.2.2:8765/FreeFlixTest.cs3 \
 ///   [--dart-define=CS3_TV_KEYS=true] --dart-define-from-file=DEFINES
 /// ```
 // The printed lines are the test's report.
@@ -23,16 +23,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_engine.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_provider.dart';
+import 'package:freeflix/core/cloudstream/cloudstream_repository.dart';
+import 'package:freeflix/core/extensions/extension_manager.dart';
 
 import 'support.dart';
 import 'test_extension.dart';
 
 const _tvKeys = bool.fromEnvironment('CS3_TV_KEYS');
-const _a = 'SkyStream Test A';
+const _a = 'FreeFlix Test A';
 
 /// The test extension's providers the app lists now: Home, search and the provider list draw from these.
 List<String> _listed(ProviderContainer container) => [
@@ -100,7 +100,7 @@ void main() {
         go(tester, '/settings/cloudstream');
         final toggle = find.byKey(const ValueKey('cs3_cloudstream_switch'));
         await waitFor(tester, toggle);
-        await waitFor(tester, find.byKey(const ValueKey('cs3_support_SkyStreamTest')));
+        await waitFor(tester, find.byKey(const ValueKey('cs3_support_FreeFlixTest')));
 
         // Off: unloaded at once, its kept pop-up with it (Review Focus 2), and gone from the list.
         await tester.tap(toggle);
@@ -113,8 +113,8 @@ void main() {
         await pumpFor(tester, const Duration(seconds: 1));
         expect(await whilePumping(tester, _loaded(host)), isFalse, reason: 'unloaded at once');
         expect(container.read(activeProviderProvider), isNull, reason: "Home's provider went with it");
-        expect(find.byKey(const ValueKey('cs3_support_SkyStreamTest')), findsNothing);
-        final settings = tester.widget<IconButton>(find.byKey(const ValueKey('cs3_settings_SkyStreamTest')));
+        expect(find.byKey(const ValueKey('cs3_support_FreeFlixTest')), findsNothing);
+        final settings = tester.widget<IconButton>(find.byKey(const ValueKey('cs3_settings_FreeFlixTest')));
         expect(settings.onPressed, isNull, reason: 'Settings waits for the switch');
         // A screen still holding its provider can't load it back (Review Focus 1).
         Object? refused;
