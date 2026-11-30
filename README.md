@@ -27,7 +27,9 @@
 
 **A new, cross-platform media streaming application inspired by CloudStream.**
 
-> **Note**: This project is an independent application built with Flutter. While it supports similar extension formats, it is a simplified, modern re-imagining and is **not** a direct clone or fork of the official client.
+This build is based on **Skystream** by **mrsehajofficial**, rebranded as **FreeFlix** with additional fixes and features. The original Skystream project is licensed under GPL-3.0-only, and this build preserves that license. All credit for the original codebase goes to the Skystream author.
+
+> **Note**: This project is an independent application built with Flutter. While it supports similar extension formats, it builds on the Skystream codebase and is **not** a from-scratch rewrite.
 
 **Please don't create illegal extensions or use any that host any copyrighted media.** This project does not condone copyright infringement.
 
@@ -147,6 +149,19 @@ FreeFlix plays from four kinds of extensions, side by side. Install and manage e
 ### 🌍 Global Accessibility
 - 🌐 **40+ Language Support** – Fully localized experience  
 - 🎯 **Region-aware Discovery** – Content tailored to global audiences
+
+## 📝 Changes in this build
+
+This build is a rebranded and updated fork of **Skystream** by **mrsehajofficial**. The original author is fully credited for the base codebase. Changes made in this build:
+
+- 🔄 **Rebranded** as FreeFlix (app name, icons, and package identifiers updated)
+- 📂 **Fixed download directory** issue — downloads now save to the correct location
+- 📺 **Fixed stream playback** on some devices where streams previously failed to load
+- ☁️ **Added FreeFlix Cloud Sync** — synced playlists, shared bookmarks, and friend lists across devices
+- 📉 **Reduced APK size** from ~112 MB to ~55 MB for better performance on low-end devices
+- ⚡ **Improved stability** and smoother performance across Android, iOS, Windows, macOS, and Linux
+
+All original Skystream features remain intact. This build is released under the same **GPL-3.0-only** license as the original.
 
 ## 📥 Installation
 
@@ -269,8 +284,6 @@ FreeFlix uses `.sky` or `.js` extension files. You can install them by navigatin
 FreeFlix is a streaming client and does not host any content. All media is streamed directly from the third-party extensions you install.
 </details>
 
-
-## Star History
 
 ## Star History
 
