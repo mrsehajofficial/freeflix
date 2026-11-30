@@ -152,7 +152,7 @@ FreeFlix plays from four kinds of extensions, side by side. Install and manage e
 
 ## 📝 Changes in this build
 
-This build is a rebranded and updated fork of **Skystream** by **mrsehajofficial**. The original author is fully credited for the base codebase. Changes made in this build:
+This build is a rebranded and updated fork of **Skystream** by **akashdh11**. The original author is fully credited for the base codebase. Changes made in this build:
 
 - 🔄 **Rebranded** as FreeFlix (app name, icons, and package identifiers updated)
 - 📂 **Fixed download directory** issue — downloads now save to the correct location
